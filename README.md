@@ -99,7 +99,7 @@ curl -s http://127.0.0.1:8001/health
 
 Docker 注意事项：
 
-- **已实测（2026-12-28）**：`rag-app:latest` 构建并运行通过，`/health` 返回 `ok`（vector/bm25 均 1396），`overview` 中 `llm_reachable=true`（容器通过 `http://host.docker.internal:11434/v1` 访问宿主机 llama-server，compose 已用 `environment` 覆盖 `.env` 的 `localhost` 地址并配置 `extra_hosts`），JSON/SSE `/chat` 与前端均验证正常。`requirements.txt` 已补 `python-multipart==0.0.34`（此前漏写导致干净容器启动崩溃）；`Dockerfile` 已将 torch、OCR、主依赖拆为独立缓存层。
+- **已实测（2026-12-28 最终验收 15/15 通过）**：`rag-app:latest` 基于最新代码重建并运行，容器内代码 `PROMPT_VERSION=v1.1`、口语映射 11 条；`/health` 返回 `ok`（vector/bm25 均 1396，warnings=[]）、`overview` 中 `llm_reachable=true`（容器通过 `http://host.docker.internal:11434/v1` 访问宿主机 llama-server，compose 与 `docker_run_nobind.py` 均配置 `host.docker.internal:host-gateway`）；JSON/SSE `/chat`（核心题、3 条新口语扩词题、库外拒答、闯红灯 6 分）、前端 `/` 与 `/assets`、带中文文字图片上传 OCR（1396→1397 块、`errors=[]`）、容器日志 0 ERROR 均通过。验收复现：`D:/Anaconda3/python.exe scripts/docker_acceptance.py`（需先启动容器与宿主 llama-server）。`requirements.txt` 已补 `python-multipart==0.0.34`（此前漏写导致干净容器启动崩溃）；`Dockerfile` 已将 torch、OCR、主依赖拆为独立缓存层。
 - **本机文件共享异常时的替代启动**：本机 Docker Desktop 迁移 `vm-data` 后 virtiofs 挂载报 `Invalid argument`（纯 ASCII 路径亦如此），可使用无 bind mount 方式把数据灌入容器原生文件系统：`D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate`（端口同为 8001）。正常机器直接用上面的 `docker compose` 即可。
 - 存储位置与内存：本机 `DataFolder=D:\Docker`，虚拟磁盘位于 `D:\Docker\vm-data\DockerDesktop.raw`（上限 32GB）。注意 Docker Desktop 禁止把磁盘镜像放在安装目录内（`D:\Docker\Docker\vm-data` 会被拒绝）。`MemoryMiB` 设为 `4096`（16GB 主机更稳；设 8192 时宿主可用内存紧张曾导致 VM 崩溃退出）。
 - 基础镜像 `python:3.11-slim` 若 Docker Hub 直连失败，可在 Docker Engine 配 `registry-mirrors`；pip 源通过环境变量 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/` 传给 build arg。
