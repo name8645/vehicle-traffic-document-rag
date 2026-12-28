@@ -15,5 +15,7 @@ __pycache__/
 .git/
 docs/
 tests/
+frontend/
+.idea/
 .env
 *.md
