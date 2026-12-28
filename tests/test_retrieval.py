@@ -4,7 +4,7 @@ from __future__ import annotations
 from app.generation.refusal import refusal_signal, retrieval_confidence, should_refuse
 from app.retrieval.bm25_index import BM25Index
 from app.retrieval.hybrid import _prefer_city
-from app.retrieval.query_rewrite import rewrite_query
+from app.retrieval.query_rewrite import normalize_colloquial, rewrite_query
 from app.retrieval.rrf import rrf_fuse
 from app.schemas import Chunk, RetrievalTrace, RetrievedHit
 
@@ -53,6 +53,23 @@ def test_rewrite_query_expands_aliases():
     q = rewrite_query("道交法里162号令的记分周期怎么算")
     assert "道路交通安全法" in q and "机动车驾驶证申领和使用规定" in q
     assert rewrite_query("机动车号牌多少钱") == "机动车号牌多少钱"
+
+
+def test_normalize_colloquial_expands_v2_phrases_without_written_noise():
+    cases = {
+        "不戴头盔罚多少钱": "驾驶摩托车不戴安全头盔 罚款 处罚",
+        "换驾驶证要啥材料": "机动车驾驶证期满换证 申请材料 提交的证明 凭证",
+        "车卖掉过户要什么材料": "机动车转移登记 转让登记 申请材料",
+        "撞了车没人受伤要不要报警": "未造成人身伤亡 仅造成轻微财产损失",
+        "校车要拿到啥许可才能接学生": "校车使用许可 校车标牌 申请",
+    }
+    for q, expect in cases.items():
+        out = normalize_colloquial(q)
+        assert out.startswith(q)  # 原查询词不丢
+        assert expect in out
+    # 书面查询不触发口语扩展，避免稀释向量/BM25
+    written = "机动车驾驶证有效期分为哪几种"
+    assert normalize_colloquial(written) == written
 
 
 def test_prefer_city_puts_city_first_and_falls_back():

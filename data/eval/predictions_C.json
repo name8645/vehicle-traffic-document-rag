@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "single_hop_001",
+    "type": "single_hop",
+    "question": "机动车驾驶证有效期分为哪几种？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p5__1601__428eea3f",
+      "text__162_mps__p19__7001__d9f17d34",
+      "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+      "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653"
+    ]
+  },
+  {
+    "id": "single_hop_002",
+    "type": "single_hop",
+    "question": "机动车驾驶人的记分周期是多长？满分是多少分？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p21__8001__b27caffd",
+      "text__163_jifen__p2__501__d6c81137",
+      "text__162_mps__p19__7001__d9f17d34",
+      "text__163_jifen__p7__2201__a1206931",
+      "text__163_jifen__p8__2501__6180dcd0"
+    ]
+  },
+  {
+    "id": "single_hop_003",
+    "type": "single_hop",
+    "question": "道路交通安全违法行为一次记分的分值分为哪几档？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p3__1001__694402ce",
+      "text__163_jifen__p3__901__575a6d3b",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__163_jifen__p7__1801__d28986d7",
+      "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450"
+    ]
+  },
+  {
+    "id": "single_hop_004",
+    "type": "single_hop",
+    "question": "机动车驾驶人在一个记分周期内累积记分满12分的，应当参加为期多少天的道路交通安全法律、法规和相关知识学习？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p7__2201__a1206931",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+      "text__163_jifen__p8__2501__6180dcd0",
+      "text__163_jifen__p9__3301__3944889c"
+    ]
+  },
+  {
+    "id": "single_hop_005",
+    "type": "single_hop",
+    "question": "机动车驾驶人参加交通安全教育扣减记分，一个记分周期内累计最高扣减多少分？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p8__2901__bbfb510f",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__163_jifen__p9__3101__10733dc4",
+      "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+      "text__163_jifen__p7__2101__ce1c50c0"
+    ]
+  },
+  {
+    "id": "single_hop_006",
+    "type": "single_hop",
+    "question": "高速公路标明的最高车速和最低车速分别是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__daojiaofa_shishi_tiaoli__p26__8801__46c1795b",
+      "text__daojiaofa__p7__7701__9f56dc3c",
+      "text__daojiaofa_shishi_tiaoli__p27__9001__ef1b02a7",
+      "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+      "text__daojiaofa_shishi_tiaoli__p14__5201__82792d7c"
+    ]
+  },
+  {
+    "id": "single_hop_007",
+    "type": "single_hop",
+    "question": "机动车驾驶人初次取得汽车类准驾车型后的实习期是多长？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p23__8601__ee65dc15",
+      "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+      "text__162_mps__p23__8701__6521d4e0",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+      "text__162_mps__p15__5001__bbb5d317"
+    ]
+  },
+  {
+    "id": "single_hop_008",
+    "type": "single_hop",
+    "question": "在学习驾驶证明有效期内，科目二和科目三道路驾驶技能考试预约考试的次数分别不得超过几次？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__2701__c3dcd44b",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+      "text__162_mps__p16__5301__c701521e",
+      "text__162_mps__p14__4501__82243175"
+    ]
+  },
+  {
+    "id": "single_hop_009",
+    "type": "single_hop",
+    "question": "已注册登记的机动车所有权发生转让的，现机动车所有人应当自机动车交付之日起多少日内申请转让登记？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__164_mps__p11__2901__8ed8b52b",
+      "text__164_mps__p12__3101__4f2b7b89",
+      "text__164_mps__p11__3001__a1657131",
+      "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+      "web__shanghai_dengji_gongzuo_guifan__p1__3501__d8992f21"
+    ]
+  },
+  {
+    "id": "single_hop_010",
+    "type": "single_hop",
+    "question": "机动车号牌灭失、丢失或者损毁申请补领、换领的，车辆管理所应当自受理之日起多少日内补发、换发号牌？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__164_mps__p19__5901__a7add56b",
+      "text__164_mps__p21__6601__0fa3b25a",
+      "text__164_mps__p21__6701__024bbd8e",
+      "text__164_mps__p19__6001__27c3124b",
+      "text__164_mps__p23__7601__9603675f"
+    ]
+  },
+  {
+    "id": "single_hop_011",
+    "type": "single_hop",
+    "question": "机动车所有人可以在机动车检验有效期满前几个月内向车辆管理所申请检验合格标志？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__164_mps__p20__6301__4ac67cae",
+      "text__164_mps__p20__6401__e968dbad",
+      "text__164_mps__p21__6601__0fa3b25a",
+      "text__164_mps__p22__7201__3ef480ad",
+      "web__shanghai_dengji_gongzuo_guifan__p1__9101__756143c1"
+    ]
+  },
+  {
+    "id": "single_hop_012",
+    "type": "single_hop",
+    "question": "申请校车驾驶资格对年龄和驾驶经历有什么要求？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p26__9801__8dfbf682",
+      "scan__xiaoche_scan__p5__3201__a0df5f1d",
+      "text__162_mps__p26__9901__156cdb6f",
+      "scan__xiaoche_scan__p6__3301__412f4e44",
+      "scan__xiaoche_scan__p6__3401__1f67b8fa"
+    ]
+  },
+  {
+    "id": "single_hop_013",
+    "type": "single_hop",
+    "question": "交通技术监控设备收集违法行为记录资料后多少日内应当进行审核？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__157_chengxu__p18__2501__0318d9b0",
+      "text__157_chengxu__p2__202__0e21b62d",
+      "text__157_chengxu__p2__201__070e210d",
+      "text__157_chengxu__p15__901__85006963",
+      "text__157_chengxu__p18__2601__8cd8ac18"
+    ]
+  },
+  {
+    "id": "single_hop_014",
+    "type": "single_hop",
+    "question": "对扣留的车辆，公安机关交通管理部门核实的时间一般不得超过多少日？经批准可以延长至多少日？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__157_chengxu__p24__3701__93b6ae05",
+      "scan__146_shigu__p19__7501__5728cd06",
+      "scan__146_shigu__p21__8501__bafbf7ee",
+      "text__157_chengxu__p34__6101__bc0d2db8",
+      "text__157_chengxu__p23__3501__853de720"
+    ]
+  },
+  {
+    "id": "single_hop_015",
+    "type": "single_hop",
+    "question": "GB 17761—2024 规定电动自行车使用的塑料总质量不应超过整车质量的百分之多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p21__3001__4e37a2db",
+      "text__gb17761_2024__p5__601__5d022d74",
+      "text__gb17761_2024__p4__502__c8c48b21",
+      "text__gb17761_2024__p8__901__304def01",
+      "text__gb17761_2024__p41__5301__739e62af"
+    ]
+  },
+  {
+    "id": "single_hop_016",
+    "type": "single_hop",
+    "question": "GB 17761—2024 对电动自行车电池组标示的标称电压上限是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p39__5101__e83a39e7",
+      "text__gb17761_2024__p18__2501__bd7943ac",
+      "text__gb17761_2024__p20__2701__81ee1924",
+      "text__gb17761_2024__p4__502__c8c48b21",
+      "text__gb17761_2024__p5__601__5d022d74"
+    ]
+  },
+  {
+    "id": "single_hop_017",
+    "type": "single_hop",
+    "question": "GB 17761—2024 规定电动自行车电动机的输出功率应小于或等于多少瓦？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p18__2501__bd7943ac",
+      "text__gb17761_2024__p15__2001__2fd885e4",
+      "text__gb17761_2024__p19__2601__c48d6872",
+      "text__gb17761_2024__p20__2701__81ee1924",
+      "text__gb17761_2024__p8__901__304def01"
+    ]
+  },
+  {
+    "id": "single_hop_018",
+    "type": "single_hop",
+    "question": "《道路交通安全法》规定的对道路交通安全违法行为的处罚种类包括哪些？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__daojiaofa__p9__10101__8db80349",
+      "text__daojiaofa__p9__10001__f9162321",
+      "text__daojiaofa_shishi_tiaoli__p33__11501__be83c66d",
+      "text__163_jifen__p11__4001__38c161dd",
+      "text__daojiaofa_shishi_tiaoli__p32__11101__dd8e574c"
+    ]
+  },
+  {
+    "id": "single_hop_019",
+    "type": "single_hop",
+    "question": "广州市公安局交管支队车辆管理大队公告中，何锦抄等多少名驾驶人因逾期未提交身体条件证明被注销机动车驾驶证？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__guangzhou_zhuxiao_gonggao__p1__101__4f00536d",
+      "text__162_mps__p10__3101__52dd215f",
+      "text__162_mps__p24__8901__9bf377f5",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+      "text__162_mps__p24__8902__0f22569a"
+    ]
+  },
+  {
+    "id": "single_hop_020",
+    "type": "single_hop",
+    "question": "呼和浩特市2025年9月1日前购买的电动自行车办理登记上牌的截止日期是哪天？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+      "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365",
+      "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+      "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+      "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed"
+    ]
+  },
+  {
+    "id": "multi_hop_001",
+    "type": "multi_hop",
+    "question": "记分周期多长、满分多少分？一个记分周期内累积记分满12分后应当参加多长时间的学习？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p7__2201__a1206931",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+      "text__163_jifen__p9__3301__3944889c",
+      "text__163_jifen__p8__2501__6180dcd0"
+    ]
+  },
+  {
+    "id": "multi_hop_002",
+    "type": "multi_hop",
+    "question": "《机动车驾驶证申领和使用规定》和《校车安全管理条例》对校车驾驶人的记分周期记录分别有什么要求？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__xiaoche_scan__p5__3201__a0df5f1d",
+      "text__163_jifen__p2__501__d6c81137",
+      "text__162_mps__p26__9801__8dfbf682",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__12401__01e03edd",
+      "text__162_mps__p27__10101__111c1d5a"
+    ]
+  },
+  {
+    "id": "multi_hop_003",
+    "type": "multi_hop",
+    "question": "赤峰市和呼和浩特市对2025年9月1日前购买的电动自行车登记上牌时间要求分别是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+      "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+      "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+      "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+      "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365"
+    ]
+  },
+  {
+    "id": "multi_hop_004",
+    "type": "multi_hop",
+    "question": "机动车驾驶证有效期分为哪几种？《机动车驾驶证业务工作规范》中车辆管理所办理的换证业务包括哪些情形？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.0,
+    "r20": 0.5,
+    "top5": [
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+      "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+      "text__162_mps__p19__7001__d9f17d34"
+    ]
+  },
+  {
+    "id": "multi_hop_005",
+    "type": "multi_hop",
+    "question": "机动车驾驶人一个记分周期内累积记分满12分应参加多久学习？满12分后三十日内拒不参加学习、考试的有什么后果？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p9__3301__3944889c",
+      "text__163_jifen__p7__2201__a1206931",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__daojiaofa_shishi_tiaoli__p9__2901__193623f4",
+      "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450"
+    ]
+  },
+  {
+    "id": "multi_hop_006",
+    "type": "multi_hop",
+    "question": "当事人对道路交通事故认定有异议的，申请复核的期限是多少日？上一级公安机关交通管理部门作出复核结论的期限是多少日？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p27__11001__44aab2c0",
+      "scan__146_shigu__p26__10601__dbec15dc",
+      "scan__146_shigu__p29__11501__aa4cbf60",
+      "scan__146_shigu__p27__10801__305f681a",
+      "scan__146_shigu__p27__10901__d6e08d20"
+    ]
+  },
+  {
+    "id": "multi_hop_007",
+    "type": "multi_hop",
+    "question": "当事人申请公安机关交通管理部门调解损害赔偿的期限是多少日？参加损害赔偿调解的人员每方不得超过几人？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+      "scan__146_shigu__p32__13001__0d3e141c",
+      "text__daojiaofa_shishi_tiaoli__p31__10501__a5f912f6",
+      "scan__146_shigu__p32__13101__58937f00",
+      "scan__146_shigu__p34__13601__2a98ae6a"
+    ]
+  },
+  {
+    "id": "multi_hop_008",
+    "type": "multi_hop",
+    "question": "从事报废机动车回收活动应向哪个部门申请资质认定？机动车所有人办理报废注销登记时应向谁交售机动车？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": true,
+    "decision_source": "judge_block",
+    "judge_verdict": "unsupported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "scan__baofei_huishou_scan__p3__901__9a80d2df",
+      "scan__baofei_huishou_scan__p6__2001__34c94147",
+      "scan__baofei_huishou_scan__p2__701__6886faa0",
+      "scan__baofei_huishou_scan__p6__2301__83b8a8d1",
+      "scan__baofei_huishou_scan__p7__2401__0d80f4e4"
+    ]
+  },
+  {
+    "id": "multi_hop_009",
+    "type": "multi_hop",
+    "question": "《道路交通安全法》规定对累积记分达到规定分值的驾驶人如何处理？《记分管理办法》规定满12分后学习期限是多久？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+      "text__163_jifen__p7__2201__a1206931",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__daojiaofa__p4__2801__5c09a91e",
+      "text__163_jifen__p9__3301__3944889c"
+    ]
+  },
+  {
+    "id": "multi_hop_010",
+    "type": "multi_hop",
+    "question": "GB 17761—2024 对电动自行车最高设计车速和塑料总质量占比分别有什么要求？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p4__502__c8c48b21",
+      "text__gb17761_2024__p5__601__5d022d74",
+      "text__gb17761_2024__p21__3001__4e37a2db",
+      "text__gb17761_2024__p39__5101__e83a39e7",
+      "text__gb17761_2024__p41__5301__739e62af"
+    ]
+  },
+  {
+    "id": "multi_hop_011",
+    "type": "multi_hop",
+    "question": "福州市通告中，C1、C3准驾车型科目二考试内容是什么？科目三考试里程要求不少于多少公里？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 0.5,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+      "text__162_mps__p13__3901__30d2da60",
+      "text__162_mps__p12__3801__62119610",
+      "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+      "text__162_mps__p12__3601__d4048654"
+    ]
+  },
+  {
+    "id": "multi_hop_012",
+    "type": "multi_hop",
+    "question": "申请小型汽车准驾车型驾驶证的最低年龄是多少？年龄在70周岁以上的驾驶人身体条件证明提交有什么要求？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p5__1701__1ef998fb",
+      "text__162_mps__p22__8301__f1a3532d",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+      "text__162_mps__p6__1801__0c883edb",
+      "text__162_mps__p19__7301__6ac44239"
+    ]
+  },
+  {
+    "id": "multi_hop_013",
+    "type": "multi_hop",
+    "question": "《校车安全管理条例》和《机动车登记规定》分别对校车安全技术检验周期作了什么规定？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__xiaoche_scan__p5__2801__ceccd315",
+      "text__164_mps__p22__7201__3ef480ad",
+      "text__164_mps__p4__1401__1969d79c",
+      "scan__xiaoche_scan__p5__3101__7c2924c3",
+      "scan__xiaoche_scan__p9__5601__aff4b183"
+    ]
+  },
+  {
+    "id": "multi_hop_014",
+    "type": "multi_hop",
+    "question": "机动车驾驶人满分学习共几天？其中现场学习和网络学习的天数有什么要求？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p7__2301__bd23f7b5",
+      "text__163_jifen__p7__2201__a1206931",
+      "text__163_jifen__p3__601__a49191e0",
+      "text__163_jifen__p9__3301__3944889c",
+      "text__162_mps__p21__8001__b27caffd"
+    ]
+  },
+  {
+    "id": "multi_hop_015",
+    "type": "multi_hop",
+    "question": "交强险条例规定保险公司在哪些情形下垫付抢救费用并有权追偿？道路交通事故社会救助基金在哪些情形下先行垫付？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__jiaoqiangxian_scan__p8__3201__7bfb3526",
+      "scan__jiaoqiangxian_scan__p9__3501__c4cf33b1",
+      "text__daojiaofa__p8__8601__a55f7e61",
+      "scan__jiaoqiangxian_scan__p9__3601__34a88f5f",
+      "scan__146_shigu__p16__6301__ad060239"
+    ]
+  },
+  {
+    "id": "table_001",
+    "type": "table",
+    "question": "北京市准驾车型及代号表中，代号 A1 对应的准驾车型和准驾车辆是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+      "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+      "text__162_mps__p15__4901__9e88dcab",
+      "text__162_mps__p5__1701__1ef998fb"
+    ]
+  },
+  {
+    "id": "table_002",
+    "type": "table",
+    "question": "北京市准驾车型及代号表中，代号 C6 的准驾车型名称及其准驾车辆是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+      "text__162_mps__p7__2001__2b05d59a",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__1202__d475e593",
+      "text__162_mps__p15__4901__9e88dcab"
+    ]
+  },
+  {
+    "id": "table_003",
+    "type": "table",
+    "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目三道路驾驶技能考试里程要求不少于多少公里？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+      "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+      "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+      "text__162_mps__p13__3901__30d2da60",
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+    ]
+  },
+  {
+    "id": "table_004",
+    "type": "table",
+    "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目二考试内容包括哪些项目？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+      "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+      "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+      "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+    ]
+  },
+  {
+    "id": "table_005",
+    "type": "table",
+    "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目三道路驾驶技能考试项目包括哪些？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+      "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+      "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "text__162_mps__p13__3901__30d2da60"
+    ]
+  },
+  {
+    "id": "table_006",
+    "type": "table",
+    "question": "福州市通告的准驾车型表中，代号 C1 准予驾驶的其他准驾车型包括哪些？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+      "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+      "text__162_mps__p4__1401__489078b2",
+      "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c"
+    ]
+  },
+  {
+    "id": "table_007",
+    "type": "table",
+    "question": "绍兴市车辆管理所收费目录中，汽车号牌（反光）的收费标准是多少元/副？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__nanning_jiaojing_shoufei__p1__101__75441719"
+    ]
+  },
+  {
+    "id": "table_008",
+    "type": "table",
+    "question": "绍兴市车辆管理所收费目录中，汽车驾驶人科目二场地驾驶技能考试收费标准是多少元/人次？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+    ]
+  },
+  {
+    "id": "table_009",
+    "type": "table",
+    "question": "南宁市收费公示中，汽车反光号牌的收费标准是多少元/副？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__nanning_jiaojing_shoufei__p1__101__75441719",
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+      "table__nanning_jiaojing_shoufei__p1__102__7326b6eb"
+    ]
+  },
+  {
+    "id": "table_010",
+    "type": "table",
+    "question": "南宁市收费公示中，电动自行车牌证收费合计多少元/辆？其中号牌工本费和行驶证工本费各是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+      "table__nanning_jiaojing_shoufei__p1__101__75441719",
+      "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+    ]
+  },
+  {
+    "id": "table_011",
+    "type": "table",
+    "question": "昆明市车辆管理所收费项目中，机动车行驶证工本费的收费标准是多少元/本？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+      "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+    ]
+  },
+  {
+    "id": "table_012",
+    "type": "table",
+    "question": "昆明市车辆管理所收费项目中，汽车（含轮式自行机械车）道路驾驶考试费（科目三）是多少元/人次？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+      "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+    ]
+  },
+  {
+    "id": "table_013",
+    "type": "table",
+    "question": "济源市公安交通管理收费项目中，汽车年度检测检验（含移动检测）的收费标准是多少元/次？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "scan__146_shigu__p18__7401__d3c93c30",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+    ]
+  },
+  {
+    "id": "table_014",
+    "type": "table",
+    "question": "济源市公安交通管理收费项目中，申请C型驾照实际道路驾驶（道路驾驶技能考试）收费标准是多少元/人次？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36"
+    ]
+  },
+  {
+    "id": "table_015",
+    "type": "table",
+    "question": "济源市公安交通管理收费项目中，单独补发安装号牌架时，铁质号牌架和铝合金号牌架每只分别收费多少元？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+      "table__nanning_jiaojing_shoufei__p1__101__75441719",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+    ]
+  },
+  {
+    "id": "refuse_001",
+    "type": "refuse",
+    "question": "深圳市电动自行车登记上牌需要哪些材料？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "judge_block",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+      "text__gb17761_2024__p9__1001__03dd53a5",
+      "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+      "web__shanghai_dengji_gongzuo_guifan__p1__7701__74046ff7",
+      "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81"
+    ]
+  },
+  {
+    "id": "refuse_002",
+    "type": "refuse",
+    "question": "2026年新能源汽车购置税减免政策的具体标准是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__163_jifen__p8__2801__7705aac2",
+      "scan__baofei_huishou_scan__p5__1801__69fad660",
+      "scan__baofei_huishou_scan__p1__401__a147c886",
+      "scan__baofei_huishou_scan__p1__201__7397a3de",
+      "web__shanghai_dengji_gongzuo_guifan__p1__9001__185a53b5"
+    ]
+  },
+  {
+    "id": "refuse_003",
+    "type": "refuse",
+    "question": "杭州市小客车车牌摇号的中签率是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__164_mps__p17__5301__ff4e18ba",
+      "web__shanghai_dengji_gongzuo_guifan__p1__7201__140d3da2",
+      "text__164_mps__p18__5401__57386799",
+      "text__164_mps__p24__8201__bd4d00b2",
+      "text__164_mps__p17__5001__c300a9ab"
+    ]
+  },
+  {
+    "id": "refuse_004",
+    "type": "refuse",
+    "question": "成都市摩托车在市区限行的具体时间和区域是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__daojiaofa_shishi_tiaoli__p22__7401__6bba30aa",
+      "text__daojiaofa_shishi_tiaoli__p22__7501__815b94a8",
+      "text__daojiaofa_shishi_tiaoli__p14__5201__82792d7c",
+      "text__daojiaofa_shishi_tiaoli__p13__5101__8f443ce9",
+      "text__daojiaofa_shishi_tiaoli__p26__8801__46c1795b"
+    ]
+  },
+  {
+    "id": "refuse_005",
+    "type": "refuse",
+    "question": "机动车交通事故责任强制保险的责任限额具体是多少万元？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "judge_block",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "scan__jiaoqiangxian_scan__p8__3301__25965d48",
+      "scan__jiaoqiangxian_scan__p12__5101__8e18b68c",
+      "scan__jiaoqiangxian_scan__p12__5201__3ff83099",
+      "scan__jiaoqiangxian_scan__p11__5001__534c681f",
+      "scan__jiaoqiangxian_scan__p2__601__c18925d3"
+    ]
+  },
+  {
+    "id": "refuse_006",
+    "type": "refuse",
+    "question": "机动车驾驶人科目一考试题库共有多少道题？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__162_mps__p12__3701__b7ff52b7",
+      "text__162_mps__p12__3501__53ae885c",
+      "text__162_mps__p13__4101__2a8c478b",
+      "text__162_mps__p13__4201__63c352a4",
+      "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3"
+    ]
+  },
+  {
+    "id": "refuse_007",
+    "type": "refuse",
+    "question": "驾校C1培训班的收费标准是多少元？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+      "text__162_mps__p28__10701__8d9253e4"
+    ]
+  },
+  {
+    "id": "refuse_008",
+    "type": "refuse",
+    "question": "特斯拉FSD完全自动驾驶功能在中国道路发生事故时如何划分责任？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "scan__146_shigu__p22__8901__c0f11a44",
+      "scan__146_shigu__p36__14801__69b3fb94",
+      "scan__146_shigu__p23__9001__5f5b6320",
+      "scan__146_shigu__p28__11201__512d3961",
+      "scan__jiaoqiangxian_scan__p14__6101__d8d21261"
+    ]
+  },
+  {
+    "id": "refuse_009",
+    "type": "refuse",
+    "question": "民用无人机实名登记的流程是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__164_mps__p4__1301__a1239aac",
+      "text__164_mps__p30__10301__15f55bbf",
+      "web__shanghai_dengji_gongzuo_guifan__p1__13901__d914993d",
+      "text__164_mps__p29__10201__7797f55a",
+      "web__shanghai_dengji_gongzuo_guifan__p1__1001__8d4af71a"
+    ]
+  },
+  {
+    "id": "refuse_010",
+    "type": "refuse",
+    "question": "北京市小客车指标配置的年度配额是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__6901__5b0e1cdb",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__7001__caf6fa92",
+      "text__daojiaofa__p9__9801__82081287"
+    ]
+  },
+  {
+    "id": "refuse_011",
+    "type": "refuse",
+    "question": "海口市电动自行车登记上牌的时间安排是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+      "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+      "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+      "text__164_mps__p32__10701__a8558a62",
+      "text__164_mps__p18__5501__9d5f2d3f"
+    ]
+  },
+  {
+    "id": "refuse_012",
+    "type": "refuse",
+    "question": "南京市机动车号牌工本费的收费标准是多少？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "text__daojiaofa__p9__9301__1e68f95a",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d"
+    ]
+  },
+  {
+    "id": "refuse_013",
+    "type": "refuse",
+    "question": "西安市驾校科目二考场预约需要提前几天？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "judge_block",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__162_mps__p15__4901__9e88dcab",
+      "text__162_mps__p16__5201__07d3e415",
+      "text__163_jifen__p8__2501__6180dcd0",
+      "text__162_mps__p16__5301__c701521e",
+      "text__163_jifen__p8__2601__b5166068"
+    ]
+  },
+  {
+    "id": "refuse_014",
+    "type": "refuse",
+    "question": "机动车驾驶证自学直考车辆改装的具体技术标准是什么？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "judge_block",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__162_mps__p10__3001__eff940dc",
+      "text__162_mps__p14__4601__7d1c7dcb",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__3001__21e9f915",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__3201__6ae131c0",
+      "text__162_mps__p15__4801__318eb337"
+    ]
+  },
+  {
+    "id": "refuse_015",
+    "type": "refuse",
+    "question": "上海市新能源汽车专用牌照额度如何申请？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "web__shanghai_dengji_gongzuo_guifan__p1__7701__74046ff7",
+      "text__162_mps__p7__2001__2b05d59a",
+      "web__shanghai_dengji_gongzuo_guifan__p1__7601__373fc29d",
+      "text__162_mps__p15__5001__bbb5d317",
+      "text__162_mps__p6__1801__0c883edb"
+    ]
+  },
+  {
+    "id": "scan_001",
+    "type": "scan",
+    "question": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起多少日内提出书面复核申请？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p26__10601__dbec15dc",
+      "scan__146_shigu__p31__12601__519a582c",
+      "scan__146_shigu__p27__10801__305f681a",
+      "scan__146_shigu__p21__8301__b9b63d09",
+      "scan__146_shigu__p27__11001__44aab2c0"
+    ]
+  },
+  {
+    "id": "scan_002",
+    "type": "scan",
+    "question": "上一级公安机关交通管理部门自受理复核申请之日起多少日内作出复核结论？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p27__11001__44aab2c0",
+      "scan__146_shigu__p29__11501__aa4cbf60",
+      "scan__146_shigu__p27__10901__d6e08d20",
+      "scan__146_shigu__p27__10801__305f681a",
+      "scan__146_shigu__p26__10701__b498c536"
+    ]
+  },
+  {
+    "id": "scan_003",
+    "type": "scan",
+    "question": "道路交通事故检验、鉴定完成的期限一般不得超过多少日？经批准最长不得超过多少日？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p19__7501__5728cd06",
+      "scan__146_shigu__p25__10001__ed292212",
+      "scan__146_shigu__p21__8301__b9b63d09",
+      "text__157_chengxu__p2__205__4d40ab07",
+      "scan__146_shigu__p21__8501__bafbf7ee"
+    ]
+  },
+  {
+    "id": "scan_004",
+    "type": "scan",
+    "question": "哪些道路交通事故可以适用简易程序处理？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p4__901__9b377713",
+      "scan__146_shigu__p9__3501__88a5cdea",
+      "scan__146_shigu__p3__801__101d256b",
+      "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+      "scan__146_shigu__p10__3701__503005a3"
+    ]
+  },
+  {
+    "id": "scan_005",
+    "type": "scan",
+    "question": "除简易程序外，交通警察调查道路交通事故时不得少于几人？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__146_shigu__p11__4101__407c4e79",
+      "scan__146_shigu__p14__5701__0692553c",
+      "scan__146_shigu__p27__11001__44aab2c0",
+      "text__157_chengxu__p16__1201__58a21390",
+      "scan__146_shigu__p11__4301__0ca8243f"
+    ]
+  },
+  {
+    "id": "scan_006",
+    "type": "scan",
+    "question": "机动车交通事故责任强制保险的保险期间一般为多久？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__jiaoqiangxian_scan__p7__2901__00f62fbf",
+      "scan__jiaoqiangxian_scan__p7__2801__fff46854",
+      "scan__jiaoqiangxian_scan__p15__6401__524166f7",
+      "scan__jiaoqiangxian_scan__p14__6301__60b189b5",
+      "scan__jiaoqiangxian_scan__p7__2701__722bbc02"
+    ]
+  },
+  {
+    "id": "scan_007",
+    "type": "scan",
+    "question": "投保人对重要事项未履行如实告知义务的，保险公司解除合同前应书面通知，投保人应当自收到通知之日起几日内履行如实告知义务？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__jiaoqiangxian_scan__p6__2101__e9ec0fac",
+      "scan__jiaoqiangxian_scan__p5__1701__ddbb5273",
+      "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+      "scan__jiaoqiangxian_scan__p10__4001__4737df23",
+      "scan__jiaoqiangxian_scan__p6__2401__2ca61671"
+    ]
+  },
+  {
+    "id": "scan_008",
+    "type": "scan",
+    "question": "《校车安全管理条例》所称校车是指什么车辆？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__xiaoche_scan__p1__401__7aaa791c",
+      "scan__xiaoche_scan__p1__101__374c4852",
+      "scan__xiaoche_scan__p3__1501__2b0a7cdd",
+      "scan__xiaoche_scan__p6__3701__d588a981",
+      "scan__xiaoche_scan__p9__5601__aff4b183"
+    ]
+  },
+  {
+    "id": "scan_009",
+    "type": "scan",
+    "question": "《校车安全管理条例》规定校车应当多久进行一次机动车安全技术检验？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__xiaoche_scan__p5__2801__ceccd315",
+      "text__164_mps__p22__7201__3ef480ad",
+      "web__shanghai_dengji_gongzuo_guifan__p1__9301__2fc0bb57",
+      "text__164_mps__p4__1401__1969d79c",
+      "scan__xiaoche_scan__p6__3601__9cf2a15a"
+    ]
+  },
+  {
+    "id": "scan_010",
+    "type": "scan",
+    "question": "《报废机动车回收管理办法》自何时起施行？",
+    "colloquial": false,
+    "colloquial_group": "",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__baofei_huishou_scan__p1__101__d521766e",
+      "scan__baofei_huishou_scan__p9__3401__a2ebb8a7",
+      "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+      "text__163_jifen__p11__4201__1509d7b3",
+      "text__164_mps__p32__10801__8e961266"
+    ]
+  },
+  {
+    "id": "colloquial_001",
+    "type": "colloquial",
+    "question": "闯红灯扣几分",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p4__1301__0cdd1f46",
+      "text__163_jifen__p6__1501__6d00257b",
+      "text__163_jifen__p3__1001__694402ce",
+      "text__163_jifen__p3__1101__79940675",
+      "text__163_jifen__p6__1601__865d250b"
+    ]
+  },
+  {
+    "id": "colloquial_002",
+    "type": "colloquial",
+    "question": "车子年检去哪办",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "judge_rescue",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__xiaoche_scan__p6__3601__9cf2a15a",
+      "text__164_mps__p20__6301__4ac67cae",
+      "web__shanghai_dengji_gongzuo_guifan__p1__5701__c2b35065",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__14401__2b41fb44",
+      "web__shanghai_dengji_gongzuo_guifan__p1__13101__4b5b25fe"
+    ]
+  },
+  {
+    "id": "colloquial_003",
+    "type": "colloquial",
+    "question": "不戴头盔罚多少钱",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p6__1601__865d250b",
+      "text__daojiaofa__p10__10301__ebebfd49",
+      "text__daojiaofa__p6__5801__de4dbd3e",
+      "text__daojiaofa__p11__11201__ee8e2249",
+      "text__daojiaofa__p9__10201__f9b45ad1"
+    ]
+  },
+  {
+    "id": "colloquial_004",
+    "type": "colloquial",
+    "question": "号牌丢了怎么补办",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__shanghai_dengji_gongzuo_guifan__p1__8101__fb65c3f8",
+      "text__164_mps__p19__5901__a7add56b",
+      "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+      "text__164_mps__p19__5701__9cca9852",
+      "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70"
+    ]
+  },
+  {
+    "id": "colloquial_005",
+    "type": "colloquial",
+    "question": "换驾驶证要啥材料",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p19__7101__60ef5df5",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__9201__d635f2c9",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__13501__73aae98e"
+    ]
+  },
+  {
+    "id": "colloquial_006",
+    "type": "colloquial",
+    "question": "摩托车不戴头盔扣几分",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p6__1601__865d250b",
+      "text__daojiaofa__p6__5801__de4dbd3e",
+      "text__163_jifen__p6__1501__6d00257b",
+      "text__163_jifen__p3__1101__79940675",
+      "text__163_jifen__p3__1201__8b4e31be"
+    ]
+  },
+  {
+    "id": "colloquial_007",
+    "type": "colloquial",
+    "question": "实习期多长时间",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p23__8601__ee65dc15",
+      "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+      "text__163_jifen__p7__2301__bd23f7b5",
+      "text__162_mps__p23__8701__6521d4e0",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598"
+    ]
+  },
+  {
+    "id": "colloquial_008",
+    "type": "colloquial",
+    "question": "酒驾扣几分",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__163_jifen__p3__1101__79940675",
+      "text__163_jifen__p3__1001__694402ce",
+      "text__162_mps__p21__8001__b27caffd",
+      "text__163_jifen__p3__1201__8b4e31be",
+      "text__163_jifen__p6__1601__865d250b"
+    ]
+  },
+  {
+    "id": "colloquial_009",
+    "type": "colloquial",
+    "question": "车卖掉过户要什么材料",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__164_mps__p11__3001__a1657131",
+      "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+      "web__shanghai_dengji_gongzuo_guifan__p1__3601__6e780fc6",
+      "text__164_mps__p12__3401__a6018c13",
+      "text__164_mps__p12__3101__4f2b7b89"
+    ]
+  },
+  {
+    "id": "colloquial_010",
+    "type": "colloquial",
+    "question": "驾照期满换证去哪办",
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+      "text__162_mps__p19__7101__60ef5df5",
+      "text__162_mps__p22__8401__aa0d9ba3",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb"
+    ]
+  },
+  {
+    "id": "colloquial_011",
+    "type": "colloquial",
+    "question": "电动车最高能骑多快",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p11__1401__7a862ab2",
+      "text__daojiaofa__p7__6601__d8c97b79",
+      "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+      "text__daojiaofa_shishi_tiaoli__p35__12501__a11d2133",
+      "text__daojiaofa__p7__7701__9f56dc3c"
+    ]
+  },
+  {
+    "id": "colloquial_012",
+    "type": "colloquial",
+    "question": "电动车连电池最重能多重",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "judge_rescue",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p12__1501__a69a72e4",
+      "text__gb17761_2024__p16__2101__a1a70f99",
+      "text__gb17761_2024__p16__2102__6c9e59f6",
+      "text__gb17761_2024__p39__5101__e83a39e7",
+      "text__gb17761_2024__p20__2701__81ee1924"
+    ]
+  },
+  {
+    "id": "colloquial_013",
+    "type": "colloquial",
+    "question": "新车上正式牌前临牌能开多久",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "judge_rescue",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+      "text__164_mps__p18__5501__9d5f2d3f",
+      "text__164_mps__p18__5401__57386799",
+      "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70",
+      "text__164_mps__p20__6101__615585ce"
+    ]
+  },
+  {
+    "id": "colloquial_014",
+    "type": "colloquial",
+    "question": "驾驶证过期一年没换会咋样",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__162_mps__p24__8901__9bf377f5",
+      "text__162_mps__p24__8902__0f22569a",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+      "text__162_mps__p22__8401__aa0d9ba3",
+      "text__162_mps__p23__8501__9e7442c0"
+    ]
+  },
+  {
+    "id": "colloquial_015",
+    "type": "colloquial",
+    "question": "撞了车没人受伤要不要报警",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__daojiaofa_shishi_tiaoli__p29__9701__22c58da4",
+      "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+      "text__daojiaofa_shishi_tiaoli__p29__9801__20bcd678",
+      "text__daojiaofa__p8__8101__fecd1329",
+      "scan__146_shigu__p6__2001__ae0dfea9"
+    ]
+  },
+  {
+    "id": "colloquial_016",
+    "type": "colloquial",
+    "question": "校车要拿到啥许可才能接学生",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__164_mps__p21__7001__5d295c8d",
+      "scan__xiaoche_scan__p4__2201__d8eea2a3",
+      "text__164_mps__p21__6801__4ca01527",
+      "scan__xiaoche_scan__p12__7901__5b8a12fc",
+      "scan__xiaoche_scan__p4__2101__4f8d5e98"
+    ]
+  },
+  {
+    "id": "colloquial_017",
+    "type": "colloquial",
+    "question": "报废车能私下整车卖给别人吗",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "scan__baofei_huishou_scan__p5__1801__69fad660",
+      "scan__baofei_huishou_scan__p3__1001__c6bbb1db",
+      "scan__baofei_huishou_scan__p4__1501__e47be843",
+      "scan__baofei_huishou_scan__p7__2601__2c074952",
+      "scan__baofei_huishou_scan__p2__701__6886faa0"
+    ]
+  },
+  {
+    "id": "colloquial_018",
+    "type": "colloquial",
+    "question": "交强险保险标志要放车上吗",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 0.5,
+    "r20": 1.0,
+    "top5": [
+      "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+      "scan__jiaoqiangxian_scan__p13__5501__d4519534",
+      "scan__jiaoqiangxian_scan__p13__5701__abe05bdc",
+      "scan__jiaoqiangxian_scan__p13__5601__b7f3f440",
+      "scan__jiaoqiangxian_scan__p6__2201__c3dbade7"
+    ]
+  },
+  {
+    "id": "colloquial_019",
+    "type": "colloquial",
+    "question": "绍兴补个驾驶证本多少钱",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9"
+    ]
+  },
+  {
+    "id": "colloquial_020",
+    "type": "colloquial",
+    "question": "南宁考个汽车科目一交多少考试费",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+      "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+    ]
+  },
+  {
+    "id": "colloquial_021",
+    "type": "colloquial",
+    "question": "南宁考驾照第一次没过补考要钱不",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+      "table__nanning_jiaojing_shoufei__p1__101__75441719",
+      "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+    ]
+  },
+  {
+    "id": "colloquial_022",
+    "type": "colloquial",
+    "question": "C1驾照能不能开摩托",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "judge_rescue",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+      "text__daojiaofa__p6__5801__de4dbd3e",
+      "text__162_mps__p6__1801__0c883edb",
+      "text__162_mps__p7__2001__2b05d59a"
+    ]
+  },
+  {
+    "id": "colloquial_023",
+    "type": "colloquial",
+    "question": "电动车塑料件最多占多重比例",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": false,
+    "refused_pred": false,
+    "decision_source": "threshold",
+    "judge_verdict": "supported",
+    "r5": 1.0,
+    "r20": 1.0,
+    "top5": [
+      "text__gb17761_2024__p21__3001__4e37a2db",
+      "text__gb17761_2024__p4__502__c8c48b21",
+      "text__gb17761_2024__p3__202__df27496e",
+      "text__gb17761_2024__p12__1501__a69a72e4",
+      "text__gb17761_2024__p8__901__304def01"
+    ]
+  },
+  {
+    "id": "colloquial_024",
+    "type": "colloquial",
+    "question": "开网约车要什么资格证",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__162_mps__p15__5001__bbb5d317",
+      "text__162_mps__p15__4901__9e88dcab",
+      "text__162_mps__p11__3201__2d7b97db",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__4701__9b4a3898",
+      "web__shanghai_jiashizheng_yewu_guifan__p1__10501__fb77ac5f"
+    ]
+  },
+  {
+    "id": "colloquial_025",
+    "type": "colloquial",
+    "question": "二手车过户要交多少增值税",
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "should_refuse": true,
+    "refused_pred": true,
+    "decision_source": "threshold",
+    "judge_verdict": "unsupported",
+    "r5": null,
+    "r20": null,
+    "top5": [
+      "text__164_mps__p27__9301__274c0380",
+      "text__daojiaofa__p11__10901__8295b241",
+      "web__shanghai_dengji_gongzuo_guifan__p1__9001__185a53b5",
+      "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+      "text__164_mps__p8__2101__42995ca2"
+    ]
+  }
+]

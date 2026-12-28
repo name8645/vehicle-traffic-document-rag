@@ -70,6 +70,8 @@ class Settings(BaseSettings):
     api_llm_model: str = ""
     api_llm_api_key: str = ""
     llm_fallback_enabled: bool = True  # LLM 不可用时返回检索片段与引用
+    # API 模式调用失败时自动切回本地 profile 重试（需本地 profile 已配置且在线）；关闭后直接降级为检索片段
+    llm_api_fallback_to_local: bool = True
     # LLM 无依据判官：仅在 llm_api_key 非空时生效；无 key 时自动退回纯阈值口径
     llm_judge_enabled: bool = True
     llm_judge_max_hits: int = 5

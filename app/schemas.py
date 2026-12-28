@@ -139,7 +139,7 @@ class ChatResponse(BaseModel):
     judge_verdict: str = ""
     llm_provider: str = ""
     llm_model: str = ""
-    generation_source: Literal["llm", "llm_refusal", "fallback", "refused", ""] = ""
+    generation_source: Literal["llm", "llm_refusal", "llm_local_fallback", "fallback", "refused", ""] = ""
 
 
 class IngestRequest(BaseModel):

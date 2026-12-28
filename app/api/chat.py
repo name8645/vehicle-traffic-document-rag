@@ -16,7 +16,7 @@ from app.config import get_settings
 from app.errors import IndexNotReadyError, RetrievalError
 from app.generation.citations import build_context
 from app.generation.judge import get_default_judges
-from app.generation.llm import LLMClient, fallback_answer
+from app.generation.llm import LLMClient, fallback_answer, local_fallback_client
 from app.generation.prompts import PROMPT_VERSION, REFUSAL_MESSAGE
 from app.generation.refusal import decide_refusal, refusal_response
 from app.logging_utils import Timer, log_request
@@ -122,6 +122,7 @@ def chat(req: ChatRequest):
     timer = Timer()
     trace_id = uuid.uuid4().hex[:12]
     trace, hits, citations, context, decision = _prepare(req)
+    settings = get_settings()
     llm = LLMClient()
     provider, model = _llm_identity(llm)
     refused = decision.refused
@@ -144,11 +145,35 @@ def chat(req: ChatRequest):
                         hit = True
                         generation_source = "llm"
                 except Exception as e:
-                    answer = fallback_answer(hits, citations)
-                    degraded = True
-                    degraded_reason = f"{type(e).__name__}: {e}"[:300]
-                    hit = True
-                    generation_source = "fallback"
+                    api_reason = f"{type(e).__name__}: {e}"[:250]
+                    fb = (
+                        local_fallback_client(settings, llm)
+                        if llm.provider == "api" and settings.llm_api_fallback_to_local
+                        else None
+                    )
+                    if fb is not None:
+                        try:
+                            answer = fb.generate(req.query, context)
+                            provider, model = fb.provider, fb.model
+                            degraded = True
+                            degraded_reason = f"API 调用失败，已自动切换本地模型：{api_reason}"[:300]
+                            refused = _is_self_refusal(answer)
+                            hit = not refused
+                            generation_source = "llm_refusal" if refused else "llm_local_fallback"
+                        except Exception as fe:
+                            answer = fallback_answer(hits, citations)
+                            degraded = True
+                            degraded_reason = (
+                                f"API 与本地模型均失败：{api_reason} / {type(fe).__name__}: {fe}"[:300]
+                            )
+                            hit = True
+                            generation_source = "fallback"
+                    else:
+                        answer = fallback_answer(hits, citations)
+                        degraded = True
+                        degraded_reason = api_reason
+                        hit = True
+                        generation_source = "fallback"
             else:
                 answer = fallback_answer(hits, citations)
                 degraded = True
@@ -180,6 +205,7 @@ def chat(req: ChatRequest):
         hit_final = not refused
         degraded_local = False
         degraded_reason_local = ""
+        provider_final, model_final = provider, model
         source = "refused" if refused else ""
         yield _sse(
             "references",
@@ -212,10 +238,39 @@ def chat(req: ChatRequest):
                         yield _sse("delta", {"text": chunk})
                 except Exception as e:
                     degraded_local = True
-                    degraded_reason_local = f"{type(e).__name__}: {e}"[:300]
+                    api_reason = f"{type(e).__name__}: {e}"[:250]
+                    degraded_reason_local = api_reason
                     if not emitted:
-                        source = "fallback"
-                        yield _sse("delta", {"text": fallback_answer(hits, citations)})
+                        fb = (
+                            local_fallback_client(settings, llm)
+                            if llm.provider == "api" and settings.llm_api_fallback_to_local
+                            else None
+                        )
+                        if fb is not None:
+                            try:
+                                full_text = ""
+                                for chunk in fb.stream(req.query, context):
+                                    if not chunk:
+                                        continue
+                                    full_text += chunk
+                                    yield _sse("delta", {"text": chunk})
+                                provider_final, model_final = fb.provider, fb.model
+                                degraded_reason_local = f"API 调用失败，已自动切换本地模型：{api_reason}"[:300]
+                                if _is_self_refusal(full_text):
+                                    refused_final = True
+                                    hit_final = False
+                                    source = "llm_refusal"
+                                else:
+                                    source = "llm_local_fallback"
+                            except Exception as fe:
+                                degraded_reason_local = (
+                                    f"API 与本地模型均失败：{api_reason} / {type(fe).__name__}: {fe}"[:300]
+                                )
+                                source = "fallback"
+                                yield _sse("delta", {"text": fallback_answer(hits, citations)})
+                        else:
+                            source = "fallback"
+                            yield _sse("delta", {"text": fallback_answer(hits, citations)})
                     else:
                         source = "llm"
                         yield _sse(
@@ -256,14 +311,14 @@ def chat(req: ChatRequest):
                 "threshold_refused": decision.threshold_refused,
                 "judge_verdict": decision.judge_verdict,
                 "latency_ms": latency,
-                "llm_provider": provider,
-                "llm_model": model,
+                "llm_provider": provider_final,
+                "llm_model": model_final,
                 "generation_source": source,
             },
         )
         _log(
             req, trace_id, len(citations), refused_final, degraded_local, latency,
-            decision.judge_verdict, provider, model, source, degraded_reason_local,
+            decision.judge_verdict, provider_final, model_final, source, degraded_reason_local,
         )
 
     return StreamingResponse(

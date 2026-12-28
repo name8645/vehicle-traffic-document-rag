@@ -44,7 +44,7 @@
 
 ## 5. 评测口径
 
-- 评测集 75 条反向从文档造题：single_hop 20 / multi_hop 15 / table 15 / refuse 15 / scan 10（`scripts/make_eval_set.py`，人工核对 gold_answer，锚点自动定位 gold_chunk_ids，全部命中）。
+- 评测集 v2 共 100 条：冻结 v1 核心 75 条（single_hop 20 / multi_hop 15 / table 15 / refuse 15 / scan 10）+ 25 条短口语（原 10 探针原样固化 + 15 条新造题，含 2 条库外拒答），`scripts/make_eval_set_v2.py` 生成并自校验，人工核对 gold_answer，锚点自动定位 gold_chunk_ids，全部命中；`scripts/make_eval_set.py` 默认只改写冻结的 `eval_set_v1.json`。
 - Recall@5：最终 top5 与 gold_chunk_ids 的召回比例；Recall@20：检索候选池（A=向量 top20，其余=RRF 融合 top20）召回；拒答准确率：应拒答题中被判拒答的比例；P95：单题检索耗时 95 分位。
 - 误拒率：非拒答题被判拒答的比例（`false_refusal_rate`），与拒答准确率一起报告。
 - 忠实度与生成质量：
@@ -74,4 +74,4 @@
 - **输出与可追踪**：`/chat` JSON 与 SSE 共用同一准备与拒答判定逻辑，响应/`done` 事件带 `llm_provider`、`llm_model`、`generation_source`（`llm` / `llm_refusal` / `fallback` / `refused`）、`degraded_reason`；SSE 自拒答按累计全文统一判定 `refused=true`；流式中断发 `error` 事件（统一信封），已输出部分时不追加降级文本。`Citation.kind` 标记 `text/table/ocr` 并带 `table_id`。请求日志记录 provider/model/source/degraded_reason。
 - **统一错误信封**：`app/errors.py` 将 `AppError`、`RequestValidationError`（422 `VALIDATION_ERROR`）、`StarletteHTTPException`、兜底 `Exception` 统一为 `{"code","message","detail"}`；`/api/eval` 的 `ValueError` 改为 `ParseError` 映射，不改变评测口径。
 - **健康状态**：`/health` 增加 `warnings`，双索引为 0 或不一致时 `status=degraded`；`/api/overview` 返回 `index_counts / index_ready / llm_reachable / llm_provider / llm_model / llm_base_url / llm / documents / doc_type_counts`。
-- **验证**：`tests/test_multimodal_llm_switch.py` 覆盖图片 OCR 与选择器、GBK HTML、错误信封、不兼容上传、引用 modality、JSON/SSE 自拒答一致、流式中断 error 事件、配置切换/掩码/持久化/恢复、判官缓存随 provider 变化；全量 `pytest tests -q` 49 passed。实机验证：local 模式真实生成与 SSE、mock OpenAI 兼容服务切换 API 模式后 JSON/SSE 与日志追踪、切回 local 恢复、图片上传入库与引用 `kind=ocr`。
+- **验证**：`tests/test_multimodal_llm_switch.py` 覆盖图片 OCR 与选择器、GBK HTML、错误信封、不兼容上传、引用 modality、JSON/SSE 自拒答一致、流式中断 error 事件、配置切换/掩码/持久化/恢复、判官缓存随 provider 变化；`tests/test_eval_v2.py` 覆盖 v2 评测集与子集指标；`tests/test_fallback_and_multipage.py` 覆盖 API 失败自动回退本地（JSON/SSE/双失败/开关关闭）、多页 TIFF OCR；全量 `pytest tests -q` **58 passed**。实机验证：local 模式真实生成与 SSE、mock OpenAI 兼容服务切换 API 模式后 JSON/SSE 与日志追踪、切回 local 恢复、图片上传入库与引用 `kind=ocr`。

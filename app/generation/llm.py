@@ -82,6 +82,28 @@ class LLMClient:
             self.settings.llm_base_url, self.settings.llm_model, self.settings.llm_api_key, timeout
         )
 
+    @classmethod
+    def for_profile(
+        cls,
+        provider: str,
+        base_url: str,
+        model: str,
+        api_key: str,
+        settings=None,
+    ) -> "LLMClient":
+        """基于指定 profile 构造独立客户端（settings 副本），不影响全局生效配置。"""
+        s = (settings or get_settings()).model_copy(
+            update={
+                "llm_provider": provider,
+                "llm_base_url": base_url,
+                "llm_model": model,
+                "llm_api_key": api_key,
+            }
+        )
+        obj = cls.__new__(cls)
+        obj.settings = s
+        return obj
+
     def _payload(self, query: str, context: str, stream: bool) -> dict:
         return {
             "model": self.settings.llm_model,
@@ -170,3 +192,16 @@ def fallback_answer(hits: list[RetrievedHit], citations: list[Citation]) -> str:
         body = hit.chunk.content if hit else c.excerpt
         parts.append(f"[{c.index}] 《{c.title}》{page_label(c.page, c.page_end)}\n{body}\n来源：{c.source_url}")
     return "\n".join(parts)
+
+
+def local_fallback_client(settings=None, active: LLMClient | None = None) -> LLMClient | None:
+    """云端 API 失败时的本地回退客户端；本地 profile 未配置或与当前生效地址相同则返回 None。"""
+    s = settings or get_settings()
+    base = (getattr(s, "local_llm_base_url", "") or "").strip().rstrip("/")
+    model = (getattr(s, "local_llm_model", "") or "").strip()
+    key = (getattr(s, "local_llm_api_key", "") or "").strip()
+    if not (base and model and key):
+        return None
+    if active is not None and (base == active.base_url and model == active.model):
+        return None
+    return LLMClient.for_profile("local", base, model, key, settings=s)

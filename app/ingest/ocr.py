@@ -217,16 +217,21 @@ class ImageOcrParser(BaseParser):
             import numpy as np
             from PIL import Image, ImageOps
 
+            pages_lines: list[list[tuple[str, float]]] = []
             with Image.open(path) as im:
-                im = ImageOps.exif_transpose(im).convert("RGB")
-                arr = np.ascontiguousarray(np.asarray(im))
+                # 多页 TIFF / 动图逐帧 OCR，页码与扫描件 PDF 一致从 1 递增
+                for pno in range(getattr(im, "n_frames", 1)):
+                    im.seek(pno)
+                    frame = ImageOps.exif_transpose(im).convert("RGB")
+                    arr = np.ascontiguousarray(np.asarray(frame))
+                    raw = self._ocr._ocr_ndarray(arr)
+                    raw = [r for r in raw if r[2] >= self._ocr.min_conf and r[1]]
+                    pages_lines.append(self._ocr._cluster_lines(raw))
         except Exception as e:
             raise ParseError(f"图片无法读取：{path.name}", {"reason": f"{type(e).__name__}: {e}"}) from e
         self.page_confidence = {}
-        raw = self._ocr._ocr_ndarray(arr)
-        raw = [r for r in raw if r[2] >= self._ocr.min_conf and r[1]]
-        lines = self._ocr._cluster_lines(raw)
-        if lines:
-            self.page_confidence[1] = round(sum(c for _, c in lines) / len(lines), 4)
+        for pno, lines in enumerate(pages_lines, start=1):
+            if lines:
+                self.page_confidence[pno] = round(sum(c for _, c in lines) / len(lines), 4)
         self._ocr.page_confidence = self.page_confidence
-        return self._ocr._blocks_from_pages(doc, [lines])
+        return self._ocr._blocks_from_pages(doc, pages_lines)
