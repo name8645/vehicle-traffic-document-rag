@@ -14,6 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULT: dict = {"base": BASE, "checks": []}
 
 
+def env_llm() -> dict:
+    """从本地 .env 读取云端 profile（仅用于验收请求，不打印明文密钥）。"""
+    from dotenv import dotenv_values
+
+    d = dotenv_values(ROOT / ".env")
+    return {
+        "provider": "api",
+        "base_url": d.get("API_LLM_BASE_URL") or "",
+        "model": d.get("API_LLM_MODEL") or "",
+        "api_key": d.get("API_LLM_API_KEY") or "",
+    }
+
+
 def http(method: str, path: str, payload=None, timeout: int = 120):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
     headers = {"Content-Type": "application/json"} if data else {}
@@ -52,10 +65,10 @@ def main() -> int:
     # 1. 容器代码版本与镜像
     v = subprocess.run(
         ["docker", "exec", "vehicle-rag-app", "/opt/venv/bin/python", "-c",
-         "from app.retrieval.query_rewrite import COLLOQUIAL_SYNONYMS; from app.generation.prompts import PROMPT_VERSION; print(len(COLLOQUIAL_SYNONYMS), PROMPT_VERSION)"],
+         "from app.retrieval.query_rewrite import COLLOQUIAL_SYNONYMS; from app.generation.prompts import PROMPT_VERSION; from app.generation.llm import sanitize_error; print(len(COLLOQUIAL_SYNONYMS), PROMPT_VERSION, callable(sanitize_error))"],
         capture_output=True, text=True,
     )
-    check("container_code_version", v.returncode == 0 and "11 v1.1" in v.stdout, (v.stdout or v.stderr).strip())
+    check("container_code_version", v.returncode == 0 and "11 v1.1 True" in v.stdout, (v.stdout or v.stderr).strip())
 
     # 2. /health
     st, raw = http("GET", "/health")
@@ -68,11 +81,27 @@ def main() -> int:
     ov = json.loads(raw)
     check("overview_llm", st == 200 and ov.get("llm_reachable") is True, {k: ov.get(k) for k in ("llm_reachable", "provider", "model", "vector_count", "bm25_count")})
 
-    # 4. /api/llm/config 掩码
+    # 4. /api/llm/config 掩码与容器双档配置
     st, raw = http("GET", "/api/llm/config")
     cfg = json.loads(raw)
+    profiles = cfg.get("profiles") or {}
     has_mask = "****" in (cfg.get("active", {}).get("key_masked") or "")
-    check("llm_config_masked", st == 200 and has_mask and cfg.get("provider") == "local", {"provider": cfg.get("provider"), "key_masked": cfg.get("active", {}).get("key_masked")})
+    check("llm_config_masked", st == 200 and has_mask and cfg.get("provider") == "api"
+          and "host.docker.internal" in (profiles.get("local", {}).get("base_url") or ""),
+          {"provider": cfg.get("provider"), "model": cfg.get("active", {}).get("model"),
+           "key_masked": cfg.get("active", {}).get("key_masked"),
+           "local_base_url": profiles.get("local", {}).get("base_url")})
+
+    # 4b. 真实云端 API 连通性（/api/llm/test，不落盘、不切换）
+    cloud = env_llm()
+    if cloud["api_key"]:
+        try:
+            st, raw = http("POST", "/api/llm/test", cloud, timeout=90)
+            t = json.loads(raw)
+            check("cloud_api_test", st == 200 and t.get("ok") is True and t.get("provider") == "api",
+                  {"ok": t.get("ok"), "model": t.get("model"), "latency_ms": t.get("latency_ms"), "detail": t.get("detail")})
+        except Exception as e:
+            check("cloud_api_test", False, str(e))
 
     # 5. /chat JSON：核心 + 新口语扩词 + 库外拒答
     cases = [
@@ -91,6 +120,7 @@ def main() -> int:
             st == 200
             and b.get("refused") is expect_refuse
             and b.get("generation_source") == ("refused" if expect_refuse else "llm")
+            and b.get("llm_provider") == "api"
             and len(b.get("citations") or []) > 0
             and (keywords is None or all(k in b.get("answer", "") for k in keywords))
         )
@@ -109,7 +139,7 @@ def main() -> int:
     datas = [json.loads(ln[6:]) for ln in raw.splitlines() if ln.startswith("data: ")]
     sse_text = "".join(d.get("text", "") for d in datas if "text" in d)
     done = datas[-1] if datas else {}
-    check("chat_sse", st == 200 and events[0] == "references" and events[-1] == "done" and "event: error" not in raw and "6" in sse_text and "分" in sse_text and done.get("generation_source") == "llm", {
+    check("chat_sse", st == 200 and events[0] == "references" and events[-1] == "done" and "event: error" not in raw and "6" in sse_text and "分" in sse_text and done.get("generation_source") == "llm" and done.get("llm_provider") == "api", {
         "events_head": events[:3], "events_tail": events[-2:], "source": done.get("generation_source"), "answer_head": sse_text[:100],
     })
 
@@ -161,6 +191,24 @@ def main() -> int:
         check("health_after_upload", h2.get("index_counts", {}).get("vector") == h2.get("index_counts", {}).get("bm25") > 1396, h2.get("index_counts"))
     except Exception as e:
         check("ingest_upload_image", False, str(e))
+
+    # 8b. 真实 API 失败（错误 key → 401）自动回退本地模型，测完恢复真实配置
+    if cloud["api_key"]:
+        bad = dict(cloud, api_key="sk-" + "0" * 32)
+        try:
+            http("PUT", "/api/llm/config", bad, timeout=90)
+            _, raw = http("POST", "/chat", {"query": "闯红灯扣几分", "mode": "json"}, timeout=180)
+            fb = json.loads(raw)
+            reason = fb.get("degraded_reason") or ""
+            check("cloud_failure_fallback_local", fb.get("generation_source") == "llm_local_fallback"
+                  and fb.get("llm_provider") == "local" and fb.get("degraded") is True
+                  and "6" in fb.get("answer", "") and cloud["api_key"] not in reason,
+                  {"source": fb.get("generation_source"), "provider": fb.get("llm_provider"),
+                   "key_leaked": cloud["api_key"] in reason, "answer_head": fb.get("answer", "")[:100]})
+        except Exception as e:
+            check("cloud_failure_fallback_local", False, str(e))
+        finally:
+            http("PUT", "/api/llm/config", cloud, timeout=90)
 
     # 9. 容器日志
     lg = subprocess.run(["docker", "logs", "--tail", "60", "vehicle-rag-app"], capture_output=True, text=True)

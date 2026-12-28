@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = "gpt-4o-mini"
-    llm_timeout: float = 30.0
+    llm_timeout: float = 120.0  # 云端大模型首包偶发较慢，默认放宽；可用 .env LLM_TIMEOUT 覆盖
     # 双档模型服务配置（可选环境变量；更推荐在前端「模型服务」面板配置并保存到 data/runtime/llm_config.json）
     local_llm_base_url: str = ""
     local_llm_model: str = ""

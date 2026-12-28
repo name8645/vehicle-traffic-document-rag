@@ -16,7 +16,7 @@ from app.config import get_settings
 from app.errors import IndexNotReadyError, RetrievalError
 from app.generation.citations import build_context
 from app.generation.judge import get_default_judges
-from app.generation.llm import LLMClient, fallback_answer, local_fallback_client
+from app.generation.llm import LLMClient, fallback_answer, local_fallback_client, sanitize_error
 from app.generation.prompts import PROMPT_VERSION, REFUSAL_MESSAGE
 from app.generation.refusal import decide_refusal, refusal_response
 from app.logging_utils import Timer, log_request
@@ -145,7 +145,9 @@ def chat(req: ChatRequest):
                         hit = True
                         generation_source = "llm"
                 except Exception as e:
-                    api_reason = f"{type(e).__name__}: {e}"[:250]
+                    api_reason = sanitize_error(
+                        f"{type(e).__name__}: {e}", getattr(getattr(llm, "settings", None), "llm_api_key", None)
+                    )
                     fb = (
                         local_fallback_client(settings, llm)
                         if llm.provider == "api" and settings.llm_api_fallback_to_local
@@ -163,8 +165,9 @@ def chat(req: ChatRequest):
                         except Exception as fe:
                             answer = fallback_answer(hits, citations)
                             degraded = True
-                            degraded_reason = (
-                                f"API 与本地模型均失败：{api_reason} / {type(fe).__name__}: {fe}"[:300]
+                            degraded_reason = sanitize_error(
+                                f"API 与本地模型均失败：{api_reason} / {type(fe).__name__}: {fe}",
+                                getattr(getattr(llm, "settings", None), "llm_api_key", None),
                             )
                             hit = True
                             generation_source = "fallback"
@@ -238,7 +241,9 @@ def chat(req: ChatRequest):
                         yield _sse("delta", {"text": chunk})
                 except Exception as e:
                     degraded_local = True
-                    api_reason = f"{type(e).__name__}: {e}"[:250]
+                    api_reason = sanitize_error(
+                        f"{type(e).__name__}: {e}", getattr(getattr(llm, "settings", None), "llm_api_key", None)
+                    )
                     degraded_reason_local = api_reason
                     if not emitted:
                         fb = (
@@ -293,7 +298,9 @@ def chat(req: ChatRequest):
                 source = "fallback"
                 yield _sse("delta", {"text": fallback_answer(hits, citations)})
         except Exception as e:
-            degraded_reason_local = degraded_reason_local or f"{type(e).__name__}: {e}"[:300]
+            degraded_reason_local = degraded_reason_local or sanitize_error(
+                f"{type(e).__name__}: {e}", getattr(getattr(llm, "settings", None), "llm_api_key", None)
+            )
             yield _sse(
                 "error",
                 {"code": "GENERATION_ERROR", "message": "生成过程异常，请稍后重试", "detail": degraded_reason_local},

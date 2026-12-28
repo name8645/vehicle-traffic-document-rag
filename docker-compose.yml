@@ -14,10 +14,9 @@ services:
       - path: .env
         required: false
     environment:
-      # 容器内无法用 localhost 访问宿主机 llama-server（11434），Docker Desktop 走 host.docker.internal
-      LLM_PROVIDER: local
-      LLM_BASE_URL: http://host.docker.internal:11434/v1
-      LLM_MODEL: qwen3.5-9b
+      # 容器内无法用 localhost/127.0.0.1 访问宿主机 llama-server（11434），强制覆盖本地 profile 地址
+      # provider 与云端 API 配置来自 .env（LLM_PROVIDER / API_LLM_*），运行时也可在前端「模型服务」面板切换
+      LOCAL_LLM_BASE_URL: http://host.docker.internal:11434/v1
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

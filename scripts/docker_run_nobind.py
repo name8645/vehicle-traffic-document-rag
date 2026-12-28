@@ -53,9 +53,8 @@ def main() -> None:
         "--entrypoint", "/opt/venv/bin/python",
         "-p", f"{args.host_port}:8000",
         "--env-file", ".env",
-        "-e", "LLM_PROVIDER=local",
-        "-e", "LLM_BASE_URL=http://host.docker.internal:11434/v1",
-        "-e", "LLM_MODEL=qwen3.5-9b",
+        # 容器内本地回退 profile 必须走 host.docker.internal；provider 与云端 key 由 .env 提供
+        "-e", "LOCAL_LLM_BASE_URL=http://host.docker.internal:11434/v1",
         "--add-host", "host.docker.internal:host-gateway",
         "--restart", "unless-stopped",
         "-w", "/app",

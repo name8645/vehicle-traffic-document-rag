@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import json
+import re
+import time
 from collections.abc import Iterator
 
 import httpx
@@ -14,6 +16,60 @@ from app.config import get_settings
 from app.generation.citations import page_label
 from app.generation.prompts import SYSTEM_PROMPT
 from app.schemas import Citation, RetrievedHit
+
+# 云端 API 常见瞬时故障：限流与网关 5xx；其余 4xx（如 401/400）不重试
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+MAX_RETRIES = 2
+RETRY_BACKOFF_SEC = (0.5, 1.5)
+
+
+def sanitize_error(text: str, api_key: str | None = None) -> str:
+    """清理错误信息中的密钥，避免云厂商错误体回显密钥进入日志或前端。"""
+    s = str(text or "")
+    if api_key and len(api_key) >= 6:
+        s = s.replace(api_key, "****")
+    s = re.sub(r"(?i)(bearer\s+)\S+", r"\1****", s)
+    s = re.sub(r"\bsk-[A-Za-z0-9_\-]{12,}\b", "sk-****", s)
+    return s[:300]
+
+
+def _post_with_retry(
+    client: httpx.Client, url: str, headers: dict[str, str], payload: dict
+) -> httpx.Response:
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            resp = client.post(url, headers=headers, json=payload)
+            if resp.status_code in RETRYABLE_STATUS and attempt < MAX_RETRIES:
+                time.sleep(RETRY_BACKOFF_SEC[attempt])
+                continue
+            return resp
+        except httpx.TransportError:
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_BACKOFF_SEC[attempt])
+                continue
+            raise
+    raise RuntimeError("unreachable")
+
+
+def _stream_with_retry(
+    client: httpx.Client, url: str, headers: dict[str, str], payload: dict
+) -> httpx.Response:
+    """流式建连阶段做瞬时故障重试；一旦开始读流则不再重试，避免重复输出。"""
+    req = client.build_request("POST", url, headers=headers, json=payload)
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            resp = client.send(req, stream=True)
+            if resp.status_code in RETRYABLE_STATUS and attempt < MAX_RETRIES:
+                resp.close()
+                time.sleep(RETRY_BACKOFF_SEC[attempt])
+                continue
+            return resp
+        except httpx.TransportError:
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_BACKOFF_SEC[attempt])
+                continue
+            raise
+    raise RuntimeError("unreachable")
 
 
 class LLMClient:
@@ -64,17 +120,17 @@ class LLMClient:
         }
         try:
             with httpx.Client(timeout=timeout) as client:
-                resp = client.post(url, headers=headers, json=payload)
+                resp = _post_with_retry(client, url, headers, payload)
                 if resp.status_code >= 400:
-                    return False, f"HTTP {resp.status_code}: {resp.text[:200]}"
+                    return False, sanitize_error(f"HTTP {resp.status_code}: {resp.text[:200]}", api_key)
                 data = resp.json()
                 choice = (data.get("choices") or [{}])[0]
                 content = (choice.get("message") or {}).get("content")
                 if content is None:
-                    return False, f"返回 content 为空: {str(data)[:200]}"
+                    return False, sanitize_error(f"返回 content 为空: {str(data)[:200]}", api_key)
                 return True, (content.strip() or "OK")
         except Exception as e:
-            return False, f"{type(e).__name__}: {e}"
+            return False, sanitize_error(f"{type(e).__name__}: {e}", api_key)
 
     def ping(self, timeout: float = 60.0) -> tuple[bool, str]:
         """实测当前生效的 LLM 服务与模型 alias 可用。"""
@@ -127,10 +183,15 @@ class LLMClient:
     def generate(self, query: str, context: str) -> str:
         if not self.available:
             raise RuntimeError("LLM_API_KEY 未配置")
+        key = self.settings.llm_api_key
         with httpx.Client(timeout=self.settings.llm_timeout) as client:
-            resp = client.post(self._endpoint(), headers=self._headers(), json=self._payload(query, context, False))
+            resp = _post_with_retry(
+                client, self._endpoint(), self._headers(), self._payload(query, context, False)
+            )
             if resp.status_code >= 400:
-                raise RuntimeError(f"LLM HTTP {resp.status_code}: {resp.text[:200]}")
+                raise RuntimeError(
+                    sanitize_error(f"LLM HTTP {resp.status_code}: {resp.text[:200]}", key)
+                )
             data = resp.json()
             return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
 
@@ -148,21 +209,28 @@ class LLMClient:
         }
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
+        key = self.settings.llm_api_key
         with httpx.Client(timeout=self.settings.llm_timeout) as client:
-            resp = client.post(self._endpoint(), headers=self._headers(), json=payload)
+            resp = _post_with_retry(client, self._endpoint(), self._headers(), payload)
             if resp.status_code >= 400:
-                raise RuntimeError(f"LLM HTTP {resp.status_code}: {resp.text[:200]}")
+                raise RuntimeError(
+                    sanitize_error(f"LLM HTTP {resp.status_code}: {resp.text[:200]}", key)
+                )
             data = resp.json()
             return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
 
     def stream(self, query: str, context: str) -> Iterator[str]:
         if not self.available:
             raise RuntimeError("LLM_API_KEY 未配置")
+        key = self.settings.llm_api_key
         with httpx.Client(timeout=self.settings.llm_timeout) as client:
-            with client.stream("POST", self._endpoint(), headers=self._headers(), json=self._payload(query, context, True)) as resp:
+            resp = _stream_with_retry(
+                client, self._endpoint(), self._headers(), self._payload(query, context, True)
+            )
+            try:
                 if resp.status_code >= 400:
                     body = resp.read().decode("utf-8", errors="ignore")[:200]
-                    raise RuntimeError(f"LLM HTTP {resp.status_code}: {body}")
+                    raise RuntimeError(sanitize_error(f"LLM HTTP {resp.status_code}: {body}", key))
                 for line in resp.iter_lines():
                     line = line.decode("utf-8", errors="ignore") if isinstance(line, bytes) else line
                     line = line.strip()
@@ -182,6 +250,8 @@ class LLMClient:
                     content = delta.get("content")
                     if content:
                         yield content
+            finally:
+                resp.close()
 
 
 def fallback_answer(hits: list[RetrievedHit], citations: list[Citation]) -> str:
