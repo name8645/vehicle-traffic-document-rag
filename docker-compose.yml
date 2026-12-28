@@ -7,11 +7,19 @@ services:
         PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     container_name: vehicle-rag-app
     ports:
-      - "8000:8000"
+      # 宿主机 8000 留给本机后端；容器映射 8001 便于两边并存对比
+      - "8001:8000"
     # .env 不存在时不报错（无 LLM_API_KEY 时 /chat 走降级模式）
     env_file:
       - path: .env
         required: false
+    environment:
+      # 容器内无法用 localhost 访问宿主机 llama-server（11434），Docker Desktop 走 host.docker.internal
+      LLM_PROVIDER: local
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LLM_MODEL: qwen3.5-9b
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       # raw 必须可写：/ingest/upload 落盘到 data/raw/uploads
       - ./data/raw:/app/data/raw

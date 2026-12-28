@@ -6,16 +6,18 @@ ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1
 ARG PIP_INDEX_URL=https://pypi.org/simple
 ARG TORCH_CPU_INDEX=https://download.pytorch.org/whl/cpu
 WORKDIR /build
-COPY requirements.txt requirements-ocr.txt ./
+# 拆层缓存：系统依赖与 torch 一层、OCR 依赖一层、主依赖一层；改主依赖不必重下 torch/OCR
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
     && python -m venv /opt/venv \
     && /opt/venv/bin/pip install --upgrade pip \
     # 先装 CPU 版 torch：PyPI 的 Linux torch 默认捆绑 CUDA，2GB+，CPU 容器用不上
     && /opt/venv/bin/pip install --index-url "$TORCH_CPU_INDEX" "torch>=2.3.0" \
-    && /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements.txt \
-    && /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements-ocr.txt \
     && apt-get purge -y build-essential && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
+COPY requirements-ocr.txt ./
+RUN /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements-ocr.txt
+COPY requirements.txt ./
+RUN /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements.txt
 
 FROM python:3.11-slim AS runtime
 ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \

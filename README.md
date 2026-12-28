@@ -90,17 +90,20 @@ Dockerfile / docker-compose.yml / requirements*.txt / .env.example
 # 本地
 D:/Anaconda3/python.exe -m uvicorn app.main:app --reload --port 8000
 
-# Docker（镜像 CPU 版 torch，约 1.2GB；models/ 只读挂载，data/ 与 logs/ 挂载宿主）
-docker compose up --build -d
+# Docker（镜像 CPU 版 torch + RapidOCR，磁盘约 3.53GB；宿主 8000 留给本机后端，容器映射 8001）
+PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ docker compose build app
+docker compose up -d --no-build
 docker compose ps                     # 等 healthy
-curl -s http://127.0.0.1:8000/health
+curl -s http://127.0.0.1:8001/health
 ```
 
 Docker 注意事项：
 
-- 需 Docker Desktop（Windows 需管理员权限并启用 WSL2）。镜像数据默认在 C 盘，装完在 Settings → Resources → Advanced 把 Disk image location 改到 `D:\DockerData`。
-- 本机 Docker Hub 不通，拉 `python:3.11-slim` 前在 Docker Engine 配置 `registry-mirrors`（如 `https://docker.m.daocloud.io`）；pip 走 `PIP_INDEX_URL` 构建参数，国内可传 `--build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/` 或写进 `.env`。
-- `.env` 可选：不存在时 compose 不报错，`/chat` 走降级模式。
+- **已实测（2026-12-28）**：`rag-app:latest` 构建并运行通过，`/health` 返回 `ok`（vector/bm25 均 1396），`overview` 中 `llm_reachable=true`（容器通过 `http://host.docker.internal:11434/v1` 访问宿主机 llama-server，compose 已用 `environment` 覆盖 `.env` 的 `localhost` 地址并配置 `extra_hosts`），JSON/SSE `/chat` 与前端均验证正常。`requirements.txt` 已补 `python-multipart==0.0.34`（此前漏写导致干净容器启动崩溃）；`Dockerfile` 已将 torch、OCR、主依赖拆为独立缓存层。
+- **本机文件共享异常时的替代启动**：本机 Docker Desktop 迁移 `vm-data` 后 virtiofs 挂载报 `Invalid argument`（纯 ASCII 路径亦如此），可使用无 bind mount 方式把数据灌入容器原生文件系统：`D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate`（端口同为 8001）。正常机器直接用上面的 `docker compose` 即可。
+- 存储位置与内存：本机 `DataFolder=D:\Docker`，虚拟磁盘位于 `D:\Docker\vm-data\DockerDesktop.raw`（上限 32GB）。注意 Docker Desktop 禁止把磁盘镜像放在安装目录内（`D:\Docker\Docker\vm-data` 会被拒绝）。`MemoryMiB` 设为 `4096`（16GB 主机更稳；设 8192 时宿主可用内存紧张曾导致 VM 崩溃退出）。
+- 基础镜像 `python:3.11-slim` 若 Docker Hub 直连失败，可在 Docker Engine 配 `registry-mirrors`；pip 源通过环境变量 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/` 传给 build arg。
+- `.env` 可选：不存在时 compose 不报错，`/chat` 走降级模式（容器内判官默认仍受 key/连通性约束，实测本地 `LLM_API_KEY` 非空即可启用）。
 - 容器内无 GPU，默认 `RERANK_MODEL=BAAI/bge-reranker-base` 走 CPU，单题约 1–2s；要快就把 `.env` 改成 `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`（ONNX int8，但需同步重标定拒答阈值）。
 
 接口总览：`GET /health`、`GET /api/overview`、`GET/PUT /api/llm/config`、`POST /api/llm/test`、`POST /ingest`、`POST /ingest/upload`、`GET /ingest/{job_id}`、`POST /chat`（`mode=stream` SSE / `mode=json`）、`POST /eval`。
@@ -137,6 +140,6 @@ D:/Anaconda3/python.exe -m pytest tests -q              # 49 个单测
 - 多模态新增图片 OCR 上传（PNG/JPG/JPEG/WebP/BMP/TIF/TIFF）：复用 RapidOCR，仅用合成样张验证端到端（入库→索引→引用标签 `kind=ocr`）；复杂扫描（印章、表格线、低清/多页图片）、以及单条短 OCR 块在 BM25 下可能无命中（向量可命中）尚未覆盖。
 - 模型服务切换：本地 llama-server 与 OpenAI 兼容 API 均实测可用；API 模式仅用本机 mock OpenAI 兼容服务验证（真实云端 key 与各家兼容差异未实测）。运行时配置落盘 `data/runtime/llm_config.json` 含明文 key（已 gitignore，默认 0600），切换后判官/探针缓存会失效重算，但不会自动重跑评测。
 - 3 份扫描件为官方文本 PDF 退化生成的无文本层副本，OCR 准确率只代表退化文本页，不代表真实扫描件（146 号令）质量。
-- Docker：Docker Desktop 4.103.0 已安装于 `D:\Docker\Docker`，但本次核查时引擎服务未启动，镜像未 build/run（且容器内访问宿主机 11434 需用 `host.docker.internal` 而非 `localhost`）。
+- Docker：镜像已构建并在容器内实测通过（端口 8001，访问宿主机模型用 `host.docker.internal:11434`）。本机 Docker Desktop 的 virtiofs 目录挂载异常（`Invalid argument`），本机验证容器使用 `scripts/docker_run_nobind.py` 无 bind mount 方式运行，数据更新需重跑该脚本 `--recreate` 或手动 `docker cp`。
 
 详见 `docs/eval_report.md`（指标与坏例）、`docs/design.md`（设计取舍）、`docs/blockers.md`（状态与遗留）、`docs/faithfulness_sample30.md`（30 条人工抽样核对）。
