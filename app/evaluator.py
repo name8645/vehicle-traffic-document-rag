@@ -63,6 +63,31 @@ def _sample_evenly(items: list[dict], n: int) -> list[dict]:
     return [items[int(i * step)] for i in range(n)]
 
 
+def _summarize_subset(recs: list[dict]) -> dict:
+    ans = [r for r in recs if not r["should_refuse"]]
+    ref = [r for r in recs if r["should_refuse"]]
+    return {
+        "n": len(recs),
+        "n_answer": len(ans),
+        "n_refuse": len(ref),
+        "recall_at_5": round(sum(r["r5"] for r in ans) / len(ans), 4) if ans else None,
+        "recall_at_20": round(sum(r["r20"] for r in ans) / len(ans), 4) if ans else None,
+        "refusal_accuracy": round(sum(1 for r in ref if r["refused_pred"]) / len(ref), 4) if ref else None,
+        "false_refusal_rate": round(sum(1 for r in ans if r["refused_pred"]) / len(ans), 4) if ans else None,
+    }
+
+
+def _build_subsets(records: list[dict]) -> dict[str, dict]:
+    col = [r for r in records if r["colloquial"]]
+    return {
+        "all": _summarize_subset(records),
+        "v1_core": _summarize_subset([r for r in records if not r["colloquial"]]),
+        "colloquial_all": _summarize_subset(col),
+        "colloquial_probe10": _summarize_subset([r for r in col if r["colloquial_group"] == "probe10"]),
+        "colloquial_new15": _summarize_subset([r for r in col if r["colloquial_group"] == "new15"]),
+    }
+
+
 def evaluate(
     retriever: HybridRetriever,
     items: list[dict],
@@ -109,6 +134,7 @@ def evaluate(
         by_type: dict[str, list[float]] = {}
         latencies: list[float] = []
         badcases: list[dict] = []
+        per_item: list[dict] = []
         judge_calls = judge_unknown = judge_rescues = judge_blocks = 0
 
         # 先缓存本轮每个非拒答题的 trace，避免忠实度阶段重复检索
@@ -130,8 +156,20 @@ def evaluate(
                 elif decision.source == "judge_block":
                     judge_blocks += 1
 
+            rec_base = {
+                "id": item["id"],
+                "type": item["type"],
+                "question": item["question"],
+                "colloquial": bool(item.get("colloquial")),
+                "colloquial_group": item.get("colloquial_group", ""),
+                "should_refuse": bool(item["should_refuse"]),
+                "refused_pred": refused_pred,
+                "decision_source": decision.source,
+                "judge_verdict": decision.judge_verdict,
+            }
             if item["should_refuse"]:
                 refusal_total += 1
+                per_item.append({**rec_base, "r5": None, "r20": None, "top5": [h.chunk.chunk_id for h in trace.final_hits[:5]]})
                 if refused_pred:
                     refusal_hits += 1
                 else:
@@ -154,6 +192,7 @@ def evaluate(
             pool20 = trace.vector_hits[:20] if cfg == "A" else trace.fused_hits[:20]
             top20 = [h.chunk.chunk_id for h in pool20]
             r5, r20 = _recall(gold, top5), _recall(gold, top20)
+            per_item.append({**rec_base, "r5": r5, "r20": r20, "top5": top5})
             recalls_5.append(r5)
             recalls_20.append(r20)
             by_type.setdefault(item["type"], []).append(r5)
@@ -194,7 +233,13 @@ def evaluate(
             "judge_unknown": judge_unknown,
             "judge_rescues": judge_rescues,
             "judge_blocks": judge_blocks,
+            "subsets": _build_subsets(per_item),
         }
+        out_dir = s.eval_dir
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / f"predictions_{cfg}.json").write_text(
+            json.dumps(per_item, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         if faith_on:
             from app.generation.citations import build_context
 

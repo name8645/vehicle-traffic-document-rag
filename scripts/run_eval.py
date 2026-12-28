@@ -23,7 +23,60 @@ sys.path.insert(0, str(ROOT))
 from app.config import get_settings  # noqa: E402
 from app.evaluator import evaluate, load_eval_set  # noqa: E402
 from app.generation.llm import LLMClient  # noqa: E402
+from app.generation.prompts import PROMPT_VERSION  # noqa: E402
 from app.retrieval.hybrid import HybridRetriever  # noqa: E402
+
+SUBSET_LABELS = {
+    "all": "全体样本",
+    "v1_core": "v1 核心集（不含口语题）",
+    "colloquial_all": "短口语合计",
+    "colloquial_probe10": "其中：既有口语探针",
+    "colloquial_new15": "其中：v2 新造口语题",
+}
+
+
+def _fmt(v) -> str:
+    return f"{v:.4f}" if isinstance(v, (int, float)) else "—"
+
+
+def _render_subsets(metrics: list) -> list[str]:
+    if not metrics or not metrics[0].generation_quality.get("subsets"):
+        return []
+    keys = list(SUBSET_LABELS.keys())
+    lines = [
+        "",
+        "### 2.1 子集对照（同一配置下各子集独立统计；分母为 0 记 `—`）",
+        "",
+        "| 子集（样本量：非拒/应拒） | " + " | ".join(f"{m.config} R@5" for m in metrics) + " | " + " | ".join(f"{m.config} R@20" for m in metrics) + " |",
+        "|---|" + "---|" * (2 * len(metrics)),
+    ]
+    for k in keys:
+        row_cells_r5, row_cells_r20 = [], []
+        for m in metrics:
+            s = m.generation_quality["subsets"].get(k)
+            row_cells_r5.append(_fmt(s["recall_at_5"]) if s else "—")
+            row_cells_r20.append(_fmt(s["recall_at_20"]) if s else "—")
+        s0 = metrics[0].generation_quality["subsets"].get(k)
+        head = f"{SUBSET_LABELS.get(k, k)}（{s0['n']}：{s0['n_answer']}/{s0['n_refuse']}）" if s0 else SUBSET_LABELS.get(k, k)
+        lines.append("| " + head + " | " + " | ".join(row_cells_r5 + row_cells_r20) + " |")
+
+    lines += [
+        "",
+        "| 子集 | " + " | ".join(f"{m.config} 拒答准确率" for m in metrics) + " | " + " | ".join(f"{m.config} 误拒率" for m in metrics) + " |",
+        "|---|" + "---|" * (2 * len(metrics)),
+    ]
+    for k in keys:
+        cells = []
+        head = SUBSET_LABELS.get(k, k)
+        for m in metrics:
+            s = m.generation_quality["subsets"].get(k)
+            cells.append(_fmt(s["refusal_accuracy"]) if s else "—")
+        for m in metrics:
+            s = m.generation_quality["subsets"].get(k)
+            cells.append(_fmt(s["false_refusal_rate"]) if s else "—")
+        lines.append("| " + head + " | " + " | ".join(cells) + " |")
+    lines.append("")
+    return lines
 
 DESC = {
     "A": "纯向量",
@@ -96,6 +149,7 @@ def render_markdown(
             "| " + m.config + " | " + " | ".join(f"{m.recall_by_type.get(t, 0.0):.4f}" for t in types) + " |"
         )
     lines.append("")
+    lines += _render_subsets(report.metrics)
 
     lines += ["## 3. 坏例归类", ""]
     for m in report.metrics:
@@ -133,6 +187,7 @@ def render_markdown(
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--configs", default="A,B,C,D")
+    ap.add_argument("--eval-set", default="", help="评测集 JSON 路径（默认 data/eval/eval_set.json）")
     ap.add_argument("--out", default=str(ROOT / "docs" / "eval_report.md"))
     ap.add_argument("--section6", default=str(SECTION6_DEFAULT))
     args = ap.parse_args()
@@ -142,11 +197,14 @@ def main():
         if not ok:
             raise SystemExit(f"LLM 服务预检失败，终止评测以免产出降级混杂指标：{detail}")
         print(f"LLM 预检通过：provider={s.llm_provider} model={s.llm_model}")
-    items = load_eval_set()
+    eval_path = Path(args.eval_set) if args.eval_set else (s.eval_dir / "eval_set.json")
+    items = load_eval_set(eval_path)
+    eval_label = f"{eval_path.name}（n={len(items)}，提示词 {PROMPT_VERSION}）"
     report = evaluate(
         HybridRetriever(),
         items,
         configs=[c.strip() for c in args.configs.split(",") if c.strip()],
+        eval_set_name=eval_label,
     )
     ocr_path = ROOT / "data" / "processed" / "ocr_accuracy.json"
     ocr_acc = None
@@ -204,14 +262,19 @@ def main():
             "- 忠实度：本次未产生实测值，不填假数；原因见各配置 `faithfulness_note`，人工抽样核对见 `docs/faithfulness_sample30.md`。\n"
         )
 
+    n_samples = report.metrics[0].sample_count if report.metrics else len(items)
     latency_line = (
-        "- 延迟：表中 P95 为单题检索耗时，含首题冷启动（约 15s 加载模型，75 题中 1 题被抬高）；"
-        "热态稳态约 0.3–0.5s/题，端到端 `/chat` 压测见 `logs/benchmark_c1.json`（单并发 P50 328ms / P95 349ms）与 `logs/benchmark_c4.json`（4 并发 P95 1193ms）。"
+        f"- 延迟：表中 P95 为单题检索耗时，含首题冷启动（加载 embedding/重排模型，{n_samples} 题中 1 题被抬高）；"
+        "热态稳态见 `logs/benchmark_c1.json`（单并发 P50 328ms / P95 349ms，早期基线）与 `logs/benchmark_c4.json`（4 并发 P95 1193ms，早期基线）。"
     )
     if judge_on and s.llm_provider == "local":
         latency_line += "本次评测同时运行本地 LLM，重排器与 LLM 共用 GPU 显存，C/D 的 P95 含显存竞争开销，不代表纯检索延迟。"
+    n_non = sum(1 for i in items if not i["should_refuse"])
+    n_ref = sum(1 for i in items if i["should_refuse"])
     notes = (
-        f"- 拒答阈值由 `scripts/calibrate_threshold.py` 在 75 条评测集上扫描标定（约束：非拒答题误拒率 ≤ 5%）："
+        f"- 评测集版本：本次使用 `{eval_path.name}`（共 {len(items)} 条：非拒答 {n_non} 条、应拒答 {n_ref} 条）；"
+        f"提示词版本 `{PROMPT_VERSION}`，判官与生成模型 `{s.llm_provider}/{s.llm_model}`。若 `colloquial` 子集非空，2.1 节给出核心集/口语子集独立指标。\n"
+        f"- 拒答阈值由 `scripts/calibrate_threshold.py` 在 **v1 75 条**评测集上扫描标定（约束：非拒答题误拒率 ≤ 5%，本次未在 v2 上重新标定）："
         f"A/B 用向量余弦阈值 `REFUSE_SCORE_THRESHOLD={s.refuse_score_threshold}`，"
         f"C/D 用 top1 重排分阈值 `REFUSE_RERANK_THRESHOLD={s.refuse_rerank_threshold}`。"
         "两类判据量纲不同，不可混用；重排分对「应拒答」区分度明显优于余弦（余弦分布集中在 0.45–0.87，重叠严重）。\n"
@@ -223,7 +286,8 @@ def main():
         + "- 跨页表格：PDF 表格按框线抽取并与续页（`（续）` 标记 / 页末-页首特征、同表号同表头）合并为同一 `table_id` 的逻辑表；超长表按行组切块并重复表名表头，记录真实页码区间。\n"
         + latency_line
         + "\n- 表格题坏例需对照 `data/processed/parse_samples.json` 的表格还原样例核对是否属于表格解析错。\n"
-        "- 主表与 §6 索引基线：本次主表基于当前生效索引重新评测；§6 为 2026-12-25 旧 558 块索引、提示词 v1.0 下的补充实测，两处数字不可直接逐项对比。\n"
+        "- 主表与 §6 基线关系：§6 为 2026-12-25 旧 558 块索引、提示词 v1.0、未开拒答判官的冻结补测；本次主表为当前索引、当前评测集与当前提示词/判官口径，多处基线不同，不可直接逐项对比（此前 1396 块 + v1.0 的 75 条主表已备份在 `data/eval/backups/`）。\n"
+        "- gold 选取原则：gold_chunk_ids 由原文依据锚点定位（非按检索排名挑选）；v2 既有探针与 v1 冻结基线分别存档于 `data/eval/eval_set_v1.json`，逐题预测见 `data/eval/predictions_<cfg>.json`。\n"
     )
 
     out = Path(args.out)

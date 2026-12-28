@@ -112,6 +112,11 @@ QUESTIONS: list[dict] = [
 
 
 def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="构建 v1 75 条评测集（默认写冻结基线 eval_set_v1.json，不覆盖 v2）")
+    ap.add_argument("--out", default="", help="输出路径（默认 data/eval/eval_set_v1.json）")
+    args = ap.parse_args()
     settings = get_settings()
     chunks_path = settings.processed_dir / "chunks.jsonl"
     if not chunks_path.exists():
@@ -172,7 +177,7 @@ def main() -> int:
         for cid in i["gold_chunk_ids"]:
             assert cid in by_id, cid
 
-    out = settings.eval_dir / "eval_set.json"
+    out = Path(args.out) if args.out else (settings.eval_dir / "eval_set_v1.json")
     out.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"评测集已写入 {out}")
     print("题型分布：", dict(counts), "总计：", len(items))

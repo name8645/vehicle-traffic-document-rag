@@ -1035,5 +1035,426 @@
       "scan__baofei_huishou_scan"
     ],
     "source_type": "scan"
+  },
+  {
+    "id": "colloquial_001",
+    "question": "闯红灯扣几分",
+    "type": "colloquial",
+    "gold_answer": "一次记6分。驾驶机动车不按交通信号灯指示通行的，一次记6分。",
+    "gold_chunk_ids": [
+      "text__163_jifen__p4__1301__0cdd1f46"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__163_jifen"
+    ]
+  },
+  {
+    "id": "colloquial_002",
+    "question": "车子年检去哪办",
+    "type": "colloquial",
+    "gold_answer": "向车辆管理所申请检验合格标志（有效期满前三个月内）；除大型载客汽车、校车外，异地也可向车辆所在地车辆管理所申请。申请前须将交通违法和交通事故处理完毕。",
+    "gold_chunk_ids": [
+      "text__164_mps__p20__6301__4ac67cae"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__164_mps"
+    ]
+  },
+  {
+    "id": "colloquial_003",
+    "question": "不戴头盔罚多少钱",
+    "type": "colloquial",
+    "gold_answer": "非机动车驾驶人违反道路通行规定（含骑乘不戴头盔类通行违法）处警告或者五元以上五十元以下罚款；机动车驾驶人拒绝接受罚款处罚的可以扣留其非机动车。",
+    "gold_chunk_ids": [
+      "text__daojiaofa__p9__10201__f9b45ad1"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__daojiaofa"
+    ]
+  },
+  {
+    "id": "colloquial_004",
+    "question": "号牌丢了怎么补办",
+    "type": "colloquial",
+    "gold_answer": "向登记地车辆管理所申请补领、换领，确认申请信息并提交身份证明；受理之日起十五日内补发、换发（原号牌号码不变），补领期间可申领有效期不超过十五日的临时行驶车号牌。",
+    "gold_chunk_ids": [
+      "text__164_mps__p19__5901__a7add56b"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__164_mps"
+    ]
+  },
+  {
+    "id": "colloquial_005",
+    "question": "换驾驶证要啥材料",
+    "type": "colloquial",
+    "gold_answer": "确认申请信息，并提交：1. 机动车驾驶人的身份证明；2. 医疗机构出具的有关身体条件的证明。",
+    "gold_chunk_ids": [
+      "text__162_mps__p19__7101__60ef5df5"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__162_mps"
+    ]
+  },
+  {
+    "id": "colloquial_006",
+    "question": "摩托车不戴头盔扣几分",
+    "type": "colloquial",
+    "gold_answer": "一次记1分。",
+    "gold_chunk_ids": [
+      "text__163_jifen__p6__1601__865d250b"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__163_jifen"
+    ]
+  },
+  {
+    "id": "colloquial_007",
+    "question": "实习期多长时间",
+    "type": "colloquial",
+    "gold_answer": "初次取得汽车类准驾车型或者初次取得摩托车类准驾车型后的12个月为实习期。",
+    "gold_chunk_ids": [
+      "text__162_mps__p23__8601__ee65dc15"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__162_mps"
+    ]
+  },
+  {
+    "id": "colloquial_008",
+    "question": "酒驾扣几分",
+    "type": "colloquial",
+    "gold_answer": "饮酒后驾驶机动车的，一次记12分（另依道路交通安全法处暂扣六个月驾驶证并处罚款）。",
+    "gold_chunk_ids": [
+      "text__163_jifen__p3__1101__79940675"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__163_jifen"
+    ]
+  },
+  {
+    "id": "colloquial_009",
+    "question": "车卖掉过户要什么材料",
+    "type": "colloquial",
+    "gold_answer": "申请转让登记应交验机动车，提交：1. 现机动车所有人的身份证明；2. 机动车所有权转让的证明、凭证；3. 机动车登记证书；4. 机动车行驶证等（海关监管车辆另附海关证明）。申请前须处理完毕交通违法和事故。",
+    "gold_chunk_ids": [
+      "text__164_mps__p11__3001__a1657131"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__164_mps"
+    ]
+  },
+  {
+    "id": "colloquial_010",
+    "question": "驾照期满换证去哪办",
+    "type": "colloquial",
+    "gold_answer": "于驾驶证有效期满前九十日内，向机动车驾驶证核发地或者核发地以外的车辆管理所申请换证。",
+    "gold_chunk_ids": [
+      "text__162_mps__p19__7101__60ef5df5"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "probe10",
+    "source": "existing_probe",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__162_mps"
+    ]
+  },
+  {
+    "id": "colloquial_011",
+    "question": "电动车最高能骑多快",
+    "type": "colloquial",
+    "gold_answer": "使用电驱动行驶时最高车速不应超过最高设计车速，且最高设计车速不应超过25km/h；车速超过25km/h时电动机不应提供动力输出（连续下坡等情况下车速可能超过25km/h）。",
+    "gold_chunk_ids": [
+      "text__gb17761_2024__p11__1401__7a862ab2"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__gb17761_2024"
+    ]
+  },
+  {
+    "id": "colloquial_012",
+    "question": "电动车连电池最重能多重",
+    "type": "colloquial",
+    "gold_answer": "装配完整的电动自行车整车质量（含电池）：使用铅酸蓄电池的小于或等于63kg，其他类型的小于或等于55kg。",
+    "gold_chunk_ids": [
+      "text__gb17761_2024__p12__1501__a69a72e4"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__gb17761_2024"
+    ]
+  },
+  {
+    "id": "colloquial_013",
+    "question": "新车上正式牌前临牌能开多久",
+    "type": "colloquial",
+    "gold_answer": "购买后尚未注册登记（含未销售、赠予等第四十六条第一、二、三项情形）申领的临时行驶车号牌有效期不超过三十日；科研、定型试验情形不超过六个月，特型机动车（超国标不予注册）不超过九十日。",
+    "gold_chunk_ids": [
+      "text__164_mps__p18__5401__57386799"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__164_mps"
+    ]
+  },
+  {
+    "id": "colloquial_014",
+    "question": "驾驶证过期一年没换会咋样",
+    "type": "colloquial",
+    "gold_answer": "超过机动车驾驶证有效期一年以上未换证的，车辆管理所应当注销其机动车驾驶证（有第八项情形被注销未超过二年的，参加道路交通安全法律、法规和相关知识考试合格后可以恢复驾驶资格，可向核发地或核发地以外车管所申请）。",
+    "gold_chunk_ids": [
+      "text__162_mps__p24__8901__9bf377f5"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__162_mps"
+    ]
+  },
+  {
+    "id": "colloquial_015",
+    "question": "撞了车没人受伤要不要报警",
+    "type": "colloquial",
+    "gold_answer": "未造成人身伤亡且当事人对事实及成因无争议的，可以即行撤离现场、恢复交通、自行协商处理，不必先等交警到场；但不即行撤离现场的应迅速报告交警。对事实及成因有争议的应迅速报警；仅造成轻微财产损失且基本事实清楚的应先撤离再协商。",
+    "gold_chunk_ids": [
+      "text__daojiaofa__p8__8101__fecd1329"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__daojiaofa"
+    ]
+  },
+  {
+    "id": "colloquial_016",
+    "question": "校车要拿到啥许可才能接学生",
+    "type": "colloquial",
+    "gold_answer": "使用校车应当取得校车使用许可。条件包括：车辆符合校车安全国家标准、取得检验合格证明并已注册登记；有取得校车驾驶资格的驾驶人；有合理可行的运行方案；有健全的安全管理制度；已投保机动车承运人责任保险。向县级或设区市级教育行政部门申请。",
+    "gold_chunk_ids": [
+      "scan__xiaoche_scan__p4__2101__4f8d5e98"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "scan__xiaoche_scan"
+    ]
+  },
+  {
+    "id": "colloquial_017",
+    "question": "报废车能私下整车卖给别人吗",
+    "type": "colloquial",
+    "gold_answer": "不能。禁止报废机动车整车交易（除依法交售给报废机动车回收企业外），并禁止利用报废机动车“五大总成”和其他零部件拼装机动车及交易拼装的机动车。",
+    "gold_chunk_ids": [
+      "scan__baofei_huishou_scan__p5__1801__69fad660"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "scan__baofei_huishou_scan"
+    ]
+  },
+  {
+    "id": "colloquial_018",
+    "question": "交强险保险标志要放车上吗",
+    "type": "colloquial",
+    "gold_answer": "要。签订交强险合同后保险公司应签发保险单、保险标志，被保险人应当在被保险机动车上放置保险标志；驾驶机动车上路应放置检验合格标志、保险标志并随车携带行驶证。",
+    "gold_chunk_ids": [
+      "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+      "text__daojiaofa__p2__1401__3652eb27"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 2,
+    "gold_doc_ids": [
+      "scan__jiaoqiangxian_scan",
+      "text__daojiaofa"
+    ]
+  },
+  {
+    "id": "colloquial_019",
+    "question": "绍兴补个驾驶证本多少钱",
+    "type": "colloquial",
+    "gold_answer": "驾驶证工本费 10元/本（调换、遗失补领按同类证件收费）。",
+    "gold_chunk_ids": [
+      "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "table__shaoxing_cheguansuo_shoufei"
+    ],
+    "city": "绍兴"
+  },
+  {
+    "id": "colloquial_020",
+    "question": "南宁考个汽车科目一交多少考试费",
+    "type": "colloquial",
+    "gold_answer": "汽车类（A1、A2、A3、B1、B2、C1、C2、C6）科目一收费标准为 100.00 元/人（摩托车类科目一为 75.00 元/人）。",
+    "gold_chunk_ids": [
+      "table__nanning_jiaojing_shoufei__p1__102__7326b6eb"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "table__nanning_jiaojing_shoufei"
+    ],
+    "city": "南宁"
+  },
+  {
+    "id": "colloquial_021",
+    "question": "南宁考驾照第一次没过补考要钱不",
+    "type": "colloquial",
+    "gold_answer": "第一次（首次）考试不合格免费，可免费补考一次；第二次及其以后补考按上述同类考试的收费标准收费。",
+    "gold_chunk_ids": [
+      "table__nanning_jiaojing_shoufei__p1__103__c578c96f"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "table__nanning_jiaojing_shoufei"
+    ],
+    "city": "南宁"
+  },
+  {
+    "id": "colloquial_022",
+    "question": "C1驾照能不能开摩托",
+    "type": "colloquial",
+    "gold_answer": "不能开普通摩托车。按准驾车型表，C1（小型汽车）准驾小型、微型载客汽车及轻型、微型载货汽车、轻型微型专项作业车，准予驾驶的其他准驾车型仅为 C2、C3、C4，不含摩托车（D、E 等）。",
+    "gold_chunk_ids": [
+      "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "table__beijing_zhunjia_chexing"
+    ],
+    "city": "北京"
+  },
+  {
+    "id": "colloquial_023",
+    "question": "电动车塑料件最多占多重比例",
+    "type": "colloquial",
+    "gold_answer": "电动自行车使用的塑料总质量不应超过整车质量的5.5%。其中电池组外壳（含提手、把手）计入塑料质量，铅酸蓄电池模块/模组外壳不计入，导线绝缘层、轮胎、后视镜外壳等注2所列部件也不计入塑料质量。",
+    "gold_chunk_ids": [
+      "text__gb17761_2024__p21__3001__4e37a2db"
+    ],
+    "should_refuse": false,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "doc_count": 1,
+    "gold_doc_ids": [
+      "text__gb17761_2024"
+    ]
+  },
+  {
+    "id": "colloquial_024",
+    "question": "开网约车要什么资格证",
+    "type": "colloquial",
+    "gold_answer": "",
+    "gold_chunk_ids": [],
+    "should_refuse": true,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "note": "文档库中无网约车驾驶员/经营资格规定（库内检索“网约车”为 0 命中），应拒答"
+  },
+  {
+    "id": "colloquial_025",
+    "question": "二手车过户要交多少增值税",
+    "type": "colloquial",
+    "gold_answer": "",
+    "gold_chunk_ids": [],
+    "should_refuse": true,
+    "colloquial": true,
+    "colloquial_group": "new15",
+    "source": "v2_new",
+    "note": "文档库中无税收/增值税税率规定（库内检索“增值税”为 0 命中），应拒答"
   }
 ]
