@@ -18,7 +18,8 @@ sentence-transformers==6.3.0
 transformers==5.20.2
 onnxruntime==1.31.0
 chromadb==1.5.9
-# CUDA 环境请按 PyTorch 官方命令安装对应 cu 版本；此处锁下限避免覆盖已装 GPU 版
+# Docker 镜像由 Dockerfile 锁定 CPU 版 torch==2.16.0+cpu（实测版本，保证构建可复现）
+# 宿主机 CUDA 环境请按 PyTorch 官方命令安装对应 cu 版本，勿用本文件覆盖已装 GPU 版
 torch>=2.3.0
 
 # 测试

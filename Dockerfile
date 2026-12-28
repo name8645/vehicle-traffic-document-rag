@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends build-essential
     && python -m venv /opt/venv \
     && /opt/venv/bin/pip install --upgrade pip \
     # 先装 CPU 版 torch：PyPI 的 Linux torch 默认捆绑 CUDA，2GB+，CPU 容器用不上
-    && /opt/venv/bin/pip install --index-url "$TORCH_CPU_INDEX" "torch>=2.3.0" \
+    && /opt/venv/bin/pip install --index-url "$TORCH_CPU_INDEX" "torch==2.16.0+cpu" \
     && apt-get purge -y build-essential && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements-ocr.txt ./

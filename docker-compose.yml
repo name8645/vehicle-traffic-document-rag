@@ -20,6 +20,8 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
+      # 与 scripts/docker_run_nobind.py 的 docker cp 清单保持一致：
+      # raw/processed/index/logs 可写；eval/models 只读；huggingface_cache 供权重缓存
       # raw 必须可写：/ingest/upload 落盘到 data/raw/uploads
       - ./data/raw:/app/data/raw
       - ./data/processed:/app/data/processed
@@ -37,7 +39,8 @@ services:
       start_period: 60s
     restart: unless-stopped
 
-  # 可选本地 LLM：docker compose --profile local-llm up --build
+  # 可选本地 LLM（主链路不依赖）：docker compose --profile local-llm up --build
+  # latest 不保证跨时间可复现；正式启用前请改为已验证的固定 tag
   ollama:
     image: ollama/ollama:latest
     profiles: ["local-llm"]

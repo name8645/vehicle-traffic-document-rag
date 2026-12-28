@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Docker 端到端验收脚本：健康、模型连通、检索/生成/拒答、JSON/SSE、前端、上传、代码版本。"""
+"""Docker 端到端验收脚本：健康、模型连通、检索/生成/拒答、JSON/SSE、前端、上传、代码版本。
+
+验收会上传一张测试图并写入容器索引；如需恢复 1396 块干净交付状态，执行时加 --cleanup。
+"""
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -42,7 +46,37 @@ def check(name: str, ok: bool, detail):
     return ok
 
 
+def cleanup_container() -> dict:
+    """重建容器恢复 1396 块干净交付状态（剔除验收上传的测试文档）。"""
+    script = ROOT / "scripts" / "docker_run_nobind.py"
+    r = subprocess.run([sys.executable, "-u", str(script), "--recreate"],
+                       cwd=ROOT, capture_output=True, text=True)
+    info: dict = {"ok": r.returncode == 0, "tail": (r.stdout + r.stderr).strip()[-400:]}
+    if info["ok"]:
+        for _ in range(60):
+            try:
+                st, raw = http("GET", "/health", timeout=6)
+                h = json.loads(raw)
+                idx = h.get("index_counts") or {}
+                if st == 200 and idx.get("vector") == 1396 and idx.get("bm25") == 1396:
+                    info["index_counts"] = idx
+                    break
+            except Exception:
+                pass
+            time.sleep(2)
+        else:
+            info["ok"] = False
+            info["detail"] = "重建后 120s 内 /health 未恢复到 1396/1396"
+    print("CLEANUP ", "PASS" if info["ok"] else "FAIL", ": ",
+          {k: v for k, v in info.items() if k != "tail"}, flush=True)
+    return info
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Docker 端到端验收")
+    ap.add_argument("--cleanup", action="store_true", help="验收后重建容器恢复 1396 块干净交付状态")
+    args = ap.parse_args()
+
     # 等待容器冷启动就绪（加载 embedding / reranker 模型）
     for i in range(60):
         try:
@@ -76,10 +110,17 @@ def main() -> int:
     idx = health.get("index_counts") or {}
     check("health", st == 200 and health.get("status") == "ok" and idx.get("vector") == 1396 and idx.get("bm25") == 1396 and not health.get("warnings"), health)
 
-    # 3. /api/overview
+    # 3. /api/overview（字段名与 app/api/ui.py 响应保持一致）
     st, raw = http("GET", "/api/overview")
     ov = json.loads(raw)
-    check("overview_llm", st == 200 and ov.get("llm_reachable") is True, {k: ov.get(k) for k in ("llm_reachable", "provider", "model", "vector_count", "bm25_count")})
+    ov_idx = ov.get("index_counts") or {}
+    check("overview_llm",
+          st == 200 and ov.get("llm_reachable") is True
+          and ov.get("llm_provider") == "api"
+          and bool(ov.get("llm_model"))
+          and ov_idx.get("vector") == 1396 and ov_idx.get("bm25") == 1396,
+          {"llm_reachable": ov.get("llm_reachable"), "llm_provider": ov.get("llm_provider"),
+           "llm_model": ov.get("llm_model"), "index_counts": ov_idx})
 
     # 4. /api/llm/config 掩码与容器双档配置
     st, raw = http("GET", "/api/llm/config")
@@ -216,9 +257,12 @@ def main() -> int:
     check("container_no_errors", not bad, bad[:5])
 
     RESULT["all_passed"] = all(c["ok"] for c in RESULT["checks"])
+    if args.cleanup:
+        RESULT["cleanup"] = cleanup_container()
     (ROOT / "logs" / "docker_acceptance.json").write_text(json.dumps(RESULT, ensure_ascii=False, indent=2), encoding="utf-8")
     print("ALL_PASSED=", RESULT["all_passed"], flush=True)
-    return 0 if RESULT["all_passed"] else 1
+    ok = RESULT["all_passed"] and (not args.cleanup or RESULT["cleanup"]["ok"])
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
