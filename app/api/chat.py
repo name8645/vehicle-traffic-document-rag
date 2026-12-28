@@ -79,7 +79,8 @@ def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list
 
 
 def _sse(event: str, data: dict) -> str:
-    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+    # allow_nan=False：避免 NaN/Infinity 写出非法 JSON 破坏 SSE 解析
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False, allow_nan=False)}\n\n"
 
 
 def _log(
@@ -268,8 +269,13 @@ def chat(req: ChatRequest):
                                 else:
                                     source = "llm_local_fallback"
                             except Exception as fe:
-                                degraded_reason_local = (
-                                    f"API 与本地模型均失败：{api_reason} / {type(fe).__name__}: {fe}"[:300]
+                                local_reason = sanitize_error(
+                                    f"{type(fe).__name__}: {fe}",
+                                    getattr(getattr(fb, "settings", None), "llm_api_key", None),
+                                )
+                                degraded_reason_local = sanitize_error(
+                                    f"API 与本地模型均失败：{api_reason} / {local_reason}",
+                                    getattr(getattr(llm, "settings", None), "llm_api_key", None),
                                 )
                                 source = "fallback"
                                 yield _sse("delta", {"text": fallback_answer(hits, citations)})

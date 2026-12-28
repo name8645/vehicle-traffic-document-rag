@@ -115,18 +115,24 @@ def initialize_llm_settings(settings) -> None:
         if cfg_path.exists():
             try:
                 data = json.loads(cfg_path.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    raise ValueError("运行配置根节点必须是对象")
                 if data.get("provider") in ("local", "api"):
                     provider = data["provider"]
-                saved_profiles = data.get("profiles") or {}
+                saved_profiles = data.get("profiles")
+                if not isinstance(saved_profiles, dict):
+                    saved_profiles = {}
                 for name in ("local", "api"):
-                    saved = saved_profiles.get(name) or {}
+                    saved = saved_profiles.get(name)
+                    if not isinstance(saved, dict):
+                        continue
                     for key in ("base_url", "model", "api_key"):
                         val = _clean(str(saved.get(key) or ""))
                         if key == "base_url":
                             val = val.rstrip("/")
                         if val:
                             profiles[name][key] = val
-            except (OSError, ValueError, TypeError):
+            except (OSError, ValueError, TypeError, AttributeError):
                 pass
         _write_profiles(settings, profiles)
         _activate(settings, profiles[provider], provider)
@@ -164,7 +170,7 @@ def get_state(settings) -> dict[str, Any]:
         "profiles": profiles,
         "judge_enabled": bool(getattr(settings, "llm_judge_enabled", True)),
         "faithfulness_enabled": bool(getattr(settings, "llm_faithfulness_enabled", True)),
-        "timeout": float(getattr(settings, "llm_timeout", 30.0)),
+        "timeout": float(getattr(settings, "llm_timeout", 120.0)),
         "persisted": Path(settings.llm_config_path).exists(),
     }
 
@@ -217,6 +223,8 @@ def apply_llm_config(
     api_key: str | None = None,
 ) -> dict[str, Any]:
     """切换 provider 并持久化双档配置到 data/runtime/llm_config.json（原子写）。"""
+    if provider not in ("local", "api"):
+        raise LLMConfigError(f"未知 provider：{provider}")
     with _CONFIG_LOCK:
         profiles = {
             "local": {

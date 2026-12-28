@@ -16,7 +16,7 @@
 | 旧基线（558 块纯阈值，2026-12-25） | Recall@5 A 0.8500 / B 0.9000 / C 0.9500 / D 0.9583；拒答准确率 A/B 0.6667、C/D 0.8000；旧证据保留在 `docs/eval_report.md` §6 与 `data/eval/backups/`，不可与当前主表混比 |
 | 模型服务 | `local`（llama-server 11434，qwen3.5-9b）与 `api`（DeepSeek 真实云端 `deepseek-flash`/`deepseek-v4-pro` 端到端实测）运行时切换；配置持久化 `data/runtime/llm_config.json`；`/chat` JSON/SSE 带 provider/model/generation_source/degraded_reason；云端异常含 429/5xx 重试与密钥防回显脱敏 |
 | OCR | 文本/扫描/图片三类链路；退化页抽样平均字符准确率 97.80%（旧口径） |
-| 测试 | `pytest tests -q` **63 passed**（含图片 OCR 与多页 TIFF、GBK HTML、错误信封、不兼容上传、引用 modality、JSON/SSE 一致、中断 error 事件、模型切换/掩码/缓存失效、口语规范化扩展、API 失败自动回退本地 JSON/SSE、多页图片 OCR、云端 429/401 重试与密钥脱敏） |
+| 测试 | `pytest tests -q` **74 passed**（含图片 OCR 与多页 TIFF、GBK HTML、错误信封、不兼容上传、引用 modality、JSON/SSE 一致、中断 error 事件、模型切换/掩码/缓存失效、口语规范化扩展、API 失败自动回退本地 JSON/SSE、多页图片 OCR、云端 429/401 重试与密钥脱敏、配置容错/边界校验/任务容量/SSE 合法性/错误脱敏） |
 | 接口冒烟 | `/health`、`/api/overview`、`/api/llm/config`、`/api/llm/test`、`/chat` json/SSE、`/ingest`、`/eval` 正常；错误统一 `{"code","message","detail"}` |
 
 ## 1. 已解决（早期卡点）
@@ -67,5 +67,5 @@ D:/Anaconda3/python.exe -m pytest tests -q
 D:/Anaconda3/python.exe scripts/sample_faithfulness.py   # LLM 预检后跑 30 条生成+判官；--merge-review 只合并人工复核
 D:/Anaconda3/python.exe scripts/eval_refusal_judge.py --config C   # 预检后对比纯阈值 vs 阈值+判官（含短口语探针）
 D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate    # 本机无 bind mount 重建容器
-D:/Anaconda3/python.exe scripts/docker_acceptance.py              # Docker 15 项端到端验收
+D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup    # Docker 18 项端到端验收 + 恢复 1396 干净态
 ```

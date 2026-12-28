@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import json
-import uuid  # noqa: F401  (保留给外部任务扩展)
 from datetime import datetime, timezone
 from pathlib import Path
 

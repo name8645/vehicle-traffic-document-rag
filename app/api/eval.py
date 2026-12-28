@@ -17,8 +17,8 @@ def run_eval(req: EvalRequest) -> EvalReport:
         items = load_eval_set(req.eval_set_path)
         retriever = HybridRetriever()
         counts = retriever.counts()
-        if counts.get("vector", 0) == 0 and counts.get("bm25", 0) == 0:
-            raise IndexNotReadyError("索引为空，先执行入库与建索引")
+        if counts.get("vector", 0) == 0 or counts.get("bm25", 0) == 0:
+            raise IndexNotReadyError("索引未就绪或两路索引不一致，先执行入库与建索引", {"counts": counts})
     except FileNotFoundError as e:
         from fastapi import HTTPException
 

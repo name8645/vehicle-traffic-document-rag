@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.api import chat, eval as eval_api, health, ingest, llm, ui
@@ -43,5 +43,15 @@ if (DIST_DIR / "assets").is_dir():
 
 
 @app.get("/", include_in_schema=False)
-async def index_page() -> FileResponse:
-    return FileResponse(DIST_DIR / "index.html")
+async def index_page() -> Response:
+    index_html = DIST_DIR / "index.html"
+    if not index_html.is_file():
+        return JSONResponse(
+            status_code=503,
+            content={
+                "code": "FRONTEND_NOT_BUILT",
+                "message": "前端产物未构建，请执行 cd frontend && npm install && npm run build",
+                "detail": None,
+            },
+        )
+    return FileResponse(index_html)

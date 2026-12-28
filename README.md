@@ -1,112 +1,163 @@
-# 车辆 / 交管文档知识库 RAG 系统
+# 基于混合检索与评测闭环的车辆交管多模态知识库 RAG 系统
 
-面向车辆与交通管理领域文档的知识库问答系统：支持纯文本 PDF、扫描件 PDF、含表格网页，以及上传图片（PNG/JPG/JPEG/WebP/BMP/TIF/TIFF，走 OCR）四类模态入库，提供带引用的可溯源回答、本地大模型 / 云端 OpenAI 兼容 API 运行时切换，配套自建评测集、A/B/C/D 对照实验与 Docker 部署。
+面向车辆与交通管理领域文档的可溯源问答系统。支持文本 PDF、扫描件 PDF、含表格网页与上传图片（PNG/JPG/JPEG/WebP/BMP/TIF/TIFF）四类模态入库，提供「混合检索 + 重排 + 带引用生成/拒答」在线链路，配套自建 100 条评测集、A/B/C/D 对照实验、本地/云端模型运行时切换与 Docker 部署。
 
-## 当前状态
+## 1. 核心能力与当前实测基线
 
-主线已跑通并完成实测：**22 份文档 + 可上传文本/扫描/网页/图片**，当前双索引为 **1396 blocks / 1396 blocks**（kind：text 1032 / ocr 344 / table 20；由 2026-12-25 08:27 的重新入库生成）→ 混合检索 + 重排 → 带引用回答/拒答（含 LLM 判官兜底）。**A/B/C/D 主表已于 2026-12-28 在 v2 100 条评测集 + 提示词 v1.1 + 口语规范化词表扩展下完成整体重跑**（`provider=local`，`model=qwen3.5-9b`，判官 unknown=0）；旧 558 块纯阈值基线保留在 `docs/eval_report.md` §6 与 `data/eval/backups/`（不可与当前主表逐项混比）。
-
-当前 A/B/C/D 主表（1396 块索引 + v2 100 条 + 提示词 v1.1 + LLM 判官 + 忠实度判官，2026-12-28）：
-
-| 配置 | 说明 | Recall@5 | Recall@20 | 拒答准确率 | 误拒率 | 忠实度 | 检索 P95(ms) |
-|---|---|---|---|---|---|---|---|
-| A | 纯向量 | 0.8253 | 0.9458 | 1.0000 | 0.0964 | 0.9500 | 23.40 |
-| B | 向量 + BM25（RRF） | 0.8614 | 0.9880 | 1.0000 | 0.0602 | 0.9000 | 34.56 |
-| C | B + 重排（bge-reranker-base） | 0.9398 | 0.9880 | 1.0000 | 0.0120 | 1.0000 | 773.62 |
-| D | C + query 改写（规则扩展） | 0.9398 | 0.9880 | 1.0000 | 0.0120 | 1.0000 | 781.68 |
-
-- 评测集 v2 共 100 条（v1 核心 75 条逐字冻结 + 25 条短口语：原 10 条探针原样固化 + 15 条新造题，含 2 条库外拒答），锚点全部命中。子集指标：核心 75 条 C/D R@5 0.9250 / 误拒 0.0167；短口语 25 条 C/D R@5 **0.9783** / 误拒 **0.0000**（既有探针 10 条 R@5 1.0000、新题 15 条 0.9615）。主表为「阈值 + LLM 无依据判官」联合口径，每配置判官调用 100 次、unknown=0、救回 A/B/C/D 5/4/4/4、拦截 15/11/5/5；四配置拒答准确率均 1.0。
-- 忠实度：每配置抽样 30 条真实生成 + LLM 判官评分，生成异常 0、判官异常 0；均值 A 0.9500 / B 0.9000 / C 1.0000 / D 1.0000；30 条人工抽样复核（C 配置，v1.1）23 条 LLM 生成、忠实度/相关性/完整性均 1.0000、引用合法 100%、gold 入 top5 100%、拒答正确 6/6、误拒 1 条（`multi_hop_008` 第二跳漏召回），人工结论列留「待人工核对」，见 `docs/faithfulness_sample30.md`。同源模型自评偏宽，旧索引独立人工复核 26 合格/4 部分覆盖见 §6。
-- Recall@5 相对旧 558 块基线下降（C 0.9500→0.9398、D 0.9583→0.9398），来自重新切分后的 1396 块索引（更细粒度、候选干扰更多）+ v2 新增口语题，不能与旧基线直接对比；C/D 的 P95 约 774/782ms 含评测时本地 9B 模型与重排器共用 8GB GPU 显存的竞争开销，不代表纯检索延迟。
-- **GB 17761 跨页表格已合并**：表2（27–29 页）合成同一逻辑表 `table_id`（4 个重复表头的行组块），页码区间溯源到 `第28-29页`；跨页查询「塑料占比检验的型式试验和确认检验项目要求」实测 top1 命中。
-- **旧 558 块索引补充实测（2026-12-25，见报告 §6）**：判官消除 3 条高分漏拒、代价是误拦 3 条非拒答与 1 条短口语探针（短口语探针误拒率 40%→20%）；30 条人工核对 26 合格 / 4 部分覆盖（合格率 0.8667），失分主因是漏限制条件而非编造。跨页条标题坏例已修复并随新索引重跑。
-- OCR 字符准确率 97.80%（退化模拟页 3 页抽样，见报告 §4）。
-- 端到端压测（热态，旧基线条件）：单并发 P50 328ms / P95 349ms；4 并发 P95 1193ms；首请求冷启动约 14.5s（加载 embedding + 重排模型）。
-
-## 架构（两条线）
-
-| 线 | 流程 |
+| 维度 | 现状 |
 |---|---|
-| 离线入库 | 采集 → 解析（文本 / OCR / 表格）→ 清洗 → 结构感知切分 → 元数据挂载 → 向量 + BM25 双索引 |
-| 在线问答 | query → 向量 top20 + BM25 top20 → RRF 融合 → cross-encoder 重排 top5 → 带引用上下文 → LLM 生成（无 key 降级）→ 拒答控制 → SSE 流式 / JSON |
+| 语料与索引 | 22 份文档 / 300 页 + 可上传图片；当前双索引 **1396 blocks / 1396 blocks**（text 1032 / ocr 344 / table 20），`/health` warnings=[] |
+| 在线链路 | query → 向量 top20 + BM25 top20 → RRF 融合 → cross-encoder 重排 top5 → 带引用上下文 → LLM 生成（含「限制条件」段）→ 拒答控制 → JSON / SSE |
+| 模型服务 | 本地 llama-server（`qwen3.5-9b`）与真实云端 DeepSeek（`deepseek-flash` / `deepseek-v4-pro`）运行时切换；API 失败自动回退本地，再失败降级检索片段 |
+| 评测集 | v2 共 100 条：冻结 v1 核心 75 条 + 25 条短口语（10 条原探针固化 + 15 条新造，含 2 条库外拒答），锚点全部命中 |
+| 主表（1396 块 + v2 + 提示词 v1.1 + 判官 + 忠实度判官，local 口径） | Recall@5 A 0.8253 / B 0.8614 / **C 0.9398 / D 0.9398**；拒答准确率四配置均 1.0000；误拒率 A 0.0964 / B 0.0602 / **C/D 0.0120**；忠实度 C/D 1.0000；C/D 短口语 R@5 0.9783、误拒 0.0000 |
+| 测试与验收 | `pytest tests -q` **74 passed**；`scripts/docker_acceptance.py --cleanup` **18/18 PASS** 且自动恢复 1396 块干净态 |
 
+两条主线：
 
-## Web 前端（Vue 3 + Element Plus，全中文界面）
+- **离线入库**：采集 → 解析（文本 / OCR / 跨页表格还原）→ 清洗 → 结构感知切分 → 元数据挂载 → Chroma 向量 + BM25 双索引。
+- **在线问答**：检索 → 重排 → 拒答判定（标定阈值 + LLM 无依据判官）→ 引用组装 → LLM 生成 / 自拒答识别 → SSE 流式或 JSON 响应。
 
-生产访问：后端启动后直接打开 **http://127.0.0.1:8000/**（无需另开端口；Swagger 仍在 `/docs`）。
+详细指标、坏例与设计取舍见 `docs/eval_report.md`、`docs/design.md`、`docs/blockers.md`。
 
-功能：智能问答（SSE 流式逐字生成、判官救回/拒答标签、`degraded_reason` 降级原因、按 `kind` 区分正文/表格/OCR 的引用卡片、点击答案 `[编号]` 定位引用原文与页码区间、官方原文外链）、知识库管理（统计卡片、22 份文档检索表格、PDF/HTML/图片上传与按阶段 `queued→parse→vector_index→bm25_index→done/failed` 的入库进度轮询）、「模型服务」面板（本地大模型 / 云端 API 切换、Base URL / 模型 / API Key 配置、测试连接、保存并切换、密钥掩码回显）、侧边运行状态（向量/BM25 双索引是否就绪、LLM 在线检测与 provider/model、刷新失败提示与最近刷新时间）；窄屏（含右侧预览面板）自动切换为抽屉式设置栏。
+## 2. 目录结构
 
-后端接口：`GET /health`（含 `warnings` 与 `index_counts`）、`GET /api/overview`、`GET/PUT /api/llm/config`、`POST /api/llm/test`、`POST /ingest`、`POST /ingest/upload`、`GET /ingest/{job_id}`、`POST /chat`（`mode=stream` SSE / `mode=json`）、`POST /eval`。全部错误统一为 `{"code","message","detail"}` 信封；运行时模型配置持久化在 `data/runtime/llm_config.json`（含明文密钥，已 gitignore，注意本机文件权限与备份）。
+```
+.
+├── app/                           后端源码（FastAPI）
+│   ├── main.py                    应用入口、异常注册、静态前端托管
+│   ├── config.py                  路径、切分、检索阈值、模型与开关
+│   ├── schemas.py                 全链路 Pydantic 数据契约
+│   ├── errors.py                  统一错误信封（AppError / 422 / HTTP / 500）
+│   ├── llm_config.py              本地/API 双档配置读写、掩码与原子切换
+│   ├── logging_utils.py           请求级观测日志
+│   ├── evaluator.py               A/B/C/D 对照评测执行器
+│   ├── api/                       health / ingest / chat / eval / ui / llm 路由
+│   ├── ingest/                    parser / ocr / pdf_table / table_parser / cleaner / chunker / pipeline / base
+│   ├── retrieval/                 vector_store / bm25_index / rrf / reranker / query_rewrite / hybrid
+│   ├── generation/                prompts / citations / refusal / llm（含降级与重试）/ judge（拒答与忠实度）
+│   └── static/dist/               Vue 3 前端生产构建产物（由 / 与 /assets 提供）
+├── frontend/                      Vue 3 + Element Plus + Vite 前端源码（中文界面）
+├── data/
+│   ├── raw/                       原始文档 + sources.csv + uploads/
+│   ├── processed/                 chunks.jsonl / ingest_stats.json / parse_samples.json / ocr_cache
+│   ├── index/                     Chroma 向量库 + bm25.pkl
+│   ├── eval/                      eval_set.json（v2 100 条）、阈值标定、预测与抽样结果
+│   └── runtime/                   llm_config.json（运行时切换配置，含明文 key，已 gitignore）
+├── docs/                          方案书、设计说明、评测报告、状态与遗留清单、忠实度抽样
+├── scripts/                       入库、造题、评测、OCR 准确率、压测、统计与 Docker 部署/验收脚本
+├── tests/                         9 个 pytest 测试模块（74 个用例）
+├── models/                        本地权重（bge-small-zh-v1.5、bge-reranker-base、mmarco ONNX）
+├── Dockerfile / docker-compose.yml / .dockerignore
+├── requirements.txt / requirements-ocr.txt / .env.example / .gitignore
+└── README.md
+```
 
-前端源码在 `frontend/`（Node 在 `D://nodejs`）：
+缓存目录 `huggingface_cache/`、`modelscope_cache/`、`pip_cache/` 与权重目录默认留在项目内，不占 C 盘；`models/` 与 `.env*` 已被 `.gitignore` 排除。
+
+## 3. 环境要求
+
+| 项 | 要求 |
+|---|---|
+| Python | 3.11+（容器为 3.11-slim；本机开发验证于 `D:/Anaconda3/python.exe` 3.14.6，torch 2.11.0+cu128 CUDA 可用） |
+| 核心依赖 | `requirements.txt` 已锁版本（fastapi 0.168.4、pydantic 2.14.4、chromadb 1.5.9、sentence-transformers 6.3.0 等）；宿主机 CUDA 版 torch 勿用该文件覆盖 |
+| OCR 依赖 | `requirements-ocr.txt`（RapidOCR ONNX + opencv + pillow）；主线文本/表格不装也能跑 |
+| 模型权重 | `models/` 下三个本地模型已就绪；缺失时运行 `scripts/download_models.py`（ModelScope + hf-mirror） |
+| 前端构建 | Node.js（本机 `D:/nodejs`）与 npm；生产产物已提交在 `app/static/dist/`，不重新构建也能直接启动 |
+| LLM 服务 | 云端 OpenAI 兼容 API（当前 `.env` 为 DeepSeek）或本地 llama-server / Ollama（11434） |
+| Docker | Docker Desktop / Engine 29.x；镜像含 CPU 版 `torch==2.16.0+cpu` 与 RapidOCR，约 3.53GB |
+| 磁盘与内存 | 权重约 1.3GB，镜像约 3.53GB；宿主建议保留 4GB+ 可用内存，Docker VM 内存上限建议 4096MB |
+
+## 4. 配置说明
+
+配置来源优先级（低到高）：`Settings` 默认值 → `.env` 环境变量 → 环境变量 `LOCAL_LLM_*` / `API_LLM_*` → `data/runtime/llm_config.json`（前端「模型服务」面板保存）→ 容器 `environment` 强制覆盖项。
+
+| 配置组 | 关键项 | 说明 |
+|---|---|---|
+| 路径 | `PROJECT_ROOT`、`RAW_DIR`、`PROCESSED_DIR`、`INDEX_DIR`、`EVAL_DIR`、`LOG_DIR`、`MODELS_DIR` | 默认均相对项目根目录 |
+| 切分 | `CHUNK_MIN_CHARS=400`、`CHUNK_MAX_CHARS=800`、`CHUNK_OVERLAP_RATIO=0.10` | 结构感知切分参数 |
+| 检索 | `VECTOR_TOP_K=20`、`BM25_TOP_K=20`、`RRF_K=60`、`RERANK_TOP_K=5`、`COLLOQUIAL_EXPAND_ENABLED=true` | 口语规范化词表默认开启 |
+| 拒答阈值 | `REFUSE_SCORE_THRESHOLD=0.63`、`REFUSE_RERANK_THRESHOLD=0.93`、`LLM_JUDGE_ENABLED=true`、`LLM_JUDGE_MAX_HITS=5` | 阈值 + LLM 无依据判官联合口径，判官异常回退阈值 |
+| 模型 | `EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5`、`RERANK_MODEL=BAAI/bge-reranker-base` | 优先加载 `models/<名称>`，缺失时回退 HF 名称 |
+| 双档 LLM | `LLM_PROVIDER=api\|local`、`LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`、`LLM_TIMEOUT=120` | 当前生效配置；`LOCAL_LLM_*` / `API_LLM_*` 为两套持久化档位 |
+| 降级与判官 | `LLM_FALLBACK_ENABLED=true`、`LLM_API_FALLBACK_TO_LOCAL=true`、`LLM_FAITHFULNESS_ENABLED=true` | API 失败先切本地 profile，再失败返回检索片段；流式已输出内容后中断发 `STREAM_INTERRUPTED` |
+| OCR | `OCR_ENABLED=true`、`OCR_LANG=ch`、`OCR_DPI=200` | 扫描 PDF 与上传图片共用 RapidOCR |
+
+`.env` 复制自 `.env.example` 后填写，不入库。运行时切换通过前端「模型服务」面板或 `PUT /api/llm/config`，密钥在 GET 响应中仅掩码回显（如 `sk-****d2`）。云端异常统一经 `sanitize_error` 脱敏，对 429/5xx/传输异常指数退避最多 2 次，401/400 不重试。
+
+## 5. 安装与启动步骤
+
+### 5.1 本地启动（conda / Anaconda）
+
+```bash
+# 1) 安装依赖（首次）
+D:/Anaconda3/python.exe -m pip install -r requirements.txt
+D:/Anaconda3/python.exe -m pip install -r requirements-ocr.txt   # 需要扫描件/图片 OCR 时
+
+# 2) 配置 .env（复制模板并填 LLM_API_KEY）
+cp .env.example .env
+
+# 3) 启动后端（生产/开发二选一）
+D:/Anaconda3/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+D:/Anaconda3/python.exe -m uvicorn app.main:app --reload --port 8000   # 开发热重载
+```
+
+打开 `http://127.0.0.1:8000/` 使用前端，接口文档在 `http://127.0.0.1:8000/docs`。
+
+若需从零重建索引：先放好 `data/raw/` 与 `sources.csv`，执行 `D:/Anaconda3/python.exe scripts/run_ingest.py`。
+
+### 5.2 前端重新构建（可选）
 
 ```bash
 cd frontend
-npm install      # .npmrc 已配 npmmirror 国内镜像与 D:/npm-cache 缓存
-npm run build    # 打包到 app/static/dist，刷新 http://127.0.0.1:8000/ 即可生效
-npm run dev      # 可选：开发热更新模式（127.0.0.1:5173，自动代理 /chat /ingest /api 到 8000）
+npm install      # .npmrc 已配置国内镜像与 D:/npm-cache 缓存
+npm run build    # 输出到 app/static/dist
+npm run dev      # 可选开发模式（127.0.0.1:5173，自动代理到 8000）
 ```
 
-## 目录
+### 5.3 Docker 启动
 
-```
-app/
-├─ main.py             FastAPI 入口
-├─ config.py           路径、切分、检索阈值、模型与开关（含 local/api 双档配置）
-├─ schemas.py          全链路 Pydantic 数据契约
-├─ errors.py           统一异常结构（AppError / 校验 422 / HTTP / 兜底）
-├─ llm_config.py       本地/API 双档模型配置读写、掩码与切换
-├─ logging_utils.py    请求级观测日志
-├─ evaluator.py        A/B/C/D 对照评测执行器
-├─ api/                health / ingest / chat / eval / ui / llm（模型服务配置与探针）路由
-├─ static/dist/        Vue 3 前端生产构建产物（由 FastAPI 在 / 与 /assets 提供）
-frontend/              Vue 3 + Element Plus（中文包）+ Vite 前端源码工程
-├─ ingest/             parser / ocr / table_parser / cleaner / chunker / pipeline
-├─ retrieval/          vector_store / bm25_index / rrf / reranker / query_rewrite / hybrid
-└─ generation/         prompts / citations / refusal / llm（含降级）/ judge（拒答与忠实度 LLM 判官）
-data/raw/              原始文档 + sources.csv
-data/processed/        chunks.jsonl / ingest_stats.json / parse_samples.json / ocr_cache / ocr_accuracy.json
-data/index/            Chroma 向量 + bm25.pkl（volume 挂载）
-data/eval/             eval_set.json / threshold_calibration.json
-docs/                  design.md / eval_report.md / blockers.md / faithfulness_sample30.md
-scripts/               download_models / run_ingest / make_eval_set / run_eval / calibrate_threshold / ocr_accuracy / run_benchmark / stats_logs / make_scan_copies / build_manifest
-models/                本地模型权重（bge-small-zh-v1.5、bge-reranker-base、mmarco ONNX）
-Dockerfile / docker-compose.yml / requirements*.txt / .env.example
-```
+见第 8 节。本机 Docker Desktop 文件共享异常时，用无挂载脚本启动；正常机器直接用 compose。
 
-## 环境
-
-- 本机开发：`D:/Anaconda3/python.exe`（Python 3.14.6，torch 2.11.0+cu128 CUDA 可用）
-- 安装依赖：`D:/Anaconda3/python.exe -m pip install -r requirements.txt`
-- 扫描件 OCR：`D:/Anaconda3/python.exe -m pip install -r requirements-ocr.txt`（RapidOCR ONNX，主线不装也能跑）
-- 模型下载：`D:/Anaconda3/python.exe scripts/download_models.py`（ModelScope 下 embedding，hf-mirror 下重排；本机已下载到 `models/`，默认离线可用）
-- 磁盘：缓存与权重都放项目目录（`models/`、`huggingface_cache/`、`modelscope_cache/`、`pip_cache/`），不占 C 盘
-- 密钥：复制 `.env.example` 为 `.env` 后填写 `LLM_API_KEY`，不入库
-
-## 一键启动
+## 6. 常用命令
 
 ```bash
-# 本地
-D:/Anaconda3/python.exe -m uvicorn app.main:app --reload --port 8000
+# 服务与测试
+D:/Anaconda3/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+D:/Anaconda3/python.exe -m pytest tests -q                      # 74 个单测
 
-# Docker（镜像 CPU 版 torch + RapidOCR，磁盘约 3.53GB；宿主 8000 留给本机后端，容器映射 8001）
+# 数据与评测
+D:/Anaconda3/python.exe scripts/run_ingest.py                   # 全量解析切分 + 双索引重建（1396 chunks）
+D:/Anaconda3/python.exe scripts/make_eval_set_v2.py             # 生成并校验评测集 v2（100 条）
+D:/Anaconda3/python.exe scripts/calibrate_threshold.py          # 拒答阈值标定
+D:/Anaconda3/python.exe scripts/run_eval.py --configs A,B,C,D   # 主表 → docs/eval_report.md（自动备份旧报告并预检 LLM）
+D:/Anaconda3/python.exe scripts/sample_faithfulness.py          # 30 条忠实度抽样；--merge-review 合并人工复核
+D:/Anaconda3/python.exe scripts/eval_refusal_judge.py --config C
+D:/Anaconda3/python.exe scripts/ocr_accuracy.py                 # 退化抽样 OCR 字符准确率
+D:/Anaconda3/python.exe scripts/run_benchmark.py --n 30         # /chat 压测（需服务在线）
+D:/Anaconda3/python.exe scripts/stats_logs.py                   # 请求日志统计
+
+# Docker
 PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ docker compose build app
-docker compose up -d --no-build
-docker compose ps                     # 等 healthy
-curl -s http://127.0.0.1:8001/health
+D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate [--build] [--save-uploads]
+D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项验收 + 恢复 1396 干净态
 ```
 
-Docker 注意事项：
+## 7. API 总览
 
-- **已实测（2026-12-28 最终验收 18/18 通过）**：`rag-app:latest` 基于最新代码重建并运行，容器内代码 `PROMPT_VERSION=v1.1`、口语映射 11 条、`sanitize_error` 已加载；`/health` 返回 `ok`（vector/bm25 均 1396，warnings=[]）、`overview` 中 `llm_reachable=true`；provider 由 `.env` 注入为真实云端 `api / deepseek-flash`（`/api/llm/test` ok，`/chat` JSON/SSE 均真实调用 DeepSeek：核心题、3 条新口语扩词题、库外拒答、闯红灯 6 分），真实错误 key 401 触发自动回退宿主 `qwen3.5-9b` 且密钥不回显；前端 `/` 与 `/assets`、带中文文字图片上传 OCR（1396→1397 块、`errors=[]`）、容器日志 0 ERROR 均通过。验收后已重建容器恢复 1396 块干净交付状态。验收复现：`D:/Anaconda3/python.exe scripts/docker_acceptance.py`（需先启动容器与宿主 llama-server）。`requirements.txt` 已补 `python-multipart==0.0.34`（此前漏写导致干净容器启动崩溃）；`Dockerfile` 已将 torch、OCR、主依赖拆为独立缓存层。
-- **本机文件共享异常时的替代启动**：本机 Docker Desktop 迁移 `vm-data` 后 virtiofs 挂载报 `Invalid argument`（纯 ASCII 路径亦如此），可使用无 bind mount 方式把数据灌入容器原生文件系统：`D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate`（端口同为 8001）。正常机器直接用上面的 `docker compose` 即可。
-- 存储位置与内存：本机 `DataFolder=D:\Docker`，虚拟磁盘位于 `D:\Docker\vm-data\DockerDesktop.raw`（上限 32GB）。注意 Docker Desktop 禁止把磁盘镜像放在安装目录内（`D:\Docker\Docker\vm-data` 会被拒绝）。`MemoryMiB` 设为 `4096`（16GB 主机更稳；设 8192 时宿主可用内存紧张曾导致 VM 崩溃退出）。
-- 基础镜像 `python:3.11-slim` 若 Docker Hub 直连失败，可在 Docker Engine 配 `registry-mirrors`；pip 源通过环境变量 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/` 传给 build arg。
-- `.env` 可选：不存在时 compose 不报错，`/chat` 走降级模式（容器内判官默认仍受 key/连通性约束，实测本地 `LLM_API_KEY` 非空即可启用）。
-- 容器内无 GPU，默认 `RERANK_MODEL=BAAI/bge-reranker-base` 走 CPU，单题约 1–2s；要快就把 `.env` 改成 `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`（ONNX int8，但需同步重标定拒答阈值）。
+| 方法与路径 | 用途 |
+|---|---|
+| `GET /health` | 状态、`index_counts`、`warnings` 与当前生效模型配置 |
+| `GET /api/overview` | 文档清单、类型统计、双索引就绪、LLM 可达性与双档配置 |
+| `GET/PUT /api/llm/config` | 查询/保存并切换 local/api 档位（密钥掩码） |
+| `POST /api/llm/test` | 测试表单配置连通性（不落盘、不切换） |
+| `POST /ingest` | 按 `path` / `doc_ids` 后台入库，返回 `job_id` |
+| `POST /ingest/upload` | 上传 PDF/HTML/图片并自动识别类型，返回 `job_id` |
+| `GET /ingest/{job_id}` | 查询 `queued→parse→vector_index→bm25_index→done/failed` 进度 |
+| `POST /chat` | `mode=stream`（SSE：`references→delta*→done/error`）或 `mode=json` |
+| `POST /eval` | 按评测集跑 A/B/C/D 对照评测 |
 
-接口总览：`GET /health`、`GET /api/overview`、`GET/PUT /api/llm/config`、`POST /api/llm/test`、`POST /ingest`、`POST /ingest/upload`、`GET /ingest/{job_id}`、`POST /chat`（`mode=stream` SSE / `mode=json`）、`POST /eval`。
+所有错误统一为 `{"code","message","detail"}` 信封。示例：
 
 ```bash
 curl -s http://127.0.0.1:8000/health
@@ -116,31 +167,54 @@ curl -s -N -X POST http://127.0.0.1:8000/chat -H "Content-Type: application/json
   -d '{"query":"绍兴市汽车反光号牌多少钱？","mode":"stream","city":"绍兴"}'
 ```
 
-## 复现命令
+## 8. Docker 部署说明
+
+### 8.1 标准部署（正常机器）
 
 ```bash
-D:/Anaconda3/python.exe scripts/run_ingest.py           # 解析清洗切分 + 建双索引（当前全量 1396 chunks，含跨页表格合并）
-D:/Anaconda3/python.exe scripts/make_eval_set_v2.py     # 生成/校验评测集 v2（100 条，含 25 条口语）
-D:/Anaconda3/python.exe scripts/run_eval.py             # A/B/C/D 对照评测 → docs/eval_report.md
-D:/Anaconda3/python.exe scripts/calibrate_threshold.py  # 拒答阈值标定 → data/eval/threshold_calibration.json
-D:/Anaconda3/python.exe scripts/ocr_accuracy.py         # OCR 退化抽样字符准确率
-D:/Anaconda3/python.exe scripts/run_benchmark.py --n 30 # /chat 压测（需先起服务）
-D:/Anaconda3/python.exe scripts/stats_logs.py           # 请求日志统计
-D:/Anaconda3/python.exe scripts/sample_faithfulness.py  # 分层抽 30 条：LLM 判官评分 / 无 key 时降级核对表
-D:/Anaconda3/python.exe scripts/eval_refusal_judge.py   # 对比纯阈值 vs 阈值+LLM判官的拒答率/误拒率（含短口语探针）
-D:/Anaconda3/python.exe -m pytest tests -q              # 58 个单测
+PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ docker compose build app
+docker compose up -d --no-build
+docker compose ps                       # 等待 healthy
+curl -s http://127.0.0.1:8001/health
 ```
 
-## 关键假设与已知限制
+### 8.2 本机无挂载部署（virtiofs 异常时）
 
-- 无 `LLM_API_KEY` 时 `/chat` 返回检索片段 + 引用（`degraded=true`），LLM 拒答判官与忠实度判官自动关闭；填入 `.env` 且 LLM 服务可达时自动启用（开关 `LLM_JUDGE_ENABLED` / `LLM_FAITHFULNESS_ENABLED`）。本地 llama-server 复现要点：`.env` 用 `LLM_API_KEY=ollama`（llama.cpp 默认不校验，非空即视为启用）、`LLM_BASE_URL=http://localhost:11434/v1`、`LLM_MODEL=qwen3.5-9b`；服务端需 `--alias qwen3.5-9b --jinja -rea off -c 8192 -np 1 -ngl 99` 启动，且 `D:\Docker\llama-cuda` 须含 `cudart64_12.dll`/`cublas64_12.dll`/`cublasLt64_12.dll`（本机由 `D:\Anaconda3\Lib\site-packages\torch\lib` 复制）。评测脚本开跑前会 ping LLM 预检，不可达直接退出不覆盖旧文件。
-- 拒答口径：旧 558 块纯阈值基线（A/B 向量余弦 `0.63` 拒答 0.6667，C/D 重排 `0.93` 拒答 0.8000）；当前 1396 块主表已启用 LLM 判官（四配置拒答准确率均 1.0，误拒率 A 0.0667 / B 0.0500 / C/D 0.0167，unknown=0）。原跨页条款列表丢失上级标题导致「闯红灯扣几分」错答 3 分的坏例已修复并重入库，实测答「一次记 6 分」。
-- 提示词当前为 `v1.1`（2026-12-28 补完整性/限制条件约束），主表与 30 条忠实度抽样均已在 v1.1 下重跑对齐；口语规范化词表扩展 8 条高频俗称（长短语精准匹配），使 C 配置口语 R@5 0.8043→0.9783、口语误拒 0.0870→0.0000，核心 75 条指标零退化。
-- 云端 API 失败自动回退：当 `provider=api` 且调用失败、本地 profile 已配置且 `LLM_API_FALLBACK_TO_LOCAL=true` 时，自动用本地模型重试（JSON/SSE 均支持），响应标记 `generation_source=llm_local_fallback`、`degraded=true`、`llm_provider=local`；本地也失败才降级返回检索片段。流式已输出部分内容后中断不发回退，保持 `STREAM_INTERRUPTED` 语义。
-- 评测口径注意：当前主表（1396 块索引）与 §6（2026-12-25 旧 558 块索引、提示词 v1.0）不是同一基线，不能逐项比较；本轮主表 C/D 检索 P95 含本地 LLM 与重排器共用 GPU 的显存竞争开销，不能当作纯检索性能。`scripts/run_eval.py` 重跑前会自动备份旧报告到 `data/eval/backups/`，并把 §6 从 `docs/eval_report_section6.md` 合并回报告；LLM 预检失败会直接中止，避免产出降级混杂指标。
-- 多模态新增图片 OCR 上传（PNG/JPG/JPEG/WebP/BMP/TIF/TIFF）：复用 RapidOCR，多页 TIFF/动图已支持逐帧 OCR 并记录真实页码；合成样张端到端验证（入库→索引→引用标签 `kind=ocr`）；真实拍照/印章/表格线/低清图片、以及单条短 OCR 块在 BM25 下可能无命中（向量可命中）尚未覆盖。
-- 模型服务切换：本地 llama-server 与真实云端 API（DeepSeek `https://api.deepseek.com/v1`，模型 `deepseek-flash` / `deepseek-v4-pro`）均实测可用（2026-12-28）：`/api/llm/test` → `PUT /api/llm/config` → `/chat` JSON/SSE → 判官与忠实度判官 → 真实 401 故障触发回退 local 全链路通过，未使用模拟响应。API 调用增加 429/5xx/传输抖动指数退避重试（最多 2 次）、密钥防回显脱敏（`sanitize_error`）、默认超时 120s（`.env` 可覆盖）。运行时配置落盘 `data/runtime/llm_config.json` 含明文 key（已 gitignore，类 Unix 默认 0600；Windows 仅继承 NTFS ACL），切换后判官/探针缓存会失效重算，但不会自动重跑评测；本地 A/B/C/D 主表仍为 `local/qwen3.5-9b` 口径，云端口径需另行重跑。
-- 3 份扫描件为官方文本 PDF 退化生成的无文本层副本，OCR 准确率只代表退化文本页，不代表真实扫描件（146 号令）质量。
-- Docker：镜像已构建并在容器内实测通过（端口 8001，容器内本地回退 profile 用 `host.docker.internal:11434`，provider 与云端 key 由 `.env` 注入，不再硬编码 `LLM_PROVIDER=local`）。本机 Docker Desktop 的 virtiofs 目录挂载异常（`Invalid argument`），本机验证容器使用 `scripts/docker_run_nobind.py` 无 bind mount 方式运行，数据更新需重跑该脚本 `--recreate` 或手动 `docker cp`。
+本机 Docker Desktop 迁移 `vm-data` 后 virtiofs bind mount 报 `Invalid argument`（纯 ASCII 路径同样失败），改用 `docker cp` 灌数据：
 
-详见 `docs/eval_report.md`（指标与坏例）、`docs/design.md`（设计取舍）、`docs/blockers.md`（状态与遗留）、`docs/faithfulness_sample30.md`（30 条人工抽样核对）。
+```bash
+D:/Anaconda3/python.exe scripts/docker_run_nobind.py --recreate [--save-uploads]
+D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
+```
+
+两条路径已对齐：宿主机端口 `8001→8000`；容器本地回退 profile 强制 `LOCAL_LLM_BASE_URL=http://host.docker.internal:11434/v1` 并配置 `extra_hosts: host.docker.internal:host-gateway`；provider 与云端密钥由 `.env` 注入（`.env` 缺失时 compose `required: false`、nobind 跳过 `--env-file`）；灌入/挂载清单对应 `data/raw`、`data/processed`、`data/index`、`data/eval`、`models`；`huggingface_cache` 非空时同步灌入。
+
+**数据持久化差异**：compose 用 bind mount 实时共享宿主 `data/`，上传文件直接落 `data/raw/uploads`；nobind 下 `/app/data` 在容器可写层，`--recreate` 会丢弃运行期新上传文件，重建前加 `--save-uploads` 回拷到 `data/backup_docker_uploads_<时间戳>/`，并把文件放回 `data/raw/uploads` 才能随下一次重建恢复索引。验收脚本带 `--cleanup` 时会自动重建容器恢复 1396 块干净态。
+
+### 8.3 可复现性要点
+
+- 基础镜像 `python:3.11-slim`；builder 分三层缓存：CPU 版 `torch==2.16.0+cpu`（实测锁定，官方 PyTorch CPU 源）→ `requirements-ocr.txt` → `requirements.txt`。PyPI 的 Linux torch 默认捆绑 CUDA，故单独走 CPU 源。
+- 所有 Python 依赖在 `requirements*.txt` 中精确锁版本；`.dockerignore` 排除 `models/`、`.env`、`frontend/`、`docs/`、`tests/`、缓存与日志，构建上下文仅含 `app/` 与 `scripts/`。
+- 可选 `ollama` 服务位于 `local-llm` profile，默认不启动；`ollama:latest` 不保证跨时间可复现，正式启用前请改为固定 tag。
+- 宿主 8000 留给本地后端，容器映射 8001，两边可并存；容器 `restart: unless-stopped`，启动顺序上不依赖额外服务，但 API 故障回退本地需宿主机 llama-server（11434）在线。
+- 存储位置：本机 Docker `DataFolder=D:\Docker`，虚拟磁盘在 `D:\Docker\vm-data`（不可放在安装目录 `D:\Docker\Docker` 内）；`MemoryMiB=4096`。
+- 验收：`scripts/docker_acceptance.py --cleanup` 覆盖宿主模型在线、容器代码版本、健康与 overview、配置掩码、真实 `/api/llm/test`、`/chat` JSON（核心/口语/拒答）与 SSE、前端与静态资源、中文图片上传 OCR、真实 401 自动回退本地且密钥无回显、容器日志 0 ERROR 与收尾恢复。
+
+## 9. 注意事项与已知限制
+
+1. **主表口径**：当前 A/B/C/D 主表为 `local/qwen3.5-9b` 口径；云端 DeepSeek 已实测问答/判官/回退链路，但未按云端重跑主表（费用与口径不同）。旧 558 块纯阈值基线见 `docs/eval_report.md` §6，不可与当前主表逐项比较。
+2. **长尾坏例**：C 配置剩余 2 条多跳坏例（`multi_hop_004` 第二跳未进 top20、`multi_hop_008` 判官误拦）；多跳 query 分解未实现。
+3. **同源自评偏宽**：忠实度判官与生成器同用 `qwen3.5-9b`，30 条人工复核结论列留「待人工核对」；旧索引独立人工核对为 26 合格 / 4 部分覆盖（0.8667），失分主因是漏限制条件，已由提示词 v1.1 改善。
+4. **扫描与图片样本**：3 份扫描件为官方文本 PDF 退化生成的模拟件，OCR 97.80% 不代表真实拍照/印章/低清扫描质量；单条短 OCR 块在 BM25 下可能无命中（向量可命中）。
+5. **并发与延迟**：容器内 CPU 重排 + 云端 API，单题端到端约 6–19s（`deepseek-v4-pro` 实测最高 81s，不建议默认）；4 并发在重排处串行（旧压测 P95 1193ms），高并发吞吐受限。
+6. **密钥存储**：`data/runtime/llm_config.json` 明文保存 key（已 gitignore，类 Unix 默认 0600，Windows 继承 NTFS ACL）；接口仅返回掩码，换机与备份时注意该文件。
+7. **Docker Desktop GUI**：本机 29.x 在混合显卡（AMD 核显 + NVIDIA 独显）上 Electron GPU 进程崩溃，GUI 弹 Error 窗口；引擎与容器不受影响，按第 8.2 节命令行使用即可。根治需降级 Docker Desktop 4.61.0 并保留 `DisableHardwareAcceleration=always`。
+
+## 10. 文档索引
+
+- `docs/RAG项目方案书_车辆交管文档知识库.md`：总体方案
+- `docs/项目执行方案.md`：实施计划
+- `docs/design.md`：架构、关键设计取舍与验证记录
+- `docs/eval_report.md`：A/B/C/D 主表、坏例分析与旧基线（§6）
+- `docs/faithfulness_sample30.md`：30 条忠实度分层抽样核对表
+- `docs/blockers.md`：当前状态快照、已解决项与真正遗留问题

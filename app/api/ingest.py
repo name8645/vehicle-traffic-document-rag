@@ -29,6 +29,8 @@ router = APIRouter(prefix="/ingest", tags=["ingest"])
 JOBS: dict[str, IngestJob] = {}
 ALLOWED_SUFFIXES = {".pdf", ".html", ".htm"} | IMAGE_SUFFIXES
 MAX_UPLOAD_BYTES = 30 * 1024 * 1024
+MAX_FILENAME_CHARS = 120
+MAX_JOB_HISTORY = 200
 # 后台入库与索引重建串行执行，避免并发写坏 Chroma / BM25 文件
 INGEST_LOCK = threading.Lock()
 
@@ -44,6 +46,21 @@ def _set_stage(job: IngestJob, stage: str, message: str = "") -> None:
     job.stage = stage
     if message:
         job.message = message
+
+
+def _record_job(job: IngestJob) -> None:
+    """登记入库任务并限制历史容量，只淘汰已终态的旧任务，不影响运行中任务。"""
+    JOBS[job.job_id] = job
+    if len(JOBS) <= MAX_JOB_HISTORY:
+        return
+    overflow = len(JOBS) - MAX_JOB_HISTORY
+    for jid in list(JOBS):
+        if overflow <= 0:
+            break
+        old = JOBS[jid]
+        if old.status in ("done", "failed"):
+            del JOBS[jid]
+            overflow -= 1
 
 
 def _rebuild_indexes(chunks, job: IngestJob) -> None:
@@ -151,7 +168,7 @@ def ingest(req: IngestRequest, background_tasks: BackgroundTasks) -> IngestJob:
             )
         doc_ids = list({*doc_ids, *(d.doc_id for d in matched)})
     job = IngestJob(job_id=uuid.uuid4().hex[:12], status="queued", stage="queued", message="已入队")
-    JOBS[job.job_id] = job
+    _record_job(job)
     background_tasks.add_task(_run_job, job.job_id, doc_ids or None, req.force, extra)
     return job
 
@@ -166,7 +183,11 @@ def get_job(job_id: str) -> IngestJob:
 def _safe_name(name: str) -> str:
     base = Path(name or "upload").name
     base = re.sub(r"[^\w.\-\u4e00-\u9fff]+", "_", base).strip("._") or "upload"
-    return base
+    if len(base) <= MAX_FILENAME_CHARS:
+        return base
+    suffix = Path(base).suffix[:16]
+    stem = Path(base).stem[: MAX_FILENAME_CHARS - len(suffix)]
+    return (stem + suffix).strip("._") or "upload"
 
 
 def _detect_upload_type(path: Path) -> str:
@@ -255,6 +276,6 @@ async def upload_ingest(
         notes="POST /ingest/upload 上传",
     )
     job = IngestJob(job_id=uuid.uuid4().hex[:12], status="queued", total=1, stage="queued", message="已入队")
-    JOBS[job.job_id] = job
+    _record_job(job)
     background_tasks.add_task(_run_job, job.job_id, [doc_id], False, [doc])
     return job

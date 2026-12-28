@@ -21,6 +21,7 @@ router = APIRouter(prefix="/api/llm", tags=["llm"])
 
 PING_TTL_SEC = 15.0
 PING_TIMEOUT_SEC = 20.0  # 覆盖本地模型冷启动首包
+MAX_PING_CACHE_ENTRIES = 128
 _PING_CACHE: dict[tuple[str, str, str], tuple[float, bool, str, float]] = {}
 _PING_LOCK = threading.Lock()
 
@@ -61,6 +62,11 @@ def probe_profile(
             "cached": False,
         }
     with _PING_LOCK:
+        if key in _PING_CACHE:
+            del _PING_CACHE[key]
+        elif len(_PING_CACHE) >= MAX_PING_CACHE_ENTRIES:
+            # 淘汰最早插入的条目，避免长时间运行后探测缓存无上限增长
+            _PING_CACHE.pop(next(iter(_PING_CACHE)))
         _PING_CACHE[key] = (now, res["ok"], res["detail"], res["latency_ms"])
     return res
 
@@ -120,7 +126,17 @@ def put_llm_config(req: LLMConfigRequest) -> dict:
     if connection["ok"]:
         message = f"已切换到{label}（{s.llm_model}），连接正常"
     else:
-        message = f"已保存并切换到{label}（{s.llm_model}），但连接检测未通过：{connection['detail']}；当前问答将自动降级为检索片段"
+        can_fallback_local = (
+            req.provider == "api"
+            and s.llm_api_fallback_to_local
+            and bool(s.local_llm_base_url and s.local_llm_model and s.local_llm_api_key)
+        )
+        tail = (
+            "当前问答将尝试自动切回本地模型，本地也不可用则降级为检索片段"
+            if can_fallback_local
+            else "当前问答将降级为检索片段"
+        )
+        message = f"已保存并切换到{label}（{s.llm_model}），但连接检测未通过：{connection['detail']}；{tail}"
     return {"ok": True, "message": message, "config": state, "connection": connection}
 
 
