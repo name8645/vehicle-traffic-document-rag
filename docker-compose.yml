@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        # 国内网络可改成 https://mirrors.aliyun.com/pypi/simple/
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    container_name: vehicle-rag-app
+    ports:
+      - "8000:8000"
+    # .env 不存在时不报错（无 LLM_API_KEY 时 /chat 走降级模式）
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # raw 必须可写：/ingest/upload 落盘到 data/raw/uploads
+      - ./data/raw:/app/data/raw
+      - ./data/processed:/app/data/processed
+      - ./data/index:/app/data/index
+      - ./data/eval:/app/data/eval:ro
+      - ./logs:/app/logs
+      # 本地已下载权重（scripts/download_models.py），只读挂载，避免容器内重复下载
+      - ./models:/app/models:ro
+      - ./huggingface_cache:/app/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # 可选本地 LLM：docker compose --profile local-llm up --build
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./ollama_data:/root/.ollama

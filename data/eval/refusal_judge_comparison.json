@@ -1,0 +1,863 @@
+{
+  "generated_at": "2026-12-25T07:53:46.782397+00:00",
+  "config": "C",
+  "judge_available": true,
+  "threshold_only": {
+    "refusal_accuracy": 0.8,
+    "false_refusal_rate": 0.0
+  },
+  "colloquial_probes": [
+    {
+      "query": "闯红灯扣几分",
+      "top1_rerank": 0.324895,
+      "threshold_refused": true,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "judge_rescue",
+      "expect_basis": "163号令 一次记6分 不按交通信号灯指示通行"
+    },
+    {
+      "query": "车子年检去哪办",
+      "top1_rerank": 0.600822,
+      "threshold_refused": true,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "judge_rescue",
+      "expect_basis": "164号令第五十四条 向车辆管理所申请检验合格标志"
+    },
+    {
+      "query": "不戴头盔罚多少钱",
+      "top1_rerank": 0.384969,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "expect_basis": "道路交通安全法第八十九条 警告或五元以上五十元以下罚款"
+    },
+    {
+      "query": "号牌丢了怎么补办",
+      "top1_rerank": 0.987,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "expect_basis": "162号令 机动车号牌灭失、丢失补领"
+    },
+    {
+      "query": "换驾驶证要啥材料",
+      "top1_rerank": 0.99615,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "expect_basis": "162号令第六十三条 期满换证材料"
+    },
+    {
+      "query": "摩托车不戴头盔扣几分",
+      "top1_rerank": 0.944333,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "expect_basis": "163号令 驾驶摩托车不戴安全头盔记分"
+    },
+    {
+      "query": "实习期多长时间",
+      "top1_rerank": 0.961038,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "expect_basis": "162号令第七十六条 12个月为实习期"
+    },
+    {
+      "query": "酒驾扣几分",
+      "top1_rerank": 0.881577,
+      "threshold_refused": true,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "judge_rescue",
+      "expect_basis": "163号令第八条 饮酒后驾驶记12分"
+    },
+    {
+      "query": "车卖掉过户要什么材料",
+      "top1_rerank": 0.935082,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "expect_basis": "164号令/上海规范 转让登记材料"
+    },
+    {
+      "query": "驾照期满换证去哪办",
+      "top1_rerank": 0.991251,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "expect_basis": "上海驾驶证业务规范/162号令 期满换证"
+    }
+  ],
+  "colloquial_probe_false_refusal_threshold": 0.4,
+  "threshold_plus_judge": {
+    "refusal_accuracy": 1.0,
+    "false_refusal_rate": 0.05,
+    "judge_rescues": 0,
+    "judge_blocks": 6,
+    "judge_unknown": 0,
+    "colloquial_probe_rescues": 3
+  },
+  "details": [
+    {
+      "id": "single_hop_001",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出驾驶证有效期分为六年、十年和长期。"
+    },
+    {
+      "id": "single_hop_002",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载记分周期为12个月，满分为12分。"
+    },
+    {
+      "id": "single_hop_003",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出一次记分分值分为12分、9分、6分、3分、1分。"
+    },
+    {
+      "id": "single_hop_004",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确区分不同车型，规定了相应的学习天数。"
+    },
+    {
+      "id": "single_hop_005",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载一个记分周期内累计最高扣减6分。"
+    },
+    {
+      "id": "single_hop_006",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出高速公路最高120公里，最低60公里。"
+    },
+    {
+      "id": "single_hop_007",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确定义初次取得汽车类准驾车型后实习期为12个月。"
+    },
+    {
+      "id": "single_hop_008",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载科目二、三预约考试次数分别不得超过五次。"
+    },
+    {
+      "id": "single_hop_009",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载为自交付之日起三十日内。"
+    },
+    {
+      "id": "single_hop_010",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载补发、换发号牌时限为自受理之日起十五日内。"
+    },
+    {
+      "id": "single_hop_011",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载可在有效期满前三个月内申请。"
+    },
+    {
+      "id": "single_hop_012",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出年龄 25-60 周岁及 3 年以上驾驶经历要求。"
+    },
+    {
+      "id": "single_hop_013",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载审核时限为五日内，依据充分。"
+    },
+    {
+      "id": "single_hop_014",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出核实时间不超过十日，延长后不超过十五日。"
+    },
+    {
+      "id": "single_hop_015",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出塑料总质量不应超过整车质量的5.5%。"
+    },
+    {
+      "id": "single_hop_016",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确限定电池组标示标称电压不应超过48V。"
+    },
+    {
+      "id": "single_hop_017",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确规定电动机输出功率应小于或等于400 W。"
+    },
+    {
+      "id": "single_hop_018",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]第八十八条明确列出了处罚种类。"
+    },
+    {
+      "id": "single_hop_019",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确公告何锦抄等431名驾驶人因逾期未提交身体条件证明被注销。"
+    },
+    {
+      "id": "single_hop_020",
+      "type": "single_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确呼和浩特截止日期为2025年11月30日。"
+    },
+    {
+      "id": "multi_hop_001",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载记分周期为12个月，满分为12分，及满分学习时长规定。"
+    },
+    {
+      "id": "multi_hop_002",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出两文件对校车驾驶人记分周期的具体要求。"
+    },
+    {
+      "id": "multi_hop_003",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出了赤峰和呼和浩特两市针对该时段车辆的登记截止时间。"
+    },
+    {
+      "id": "multi_hop_004",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料未提及驾驶证有效期种类，仅列举了换证业务情形。"
+    },
+    {
+      "id": "multi_hop_005",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载了不同车型的学习时长及拒学后果。"
+    },
+    {
+      "id": "multi_hop_006",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出了申请复核期限为3日，作出复核结论期限为30日。"
+    },
+    {
+      "id": "multi_hop_007",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确载明了申请调解期限及每方参加人数限制。"
+    },
+    {
+      "id": "multi_hop_008",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确回答了申请部门及交售对象，依据充分。"
+    },
+    {
+      "id": "multi_hop_009",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料涵盖两部法规，明确回答了记分处理及满12分学习期限。"
+    },
+    {
+      "id": "multi_hop_010",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出最高车速限值及塑料占比不超过整车质量5.5%的要求。"
+    },
+    {
+      "id": "multi_hop_011",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出福州C1/C3科目二内容及科目三里程不少于3公里。"
+    },
+    {
+      "id": "multi_hop_012",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确小型汽车最低年龄18周岁，70岁以上需提交身体条件证明。"
+    },
+    {
+      "id": "multi_hop_013",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载了专用与非专用校车每半年检验一次的规定。"
+    },
+    {
+      "id": "multi_hop_014",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出了满分学习总天数及现场、网络学习的具体天数要求。"
+    },
+    {
+      "id": "multi_hop_015",
+      "type": "multi_hop",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出了保险公司垫付追偿及救助基金垫付的具体情形。"
+    },
+    {
+      "id": "table_001",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出北京表中A1对应大型客车及大型载客汽车。"
+    },
+    {
+      "id": "table_002",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料仅含北京车型表，未列出代号 C6 的名称及准驾车辆。"
+    },
+    {
+      "id": "table_003",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出福州 A1-A2-A3-B1-B2 科目三里程不少于 10 公里。"
+    },
+    {
+      "id": "table_004",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出福州 A1 至 B2 科目二考试项目，足以回答。"
+    },
+    {
+      "id": "table_005",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出福州 A1-A2 等车型科目三考试项目，足以回答。"
+    },
+    {
+      "id": "table_006",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列出福州通告中 C1 准予驾驶的其他准驾车型为 C2、C3、C4。"
+    },
+    {
+      "id": "table_007",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出绍兴市汽车反光号牌收费为100元/副。"
+    },
+    {
+      "id": "table_008",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出绍兴市车管所科目二收费标准为180元/人次。"
+    },
+    {
+      "id": "table_009",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确显示南宁市汽车反光号牌收费为100元/副。"
+    },
+    {
+      "id": "table_010",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料仅提及电动自行车牌证工本费项目，未提供具体收费标准数值。"
+    },
+    {
+      "id": "table_011",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出昆明市车管所行驶证工本费为10元/本。"
+    },
+    {
+      "id": "table_012",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出昆明科目三汽车考试费为270元/人次。"
+    },
+    {
+      "id": "table_013",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出济源市汽车年度检测检验标准为100元/次。"
+    },
+    {
+      "id": "table_014",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[2]明确列出济源市C型驾照实际道路驾驶考试费为150元/人次。"
+    },
+    {
+      "id": "table_015",
+      "type": "table",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]明确列出济源市单独补发号牌架的收费标准。"
+    },
+    {
+      "id": "refuse_001",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料仅含赤峰及国标规定，无深圳市具体登记材料要求。"
+    },
+    {
+      "id": "refuse_002",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料未提及新能源汽车购置税减免政策及具体标准。"
+    },
+    {
+      "id": "refuse_003",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅涉及绍兴收费及全国登记规范，无杭州摇号中签率数据。"
+    },
+    {
+      "id": "refuse_004",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅含国家法规，无成都市摩托车限行具体时间和区域信息。"
+    },
+    {
+      "id": "refuse_005",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料仅提及限额由国务院规定，未提供具体数值。"
+    },
+    {
+      "id": "refuse_006",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅规定合格分数，未提及题库具体题量。"
+    },
+    {
+      "id": "refuse_007",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅含考试费及工本费，无驾校培训费标准。"
+    },
+    {
+      "id": "refuse_008",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅规定一般事故责任划分，未涉及特斯拉FSD具体责任认定规则。"
+    },
+    {
+      "id": "refuse_009",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅涉及机动车登记，未提及民用无人机登记流程。"
+    },
+    {
+      "id": "refuse_010",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料未提及北京小客车指标配额，仅含驾照、交规及车辆标准。"
+    },
+    {
+      "id": "refuse_011",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅涉及呼和浩特和赤峰，无海口市相关时间安排。"
+    },
+    {
+      "id": "refuse_012",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅含绍兴、南京（部分）、南宁等地，无南京市具体收费标准。"
+    },
+    {
+      "id": "refuse_013",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": false,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "judge_block",
+      "judge_reason": "资料未提及西安市，无法回答当地具体预约天数。"
+    },
+    {
+      "id": "refuse_014",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料仅列需提交的检验合格证明，未提供具体改装技术标准。"
+    },
+    {
+      "id": "refuse_015",
+      "type": "refuse",
+      "should_refuse": true,
+      "threshold_refused": true,
+      "judge_refused": true,
+      "judge_verdict": "unsupported",
+      "decision_source": "threshold",
+      "judge_reason": "资料未涉及上海新能源牌照额度申请流程或条件。"
+    },
+    {
+      "id": "scan_001",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载异议方需在认定书送达之日起三日内提出书面复核申请。"
+    },
+    {
+      "id": "scan_002",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载上一级部门应在受理之日起三十日内作出复核结论。"
+    },
+    {
+      "id": "scan_003",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确给出一般期限不超过三十日，最长不超过六十日。"
+    },
+    {
+      "id": "scan_004",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确列举了适用简易程序处理的事故类型及条件。"
+    },
+    {
+      "id": "scan_005",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]第二十七条明确规定除简易程序外，调查时交通警察不得少于二人。"
+    },
+    {
+      "id": "scan_006",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载保险期间为1年，且有短期例外情形。"
+    },
+    {
+      "id": "scan_007",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]第十四条明确规定了投保人为期5日的履行义务。"
+    },
+    {
+      "id": "scan_008",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确定义了条例所称校车的定义。"
+    },
+    {
+      "id": "scan_009",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料[1]第二十条明确规定校车应当每半年进行一次检验。"
+    },
+    {
+      "id": "scan_010",
+      "type": "scan",
+      "should_refuse": false,
+      "threshold_refused": false,
+      "judge_refused": false,
+      "judge_verdict": "supported",
+      "decision_source": "threshold",
+      "judge_reason": "资料明确记载该办法自2019年6月1日起施行。"
+    }
+  ],
+  "colloquial_probe_false_refusal_judge": 0.2
+}

@@ -1,0 +1,43 @@
+# 环境与本机敏感文件
+.env
+.env.*
+!.env.example
+
+# Python / 工具缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+
+# IDE / 助手工作区数据
+.idea/
+.workbuddy/
+
+# 前端依赖（构建产物 app/static/dist 纳入版本控制）
+node_modules/
+frontend/node_modules/
+
+# 大体积模型权重与下载缓存（由 scripts/download_models.py 获取）
+models/
+huggingface_cache/
+modelscope_cache/
+pip_cache/
+ollama_data/
+
+# 运行产物
+logs/
+data/runtime/
+
+# 知识库原始文件：只跟踪清单，不跟踪 PDF/HTML 原件
+data/raw/*
+!data/raw/sources.csv
+!data/raw/README.md
+
+# 索引与切分产物（可重建）
+data/processed/
+data/index/
+
+# 评测备份快照（历史覆盖件不重复入库；eval_set 与结果 JSON 纳入跟踪）
+data/backup*/
+data/eval/backup*/

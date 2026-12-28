@@ -1,0 +1,273 @@
+"""POST /chat：SSE 流式（先出引用，再出答案）与 JSON 非流式。
+
+流式顺序：references → delta* →（异常时 error）→ done；LLM 未配置或调用失败时降级返回检索片段与引用。
+JSON 与流式共用同一拒答判据与“答案自拒答”识别口径，并在响应中携带当前模型服务（provider/model）用于追踪。
+"""
+from __future__ import annotations
+
+import json
+import uuid
+from collections.abc import Iterator
+
+from fastapi import APIRouter
+from fastapi.responses import StreamingResponse
+
+from app.config import get_settings
+from app.errors import IndexNotReadyError, RetrievalError
+from app.generation.citations import build_context
+from app.generation.judge import get_default_judges
+from app.generation.llm import LLMClient, fallback_answer
+from app.generation.prompts import PROMPT_VERSION, REFUSAL_MESSAGE
+from app.generation.refusal import decide_refusal, refusal_response
+from app.logging_utils import Timer, log_request
+from app.retrieval.hybrid import HybridRetriever
+from app.schemas import ChatRequest, ChatResponse, Citation, RetrievalTrace, RetrievedHit
+
+router = APIRouter(prefix="/chat", tags=["chat"])
+
+REFUSAL_MARKER = "资料中未找到相关内容"
+
+
+def _get_judges():
+    """默认判官单例（与评测/脚本共用；切换模型后按 settings 动态生效）。"""
+    return get_default_judges()
+
+
+def _llm_identity(llm: LLMClient) -> tuple[str, str]:
+    s = get_settings()
+    provider = getattr(llm, "provider", None)
+    model = getattr(llm, "model", None)
+    if not isinstance(provider, str) or not provider:
+        provider = s.llm_provider or "local"
+    if not isinstance(model, str) or not model:
+        model = s.llm_model
+    return provider, model
+
+
+def _is_self_refusal(text: str) -> bool:
+    return REFUSAL_MARKER in (text or "")
+
+
+def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list[Citation], str, object]:
+    try:
+        retriever = HybridRetriever()
+        counts = retriever.counts()
+        if counts.get("vector", 0) == 0 or counts.get("bm25", 0) == 0:
+            raise IndexNotReadyError(
+                "索引未就绪或两路索引不一致，先执行 POST /ingest 或 scripts/run_ingest.py",
+                {"counts": counts},
+            )
+        trace = retriever.retrieve(
+            req.query,
+            config=req.config,
+            top_k=req.top_k,
+            city=req.city,
+            use_rewrite=req.use_rewrite,
+        )
+    except IndexNotReadyError:
+        raise
+    except (ImportError, FileNotFoundError) as e:
+        raise IndexNotReadyError("索引未就绪，先执行入库与建索引", {"reason": f"{type(e).__name__}: {e}"}) from e
+    except ValueError as e:
+        raise RetrievalError(f"检索参数错误：{e}", {"reason": str(e)}) from e
+    except Exception as e:
+        raise RetrievalError("检索失败，请检查索引与服务日志", {"reason": f"{type(e).__name__}: {e}"}) from e
+
+    context, citations = build_context(trace.final_hits)
+    decision = decide_refusal(trace, judges=_get_judges())
+    return trace, trace.final_hits, citations, context, decision
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def _log(
+    req: ChatRequest,
+    trace_id: str,
+    citation_count: int,
+    refused: bool,
+    degraded: bool,
+    latency_ms: float,
+    judge_verdict: str = "",
+    llm_provider: str = "",
+    llm_model: str = "",
+    generation_source: str = "",
+    degraded_reason: str = "",
+) -> None:
+    log_request(
+        {
+            "trace_id": trace_id,
+            "query": req.query,
+            "config": req.config,
+            "top_k": req.top_k,
+            "mode": req.mode,
+            "city": req.city,
+            "hit_count": citation_count,
+            "refused": refused,
+            "judge_verdict": judge_verdict,
+            "degraded": degraded,
+            "degraded_reason": degraded_reason[:200],
+            "llm_provider": llm_provider,
+            "llm_model": llm_model,
+            "generation_source": generation_source,
+            "prompt_version": PROMPT_VERSION,
+            "latency_ms": latency_ms,
+        }
+    )
+
+
+@router.post("")
+def chat(req: ChatRequest):
+    timer = Timer()
+    trace_id = uuid.uuid4().hex[:12]
+    trace, hits, citations, context, decision = _prepare(req)
+    llm = LLMClient()
+    provider, model = _llm_identity(llm)
+    refused = decision.refused
+    hit = not refused
+    answer = refusal_response() if refused else ""
+
+    if req.mode == "json":
+        degraded = False
+        degraded_reason = ""
+        generation_source = "refused" if refused else ""
+        if not refused:
+            if llm.available:
+                try:
+                    answer = llm.generate(req.query, context)
+                    if _is_self_refusal(answer):
+                        refused = True
+                        hit = False
+                        generation_source = "llm_refusal"
+                    else:
+                        hit = True
+                        generation_source = "llm"
+                except Exception as e:
+                    answer = fallback_answer(hits, citations)
+                    degraded = True
+                    degraded_reason = f"{type(e).__name__}: {e}"[:300]
+                    hit = True
+                    generation_source = "fallback"
+            else:
+                answer = fallback_answer(hits, citations)
+                degraded = True
+                degraded_reason = "当前模型服务未配置 API Key"
+                hit = True
+                generation_source = "fallback"
+        latency = timer.ms()
+        _log(
+            req, trace_id, len(citations), refused, degraded, latency,
+            decision.judge_verdict, provider, model, generation_source, degraded_reason,
+        )
+        return ChatResponse(
+            answer=answer,
+            citations=citations,
+            hit=hit,
+            refused=refused,
+            degraded=degraded,
+            degraded_reason=degraded_reason,
+            latency_ms=latency,
+            trace_id=trace_id,
+            judge_verdict=decision.judge_verdict,
+            llm_provider=provider,
+            llm_model=model,
+            generation_source=generation_source,
+        )
+
+    def event_stream() -> Iterator[str]:
+        refused_final = refused
+        hit_final = not refused
+        degraded_local = False
+        degraded_reason_local = ""
+        source = "refused" if refused else ""
+        yield _sse(
+            "references",
+            {
+                "trace_id": trace_id,
+                "citations": [c.model_dump() for c in citations],
+                "refused": refused,
+                "confidence": decision.score,
+                "refusal_signal": decision.signal,
+                "threshold_refused": decision.threshold_refused,
+                "judge_verdict": decision.judge_verdict,
+                "prompt_version": PROMPT_VERSION,
+                "llm_provider": provider,
+                "llm_model": model,
+            },
+        )
+        full_text = ""
+        try:
+            if refused:
+                source = "refused"
+                yield _sse("delta", {"text": refusal_response()})
+            elif llm.available:
+                emitted = False
+                try:
+                    for chunk in llm.stream(req.query, context):
+                        if not chunk:
+                            continue
+                        emitted = True
+                        full_text += chunk
+                        yield _sse("delta", {"text": chunk})
+                except Exception as e:
+                    degraded_local = True
+                    degraded_reason_local = f"{type(e).__name__}: {e}"[:300]
+                    if not emitted:
+                        source = "fallback"
+                        yield _sse("delta", {"text": fallback_answer(hits, citations)})
+                    else:
+                        source = "llm"
+                        yield _sse(
+                            "error",
+                            {
+                                "code": "STREAM_INTERRUPTED",
+                                "message": "大模型流式生成中断，已保留已输出内容，可重试",
+                                "detail": degraded_reason_local,
+                            },
+                        )
+                if not degraded_local:
+                    source = "llm"
+                    if _is_self_refusal(full_text):
+                        refused_final = True
+                        hit_final = False
+                        source = "llm_refusal"
+            else:
+                degraded_local = True
+                degraded_reason_local = "当前模型服务未配置 API Key"
+                source = "fallback"
+                yield _sse("delta", {"text": fallback_answer(hits, citations)})
+        except Exception as e:
+            degraded_reason_local = degraded_reason_local or f"{type(e).__name__}: {e}"[:300]
+            yield _sse(
+                "error",
+                {"code": "GENERATION_ERROR", "message": "生成过程异常，请稍后重试", "detail": degraded_reason_local},
+            )
+        latency = timer.ms()
+        yield _sse(
+            "done",
+            {
+                "hit": hit_final,
+                "refused": refused_final,
+                "degraded": degraded_local,
+                "degraded_reason": degraded_reason_local,
+                "confidence": decision.score,
+                "refusal_signal": decision.signal,
+                "threshold_refused": decision.threshold_refused,
+                "judge_verdict": decision.judge_verdict,
+                "latency_ms": latency,
+                "llm_provider": provider,
+                "llm_model": model,
+                "generation_source": source,
+            },
+        )
+        _log(
+            req, trace_id, len(citations), refused_final, degraded_local, latency,
+            decision.judge_verdict, provider, model, source, degraded_reason_local,
+        )
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

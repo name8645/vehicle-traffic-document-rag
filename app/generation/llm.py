@@ -1,0 +1,172 @@
+"""LLM 生成客户端与降级（方案书 §四 降级）。
+
+走 OpenAI 兼容接口，密钥与地址读取当前生效的模型服务配置（本地 / 云端 API 可在运行时切换）；
+不可用时返回检索片段与引用，不编造答案。
+"""
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+
+import httpx
+
+from app.config import get_settings
+from app.generation.citations import page_label
+from app.generation.prompts import SYSTEM_PROMPT
+from app.schemas import Citation, RetrievedHit
+
+
+class LLMClient:
+    def __init__(self):
+        self.settings = get_settings()
+
+    @property
+    def provider(self) -> str:
+        p = (getattr(self.settings, "llm_provider", "") or "").strip().lower()
+        if p in ("local", "api"):
+            return p
+        from app.llm_config import is_local_url
+
+        return "local" if is_local_url(self.settings.llm_base_url) else "api"
+
+    @property
+    def model(self) -> str:
+        return self.settings.llm_model
+
+    @property
+    def base_url(self) -> str:
+        return self.settings.llm_base_url
+
+    @property
+    def available(self) -> bool:
+        return bool(self.settings.llm_api_key and self.settings.llm_base_url)
+
+    @staticmethod
+    def ping_values(
+        base_url: str, model: str, api_key: str, timeout: float = 60.0
+    ) -> tuple[bool, str]:
+        """对任意 profile 实测一次最小对话请求，返回 (ok, 详情/错误)。"""
+        if not api_key:
+            return False, "API Key 未配置"
+        if not base_url:
+            return False, "base_url 未配置"
+        url = f"{base_url.rstrip('/')}/chat/completions"
+        payload = {
+            "model": model,
+            "stream": False,
+            "temperature": 0.0,
+            "max_tokens": 8,
+            "messages": [{"role": "user", "content": "只回复 OK"}],
+        }
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        }
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code >= 400:
+                    return False, f"HTTP {resp.status_code}: {resp.text[:200]}"
+                data = resp.json()
+                choice = (data.get("choices") or [{}])[0]
+                content = (choice.get("message") or {}).get("content")
+                if content is None:
+                    return False, f"返回 content 为空: {str(data)[:200]}"
+                return True, (content.strip() or "OK")
+        except Exception as e:
+            return False, f"{type(e).__name__}: {e}"
+
+    def ping(self, timeout: float = 60.0) -> tuple[bool, str]:
+        """实测当前生效的 LLM 服务与模型 alias 可用。"""
+        return self.ping_values(
+            self.settings.llm_base_url, self.settings.llm_model, self.settings.llm_api_key, timeout
+        )
+
+    def _payload(self, query: str, context: str, stream: bool) -> dict:
+        return {
+            "model": self.settings.llm_model,
+            "stream": stream,
+            "temperature": 0.0,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": f"【资料】\n{context}\n\n【问题】\n{query}"},
+            ],
+        }
+
+    def _headers(self) -> dict[str, str]:
+        return {
+            "Authorization": f"Bearer {self.settings.llm_api_key}",
+            "Content-Type": "application/json",
+        }
+
+    def _endpoint(self) -> str:
+        return f"{self.settings.llm_base_url.rstrip('/')}/chat/completions"
+
+    def generate(self, query: str, context: str) -> str:
+        if not self.available:
+            raise RuntimeError("LLM_API_KEY 未配置")
+        with httpx.Client(timeout=self.settings.llm_timeout) as client:
+            resp = client.post(self._endpoint(), headers=self._headers(), json=self._payload(query, context, False))
+            if resp.status_code >= 400:
+                raise RuntimeError(f"LLM HTTP {resp.status_code}: {resp.text[:200]}")
+            data = resp.json()
+            return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+
+    def chat_messages(
+        self, messages: list[dict[str, str]], temperature: float = 0.0, max_tokens: int | None = None
+    ) -> str:
+        """通用非流式对话（供拒答判官与忠实度判官复用）。"""
+        if not self.available:
+            raise RuntimeError("LLM_API_KEY 未配置")
+        payload: dict = {
+            "model": self.settings.llm_model,
+            "stream": False,
+            "temperature": temperature,
+            "messages": messages,
+        }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
+        with httpx.Client(timeout=self.settings.llm_timeout) as client:
+            resp = client.post(self._endpoint(), headers=self._headers(), json=payload)
+            if resp.status_code >= 400:
+                raise RuntimeError(f"LLM HTTP {resp.status_code}: {resp.text[:200]}")
+            data = resp.json()
+            return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+
+    def stream(self, query: str, context: str) -> Iterator[str]:
+        if not self.available:
+            raise RuntimeError("LLM_API_KEY 未配置")
+        with httpx.Client(timeout=self.settings.llm_timeout) as client:
+            with client.stream("POST", self._endpoint(), headers=self._headers(), json=self._payload(query, context, True)) as resp:
+                if resp.status_code >= 400:
+                    body = resp.read().decode("utf-8", errors="ignore")[:200]
+                    raise RuntimeError(f"LLM HTTP {resp.status_code}: {body}")
+                for line in resp.iter_lines():
+                    line = line.decode("utf-8", errors="ignore") if isinstance(line, bytes) else line
+                    line = line.strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    try:
+                        obj = json.loads(data)
+                    except json.JSONDecodeError:
+                        continue
+                    choices = obj.get("choices") or []
+                    if not choices:
+                        continue
+                    delta = choices[0].get("delta") or {}
+                    content = delta.get("content")
+                    if content:
+                        yield content
+
+
+def fallback_answer(hits: list[RetrievedHit], citations: list[Citation]) -> str:
+    """降级：LLM 不可用时直接返回检索片段与引用，不做生成。"""
+    parts = ["[降级模式：LLM 不可用，以下为检索片段原文]\n"]
+    for c in citations:
+        hit = next((h for h in hits if h.chunk.chunk_id == c.chunk_id), None)
+        body = hit.chunk.content if hit else c.excerpt
+        parts.append(f"[{c.index}] 《{c.title}》{page_label(c.page, c.page_end)}\n{body}\n来源：{c.source_url}")
+    return "\n".join(parts)

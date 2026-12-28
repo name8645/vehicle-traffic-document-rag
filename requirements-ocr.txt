@@ -1,0 +1,10 @@
+# 扫描件 OCR 分支，可选；主线（文本 + 表格）不装也能跑
+# 默认后端 RapidOCR（ONNX，无需 PaddlePaddle，Windows + Python 3.14 可直接装）
+rapidocr-onnxruntime==1.2.3
+onnxruntime==1.31.0
+opencv-python==5.0.0.93
+pillow==11.3.0
+
+# 备选后端 PaddleOCR：按需启用，需先按官方命令装 paddlepaddle(-gpu)
+# paddleocr>=2.7.3
+# paddlepaddle>=2.6.0

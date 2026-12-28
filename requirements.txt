@@ -1,0 +1,26 @@
+# 主线核心依赖（已在本机 D:/Anaconda3/python.exe 实测通过）
+fastapi==0.168.4
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.14.2
+httpx==0.28.1
+pymupdf==2.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+numpy==2.4.6
+tqdm==4.68.2
+
+# 检索与重排
+jieba==0.42.1
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+transformers==5.20.2
+onnxruntime==1.31.0
+chromadb==1.5.9
+# CUDA 环境请按 PyTorch 官方命令安装对应 cu 版本；此处锁下限避免覆盖已装 GPU 版
+torch>=2.3.0
+
+# 测试
+pytest==9.2.0
+
+# OCR 依赖体积大，单独放 requirements-ocr.txt，按需安装
