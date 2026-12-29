@@ -97,10 +97,15 @@ D:/Anaconda3/python.exe -m pip install -r requirements-ocr.txt   # 需要扫描�
 # 2) 配置 .env（复制模板并填 LLM_API_KEY）
 cp .env.example .env
 
-# 3) 启动后端（生产/开发二选一）
+# 3) 启动后端（GPU 统一入口 / 普通 uvicorn / 开发热重载）
+D:/Anaconda3/python.exe scripts/start_gpu.py                          # 强制 D:\Anaconda3 + GPU PyTorch + LLM 预检
 D:/Anaconda3/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 D:/Anaconda3/python.exe -m uvicorn app.main:app --reload --port 8000   # 开发热重载
 ```
+
+> 本机注意：当前系统 `PATH` 中裸 `python` 可能解析到 WorkBuddy 自带的 Python 3.13 而非 `D:\Anaconda3`。`scripts/start_gpu.py` 即使被裸 `python` 调用也会自动切回 `D:\Anaconda3\python.exe` 重新执行，并校验 `torch+cu` 与 `cuda.is_available()`；其它脚本也请始终使用 `D:/Anaconda3/python.exe`。
+
+若需要生成与判官也走 GPU，先在本机启动 CUDA 版 llama-server（如 `D:\Docker\llama-cuda\llama-server.exe`，`-ngl 99 --port 11434 --alias qwen3.5-9b`），并在前端「模型服务」面板切换到 `local`（或 `PUT /api/llm/config`）。OCR 使用 RapidOCR（onnxruntime CPU 推理），向量编码与 CrossEncoder 重排自动使用 `cuda:0`。
 
 打开 `http://127.0.0.1:8000/` 使用前端，接口文档在 `http://127.0.0.1:8000/docs`。
 
