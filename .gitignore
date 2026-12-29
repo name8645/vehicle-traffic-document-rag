@@ -21,8 +21,6 @@ frontend/node_modules/
 # 大体积模型权重与下载缓存（由 scripts/download_models.py 获取）
 models/
 huggingface_cache/
-modelscope_cache/
-pip_cache/
 ollama_data/
 
 # 运行产物
@@ -38,6 +36,6 @@ data/raw/*
 data/processed/
 data/index/
 
-# 评测备份快照（历史覆盖件不重复入库；eval_set 与结果 JSON 纳入跟踪）
+# 运行期临时备份快照（历史评测快照统一归并在 data/eval/backups/；eval_set 与结果 JSON 纳入跟踪）
 data/backup*/
-data/eval/backup*/
+data/eval/backup*

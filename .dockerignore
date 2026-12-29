@@ -3,8 +3,6 @@ models/
 data/
 logs/
 huggingface_cache/
-modelscope_cache/
-pip_cache/
 ollama_data/
 .workbuddy/
 .pytest_cache/
