@@ -12,13 +12,14 @@ from collections.abc import Iterator
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
+from app.attachment_store import build_chat_hits
 from app.config import get_settings
 from app.errors import IndexNotReadyError, RetrievalError
 from app.generation.citations import build_context
 from app.generation.judge import get_default_judges
 from app.generation.llm import LLMClient, fallback_answer, local_fallback_client, sanitize_error
 from app.generation.prompts import PROMPT_VERSION, REFUSAL_MESSAGE
-from app.generation.refusal import decide_refusal, refusal_response
+from app.generation.refusal import RefusalDecision, decide_refusal, refusal_response
 from app.logging_utils import Timer, log_request
 from app.retrieval.hybrid import HybridRetriever
 from app.schemas import ChatRequest, ChatResponse, Citation, RetrievalTrace, RetrievedHit
@@ -49,6 +50,8 @@ def _is_self_refusal(text: str) -> bool:
 
 
 def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list[Citation], str, object]:
+    # 先校验附件存在性与就绪状态，避免附件未就绪时白跑检索与 LLM 判官
+    attachment_hits, _ = build_chat_hits(list(req.attachment_ids or []))
     try:
         retriever = HybridRetriever()
         counts = retriever.counts()
@@ -73,9 +76,22 @@ def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list
     except Exception as e:
         raise RetrievalError("检索失败，请检查索引与服务日志", {"reason": f"{type(e).__name__}: {e}"}) from e
 
-    context, citations = build_context(trace.final_hits)
+    # 附件片段与知识库命中统一编号进【资料】，复用引用、判官、LLM 自拒答与离线摘录降级
+    combined_hits = [*trace.final_hits, *attachment_hits]
+    trace.final_hits = combined_hits
+    context, citations = build_context(combined_hits)
     decision = decide_refusal(trace, judges=_get_judges())
-    return trace, trace.final_hits, citations, context, decision
+    if attachment_hits and decision.refused:
+        # 用户显式附加文件时，不因库内 top1 阈值误拒附件问题；最终仍受 LLM 无依据自拒答约束
+        decision = RefusalDecision(
+            False,
+            decision.threshold_refused,
+            decision.signal,
+            decision.score,
+            decision.judge_verdict,
+            "已提供用户附件，交由生成模型依据资料作答并执行无依据自拒答检查",
+        )
+    return trace, combined_hits, citations, context, decision
 
 
 def _sse(event: str, data: dict) -> str:
@@ -95,6 +111,7 @@ def _log(
     llm_model: str = "",
     generation_source: str = "",
     degraded_reason: str = "",
+    attachment_ids: list[str] | None = None,
 ) -> None:
     log_request(
         {
@@ -113,6 +130,8 @@ def _log(
             "llm_model": llm_model,
             "generation_source": generation_source,
             "prompt_version": PROMPT_VERSION,
+            "attachment_ids": list(attachment_ids or []),
+            "attachment_count": len(attachment_ids or []),
             "latency_ms": latency_ms,
         }
     )
@@ -188,6 +207,7 @@ def chat(req: ChatRequest):
         _log(
             req, trace_id, len(citations), refused, degraded, latency,
             decision.judge_verdict, provider, model, generation_source, degraded_reason,
+            list(req.attachment_ids or []),
         )
         return ChatResponse(
             answer=answer,
@@ -202,6 +222,7 @@ def chat(req: ChatRequest):
             llm_provider=provider,
             llm_model=model,
             generation_source=generation_source,
+            attachment_ids=list(req.attachment_ids or []),
         )
 
     def event_stream() -> Iterator[str]:
@@ -224,6 +245,7 @@ def chat(req: ChatRequest):
                 "prompt_version": PROMPT_VERSION,
                 "llm_provider": provider,
                 "llm_model": model,
+                "attachment_ids": list(req.attachment_ids or []),
             },
         )
         full_text = ""
@@ -327,11 +349,13 @@ def chat(req: ChatRequest):
                 "llm_provider": provider_final,
                 "llm_model": model_final,
                 "generation_source": source,
+                "attachment_ids": list(req.attachment_ids or []),
             },
         )
         _log(
             req, trace_id, len(citations), refused_final, degraded_local, latency,
             decision.judge_verdict, provider_final, model_final, source, degraded_reason_local,
+            list(req.attachment_ids or []),
         )
 
     return StreamingResponse(

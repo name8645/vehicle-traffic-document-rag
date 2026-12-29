@@ -129,7 +129,10 @@ npm run dev      # 可选开发模式（127.0.0.1:5173，自动代理到 8000）
 ```bash
 # 服务与测试
 D:/Anaconda3/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-D:/Anaconda3/python.exe -m pytest tests -q                      # 74 个单测
+D:/Anaconda3/python.exe -m pytest tests -q                      # 80 个后端单测
+npm --prefix frontend run test:unit                            # 5 个前端宽度/上传边界单测
+npm --prefix frontend run build                                # 构建前端到 app/static/dist
+D:/Anaconda3/python.exe scripts/verify_composer_attachments.py # 16 项浏览器端到端验收（不破坏 1396 索引）
 
 # 数据与评测
 D:/Anaconda3/python.exe scripts/run_ingest.py                   # 全量解析切分 + 双索引重建（1396 chunks）
@@ -159,8 +162,23 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项验收 +
 | `POST /ingest` | 按 `path` / `doc_ids` 后台入库，返回 `job_id` |
 | `POST /ingest/upload` | 上传 PDF/HTML/图片并自动识别类型，返回 `job_id` |
 | `GET /ingest/{job_id}` | 查询 `queued→parse→vector_index→bm25_index→done/failed` 进度 |
-| `POST /chat` | `mode=stream`（SSE：`references→delta*→done/error`）或 `mode=json` |
+| `GET /api/attachments/limits` | 查询聊天附件四类格式、分类型大小、单轮数量与知识库入库上限 |
+| `POST /api/attachments` | multipart 上传单个聊天附件（字段 `file`），202 返回 `AttachmentInfo`（初始 `queued`），后台解析 |
+| `GET /api/attachments/{id}` | 查询附件状态 `queued/processing/ready/failed`、进度、提取字数、预览标记与错误信息 |
+| `POST /api/attachments/{id}/retry` | 仅对 `failed` 附件重试（`retry_count+1`），其余状态返回 409 |
+| `DELETE /api/attachments/{id}` | 删除附件元数据、原文件、解析片段和预览；不存在返回 404（前端重复移除幂等处理） |
+| `GET /api/attachments/{id}/preview` | 获取图片缩略图或视频首帧预览 JPEG/PNG（无预览 404） |
+| `POST /chat` | `mode=stream`（SSE：`references→delta*→done/error`）或 `mode=json`；可选 `attachment_ids: string[]`（≤5） |
 | `POST /eval` | 按评测集跑 A/B/C/D 对照评测 |
+
+### 7.1 输入框附件与宽窄控制契约
+
+- **入口迁移**：`KnowledgePanel.vue` 不再保留独立上传表单，只显示文档清单与「前往输入框上传」跳转；原 PDF/HTML/图片、30MB、标题、`doc_type`、任务轮询与重建索引链路完整迁入 `ChatPanel.vue` 内的 `AttachmentComposer.vue`（「上传并入库」模式），接口仍为 `POST /ingest/upload`。
+- **随问题附带（默认模式）**：输入框内点击「添加附件」、拖拽文件到输入框或粘贴截图触发上传。客户端把就绪项的 `attachment_ids` 连同 `query/top_k/config/city/use_rewrite` 传给 `/chat`。后端在 `/chat` 中只信任服务端按 ID 读取的解析结果，转成 `[附件] 文件名` 形式的 `RetrievedHit` 与知识库命中统一编号进上下文、引用列表、判官与离线摘录降级；SSE `references`/`done`、JSON `ChatResponse.attachment_ids` 和请求日志均回传附件 ID。单次注入模型的附件正文总预算 3600 字符（防止撑爆 8192 上下文）。
+- **限制**：图片 20MB（`.png/.jpg/.jpeg/.webp/.bmp/.tif/.tiff`）、文档 30MB（`.pdf/.docx/.txt/.md/.html/.htm`）、音频 50MB（`.mp3/.wav/.m4a/.ogg/.flac`，≤30 分钟）、视频 100MB（`.mp4/.mov/.webm/.mkv`，≤10 分钟）；单轮最多 5 个、文件名最长 120 字符。服务端同步拦截空文件、错误容器头/改后缀、损坏图片与 PDF、超限大小（413）与不支持类型（422）；后台解析失败进入 `failed`（带 `error_code/error_message`），不会污染全局知识库索引。
+- **视频/音频边界**：视频用 OpenCV 抽最多 4 个关键帧 OCR；当前文本 LLM 不直接接收视频像素。音频默认上传保存并传明确标注的元数据块，**只有**配置 `ATTACHMENT_WHISPER_MODEL`（且安装 `faster-whisper`）后才传语音转写文本，绝不伪造转写。
+- **附件上下文错误码**：不存在/已删除返回 404 `ATTACHMENT_NOT_FOUND`；仍处理中返回 409 `ATTACHMENT_NOT_READY`；解析失败返回 422 `ATTACHMENT_FAILED`；单次超过 5 个或 ID 含路径分隔符返回 422。UI 在存在上传中/解析中/失败附件时拦截「发送」，须先等待、重试或移除。
+- **宽窄调节**：源码原无输入框宽窄控件（`App.vue` 的 `isNarrow` 是左侧栏 1100px 抽屉断点，未反转）。新增窄/标准/宽三档映射 640/820/980px，所有档位限制在 `[640, 980]`，宽档保持原 `max-width: 980px`，窄屏继续由外层容器宽度约束。
 
 所有错误统一为 `{"code","message","detail"}` 信封。示例：
 

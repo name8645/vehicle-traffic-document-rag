@@ -5,7 +5,7 @@
         <div v-if="!messages.length" class="welcome">
           <div class="welcome-icon">交</div>
           <h2>车辆 / 交管文档智能问答</h2>
-          <p>严格基于库内法规、部门规章、地方标准与国标原文作答，逐条标注引用页码；库内无依据自动拒答。当前问答为文字输入，知识库支持文本 PDF、扫描件/图片 OCR、表格与网页入库。</p>
+          <p>严格基于库内法规与随问题附加的文件内容作答并标注出处；支持在输入框内直接上传图片、文档、音频和视频，也可切换「上传并入库」把文档写入知识库。</p>
           <div class="preset-grid">
             <el-card
               v-for="(p, i) in presets"
@@ -22,7 +22,12 @@
 
         <template v-for="msg in messages" :key="msg.id">
           <div v-if="msg.role === 'user'" class="msg-user">
-            <div class="msg-user-bubble">{{ msg.text }}</div>
+            <div class="msg-user-bubble">
+              <div v-if="msg.attachments && msg.attachments.length" class="msg-user-attachments">
+                <span v-for="a in msg.attachments" :key="a.attachment_id" class="user-att-chip" :title="a.attachment_id">附件 · {{ a.filename }}</span>
+              </div>
+              <div>{{ msg.text }}</div>
+            </div>
           </div>
 
           <el-card v-else class="msg-ai" shadow="never" :body-style="{ padding: '18px 22px' }">
@@ -78,7 +83,7 @@
                   <div class="ref-head">
                     <span class="ref-num">[{{ c.index }}]</span>
                     <span class="ref-title">{{ c.title || c.doc_id }}</span>
-                    <el-tag size="small" effect="plain">{{ kindLabel(c.kind) }}</el-tag>
+                    <el-tag size="small" effect="plain">{{ kindLabel(c.kind, c.doc_id) }}</el-tag>
                     <el-tag size="small" effect="plain">{{ pageLabel(c) }}</el-tag>
                   </div>
                   <div class="ref-excerpt">{{ c.excerpt }}</div>
@@ -99,7 +104,17 @@
     </div>
 
     <div class="composer-wrap">
-      <div class="composer-box">
+      <div
+        class="composer-box"
+        :class="{ 'composer-drop-over': composerDragOver }"
+        :style="{ maxWidth: composerWidth + 'px' }"
+        data-testid="composer-box"
+        @dragenter.prevent="composerDragOver = true"
+        @dragover.prevent="composerDragOver = true"
+        @dragleave="onComposerDragLeave"
+        @drop.prevent="onComposerDrop"
+      >
+        <AttachmentComposer ref="attachmentRef" @kb-ingested="emit('refresh')" />
         <el-input
           ref="inputRef"
           v-model="input"
@@ -107,18 +122,31 @@
           :autosize="{ minRows: 2, maxRows: 6 }"
           :placeholder="inputPlaceholder"
           :disabled="false"
+          data-testid="chat-textarea"
           @keydown="onKeydown"
+          @paste="onPaste"
         />
         <div class="composer-bar">
           <span class="composer-hint">
-            检索范围：已入库 {{ indexCount || 0 }} 个知识块 · 当前模型：{{ modelText }}
-            <template v-if="!llmReachable">（离线，将降级为原文摘录）</template>
-            · 支持页码区间溯源与 LLM 无依据判官复核
+            已入库 {{ indexCount || 0 }} 块 · {{ modelText }}
+            <template v-if="!llmReachable">（离线摘录模式）</template>
           </span>
           <div class="composer-btns">
+            <div class="width-switch" role="group" aria-label="输入框宽窄" data-testid="width-switch">
+              <button
+                v-for="opt in widthOptions"
+                :key="opt.mode"
+                type="button"
+                class="width-btn"
+                :class="{ active: composerWidthMode === opt.mode }"
+                :aria-pressed="composerWidthMode === opt.mode"
+                :data-testid="`width-${opt.mode}`"
+                @click="setComposerWidth(opt.mode)"
+              >{{ opt.label }}</button>
+            </div>
             <el-button :disabled="loading" @click="clearMessages">清空对话</el-button>
             <el-button v-if="loading" type="danger" plain @click="stopGen">停止生成</el-button>
-            <el-button v-else type="primary" color="#111827" :icon="Promotion" @click="send">发送</el-button>
+            <el-button v-else type="primary" color="#111827" :icon="Promotion" data-testid="send-btn" @click="send">发送</el-button>
           </div>
         </div>
       </div>
@@ -131,6 +159,8 @@ import { ref, computed, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Loading, ArrowDown, ArrowRight, Promotion } from '@element-plus/icons-vue'
 import { streamChat, jsonChat, renderAnswerHtml, pageLabel, kindLabel, providerLabel } from '../api'
+import AttachmentComposer from './AttachmentComposer.vue'
+import { COMPOSER_WIDTH_MODES, resolveComposerWidth } from '../composerWidth'
 
 const props = defineProps({
   settings: { type: Object, required: true },
@@ -138,6 +168,7 @@ const props = defineProps({
   llm: { type: Object, default: null },
   llmReachable: { type: Boolean, default: false }
 })
+const emit = defineEmits(['refresh'])
 
 const presets = [
   { tag: '驾驶证规定', q: '机动车驾驶证有效期分为哪几种？' },
@@ -153,7 +184,32 @@ const input = ref('')
 const loading = ref(false)
 const scrollRef = ref(null)
 const inputRef = ref(null)
+const attachmentRef = ref(null)
+const composerDragOver = ref(false)
+const composerWidthMode = ref('wide')
+const widthOptions = Object.entries(COMPOSER_WIDTH_MODES).map(([mode, v]) => ({ mode, label: v.label }))
+const composerWidth = computed(() => resolveComposerWidth(composerWidthMode.value))
 let abortCtrl = null
+
+function setComposerWidth(mode) {
+  composerWidthMode.value = Object.prototype.hasOwnProperty.call(COMPOSER_WIDTH_MODES, mode) ? mode : 'standard'
+}
+
+function onComposerDragLeave(e) {
+  if (!e.currentTarget?.contains(e.relatedTarget)) composerDragOver.value = false
+}
+
+function onComposerDrop(e) {
+  composerDragOver.value = false
+  attachmentRef.value?.addFiles(e.dataTransfer?.files)
+}
+
+function onPaste(e) {
+  const files = Array.from(e.clipboardData?.files || [])
+  if (!files.length) return
+  e.preventDefault()
+  attachmentRef.value?.addFiles(files)
+}
 let msgSeq = 0
 
 const activeLlm = computed(() => {
@@ -161,7 +217,7 @@ const activeLlm = computed(() => {
   return { provider: props.llm?.provider || 'local', model: props.llm?.model || '' }
 })
 const modelText = computed(() => `${providerLabel(activeLlm.value.provider)} · ${activeLlm.value.model || '未配置'}`)
-const inputPlaceholder = computed(() => `请输入交管法规、记分标准、车辆检验或国标参数问题…（Enter 发送，Shift+Enter 换行）`)
+const inputPlaceholder = computed(() => `输入交管法规问题，也可先添加图片/文档/音视频附件（Enter 发送，Shift+Enter 换行）`)
 const errorTip = computed(() => {
   const a = activeLlm.value
   if (a.provider === 'api') {
@@ -235,23 +291,31 @@ function usePreset(q) {
   send()
 }
 
-function buildPayload(query) {
+function buildPayload(query, attachmentIds = []) {
   const s = props.settings
   return {
     query,
     top_k: Math.min(20, Math.max(1, Number(s.topK) || 5)),
     config: s.config,
     city: s.city || null,
-    use_rewrite: s.config === 'D' ? false : !!s.useRewrite
+    use_rewrite: s.config === 'D' ? false : !!s.useRewrite,
+    attachment_ids: attachmentIds
   }
 }
 
 async function send() {
   if (loading.value) return
-  const query = input.value.trim()
+  const prepared = attachmentRef.value?.prepareForSend() || { ok: true, attachmentIds: [], attachments: [] }
+  if (!prepared.ok) {
+    ElMessage.warning(prepared.message)
+    return
+  }
+  const typed = input.value.trim()
+  const query = typed || (prepared.attachmentIds.length ? '请根据我附加的文件内容作答，并列出主要结论与限制条件。' : '')
   if (!query) { inputRef.value?.focus?.(); return }
+  const attachmentIds = prepared.attachmentIds || []
 
-  messages.value.push({ id: ++msgSeq, role: 'user', text: query })
+  messages.value.push({ id: ++msgSeq, role: 'user', text: query, attachments: prepared.attachments || [] })
   const ai = {
     id: ++msgSeq,
     role: 'ai',
@@ -267,6 +331,7 @@ async function send() {
   }
   messages.value.push(ai)
   input.value = ''
+  attachmentRef.value?.consumeSentItems()
   loading.value = true
   scrollBottom()
 
@@ -277,7 +342,7 @@ async function send() {
 
   try {
     if (props.settings.stream) {
-      await streamChat(buildPayload(query), {
+      await streamChat(buildPayload(query, attachmentIds), {
         onReferences(data) {
           ai.citations = data.citations || []
           ai.meta = {
@@ -310,7 +375,7 @@ async function send() {
         ai.text = ai.meta.refused ? '资料中未找到相关内容。' : '（模型未返回内容，请重试或在左侧测试/切换模型服务）'
       }
     } else {
-      const data = await jsonChat(buildPayload(query))
+      const data = await jsonChat(buildPayload(query, attachmentIds))
       ai.text = data.answer || ''
       ai.citations = data.citations || []
       ai.meta = data
@@ -347,12 +412,12 @@ function clearMessages() {
   messages.value = []
 }
 
-defineExpose({ clearMessages })
+defineExpose({ clearMessages, setComposerWidth, composerWidth })
 </script>
 
 <style scoped>
-.chat-panel { display: flex; flex-direction: column; height: calc(100vh - 60px); background: #f5f6f8; }
-.chat-scroll { flex: 1; overflow-y: auto; padding: 26px 32px 16px; }
+.chat-panel { display: flex; flex-direction: column; height: calc(100vh - 60px); min-height: 0; overflow: hidden; background: #f5f6f8; }
+.chat-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 26px 32px 16px; }
 .chat-inner { max-width: 980px; margin: 0 auto; }
 
 .welcome { text-align: center; padding: 32px 12px 16px; }
@@ -392,11 +457,18 @@ defineExpose({ clearMessages })
 .ref-excerpt { margin-top: 8px; font-size: 13px; color: #374151; white-space: pre-wrap; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 9px 11px; line-height: 1.7; max-height: 260px; overflow-y: auto; }
 .ref-foot { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #9ca3af; }
 
-.composer-wrap { padding: 8px 32px 16px; background: linear-gradient(to top, #f5f6f8 85%, rgba(245,246,248,0)); }
-.composer-box { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
+.composer-wrap { flex-shrink: 0; max-height: 58vh; overflow-y: auto; padding: 8px 32px 16px; background: linear-gradient(to top, #f5f6f8 85%, rgba(245,246,248,0)); }
+.composer-box { box-sizing: border-box; width: 100%; max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); transition: max-width .18s ease; }
+.composer-box.composer-drop-over { border-color: #111827; box-shadow: 0 0 0 3px rgba(17,24,39,0.12); }
 .composer-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 8px; }
 .composer-hint { font-size: 12px; color: #6b7280; line-height: 1.5; }
-.composer-btns { display: flex; gap: 8px; }
+.composer-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.width-switch { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
+.width-btn { border: 0; background: #fff; color: #374151; font-size: 12px; padding: 6px 9px; cursor: pointer; }
+.width-btn + .width-btn { border-left: 1px solid #d1d5db; }
+.width-btn.active { background: #111827; color: #fff; }
+.msg-user-attachments { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.user-att-chip { font-size: 11px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.38); padding: 2px 7px; border-radius: 4px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 :deep(.answer-html p) { margin: 0 0 10px; }
 :deep(.answer-html p:last-child) { margin-bottom: 0; }

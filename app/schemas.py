@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field, field_validator
 DocType = Literal["text", "scan", "table", "web"]
 EvalConfigName = Literal["A", "B", "C", "D"]
 LLMProviderName = Literal["local", "api"]
+AttachmentCategory = Literal["image", "document", "audio", "video"]
+AttachmentStatus = Literal["queued", "processing", "ready", "failed"]
 
 
 class DocumentMeta(BaseModel):
@@ -102,6 +104,21 @@ class ChatRequest(BaseModel):
     config: EvalConfigName = "C"
     use_rewrite: bool = False
     city: str | None = Field(default=None, max_length=32, description="地方标准类问题的城市限定")
+    attachment_ids: list[str] = Field(default_factory=list, max_length=5, description="本轮随问题提交的已就绪附件 ID")
+
+    @field_validator("attachment_ids")
+    @classmethod
+    def _clean_attachment_ids(cls, v: list[str]) -> list[str]:
+        out: list[str] = []
+        for raw in v or []:
+            aid = str(raw or "").strip()
+            if not aid or "/" in aid or "\\" in aid or len(aid) > 64:
+                raise ValueError("attachment_id 格式非法")
+            if aid not in out:
+                out.append(aid)
+        if len(out) > 5:
+            raise ValueError("单次问答最多携带 5 个附件")
+        return out
 
     @field_validator("query")
     @classmethod
@@ -140,6 +157,45 @@ class ChatResponse(BaseModel):
     llm_provider: str = ""
     llm_model: str = ""
     generation_source: Literal["llm", "llm_refusal", "llm_local_fallback", "fallback", "refused", ""] = ""
+    attachment_ids: list[str] = Field(default_factory=list)
+
+
+class AttachmentInfo(BaseModel):
+    """问答附件元数据（客户端只持有 ID，解析文本由服务端保存，禁止客户端伪造）。"""
+
+    attachment_id: str
+    filename: str
+    category: AttachmentCategory
+    mime_type: str = ""
+    size_bytes: int = 0
+    status: AttachmentStatus = "queued"
+    stage: str = "queued"
+    progress: int = 0
+    text_chars: int = 0
+    segment_count: int = 0
+    excerpt: str = ""
+    warning: str = ""
+    media_info: dict[str, Any] = Field(default_factory=dict)
+    error_code: str = ""
+    error_message: str = ""
+    retry_count: int = 0
+    has_preview: bool = False
+    created_at: float
+    updated_at: float
+
+
+class AttachmentLimitsResponse(BaseModel):
+    max_files_per_message: int
+    max_filename_chars: int
+    categories: dict[str, dict[str, Any]]
+    accept: str
+    kb_upload: dict[str, Any]
+    notes: list[str] = Field(default_factory=list)
+
+
+class AttachmentRemoveResponse(BaseModel):
+    attachment_id: str
+    removed: bool = True
 
 
 class IngestRequest(BaseModel):

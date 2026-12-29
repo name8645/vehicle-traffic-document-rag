@@ -45,6 +45,45 @@ export async function fetchIngestJob(jobId) {
   return requestJson('/ingest/' + encodeURIComponent(jobId))
 }
 
+export function uploadKnowledgeFile(formData) {
+  return requestJson('/ingest/upload', { method: 'POST', body: formData })
+}
+
+async function attachmentRequest(url, options = {}) {
+  const resp = await fetch(url, options)
+  if (resp.status === 404 && options.method === 'DELETE') return { removed: true }
+  const data = await resp.json().catch(() => null)
+  if (!resp.ok) {
+    const err = new Error(extractErrMsg(data, resp.status))
+    err.code = data?.code || `HTTP_${resp.status}`
+    err.status = resp.status
+    throw err
+  }
+  return data
+}
+
+export function fetchAttachmentLimits() {
+  return attachmentRequest('/api/attachments/limits')
+}
+
+export function uploadChatAttachment(file, signal) {
+  const fd = new FormData()
+  fd.append('file', file)
+  return attachmentRequest('/api/attachments', { method: 'POST', body: fd, signal })
+}
+
+export function fetchChatAttachment(attachmentId, signal) {
+  return attachmentRequest('/api/attachments/' + encodeURIComponent(attachmentId), { signal })
+}
+
+export function retryChatAttachment(attachmentId) {
+  return attachmentRequest('/api/attachments/' + encodeURIComponent(attachmentId) + '/retry', { method: 'POST' })
+}
+
+export function deleteChatAttachment(attachmentId) {
+  return attachmentRequest('/api/attachments/' + encodeURIComponent(attachmentId), { method: 'DELETE' })
+}
+
 /**
  * 流式调用 /chat（SSE），后端事件顺序：references -> delta* -> (error) -> done
  * callbacks: onReferences(data), onDelta(text), onError(data), onDone(data)
@@ -114,7 +153,8 @@ export function providerLabel(p) {
 }
 
 const KIND_LABELS = { text: '正文 PDF', table: '表格', ocr: 'OCR 识别' }
-export function kindLabel(kind) {
+export function kindLabel(kind, docId = '') {
+  if (String(docId || '').startsWith('attachment__')) return '用户附件'
   return KIND_LABELS[kind] || '正文'
 }
 

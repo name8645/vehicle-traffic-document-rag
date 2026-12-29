@@ -170,6 +170,7 @@
             :index-count="overview.index_counts?.vector || 0"
             :llm="overview.llm"
             :llm-reachable="!!overview.llm_reachable"
+            @refresh="loadStatus(true)"
           />
           <KnowledgePanel
             v-if="kbMounted"
@@ -177,6 +178,7 @@
             :documents="overview.documents || []"
             :index-counts="overview.index_counts || {}"
             @refresh="loadStatus(true)"
+            @go-chat="activeTab = 'chat'"
           />
         </el-main>
       </el-container>
