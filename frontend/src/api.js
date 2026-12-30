@@ -88,8 +88,8 @@ export function deleteChatAttachment(attachmentId) {
  * 流式调用 /chat（SSE），后端事件顺序：references -> delta* -> (error) -> done
  * callbacks: onReferences(data), onDelta(text), onError(data), onDone(data)
  */
-export async function streamChat(payload, callbacks, signal) {
-  const resp = await fetch('/chat', {
+export async function streamChat(payload, callbacks, signal, endpoint = '/chat') {
+  const resp = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...payload, mode: 'stream' }),
@@ -134,12 +134,20 @@ export async function streamChat(payload, callbacks, signal) {
   if (buf.trim()) handleBlock(buf)
 }
 
-export async function jsonChat(payload) {
-  return requestJson('/chat', {
+export async function jsonChat(payload, endpoint = '/chat') {
+  return requestJson(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...payload, mode: 'json' })
   })
+}
+
+export function streamAgentChat(payload, callbacks, signal) {
+  return streamChat(payload, callbacks, signal, '/agent/chat')
+}
+
+export function jsonAgentChat(payload) {
+  return jsonChat(payload, '/agent/chat')
 }
 
 export function pageLabel(c) {

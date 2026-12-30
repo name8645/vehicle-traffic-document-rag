@@ -45,6 +45,9 @@
             </div>
 
             <div class="ai-body">
+              <ol v-if="msg.steps && msg.steps.length" class="agent-steps" data-testid="agent-steps">
+                <li v-for="(s, i) in msg.steps" :key="i">{{ s }}</li>
+              </ol>
               <div v-if="msg.loading && !msg.text" class="loading-box">
                 <el-icon class="is-loading" :size="18"><Loading /></el-icon>
                 <span>{{ msg.phase }}</span>
@@ -132,6 +135,15 @@
             <template v-if="!llmReachable">（离线摘录模式）</template>
           </span>
           <div class="composer-btns">
+            <button
+              type="button"
+              class="width-btn agent-mode-btn"
+              :class="{ active: agentMode }"
+              :aria-pressed="agentMode"
+              data-testid="agent-mode-toggle"
+              title="开启后使用 /agent/chat 执行规划与工具调用"
+              @click="agentMode = !agentMode"
+            >{{ agentMode ? '智能体任务：开' : '智能体任务：关' }}</button>
             <div class="width-switch" role="group" aria-label="输入框宽窄" data-testid="width-switch">
               <button
                 v-for="opt in widthOptions"
@@ -158,7 +170,7 @@
 import { ref, computed, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Loading, ArrowDown, ArrowRight, Promotion } from '@element-plus/icons-vue'
-import { streamChat, jsonChat, renderAnswerHtml, pageLabel, kindLabel, providerLabel } from '../api'
+import { streamChat, jsonChat, streamAgentChat, jsonAgentChat, renderAnswerHtml, pageLabel, kindLabel, providerLabel } from '../api'
 import AttachmentComposer from './AttachmentComposer.vue'
 import { COMPOSER_WIDTH_MODES, resolveComposerWidth } from '../composerWidth'
 
@@ -187,6 +199,7 @@ const inputRef = ref(null)
 const attachmentRef = ref(null)
 const composerDragOver = ref(false)
 const composerWidthMode = ref('wide')
+const agentMode = ref(false)
 const widthOptions = Object.entries(COMPOSER_WIDTH_MODES).map(([mode, v]) => ({ mode, label: v.label }))
 const composerWidth = computed(() => resolveComposerWidth(composerWidthMode.value))
 let abortCtrl = null
@@ -236,6 +249,7 @@ function scrollBottom() {
 function msgTags(msg) {
   const tags = []
   const m = msg.meta || {}
+  if (m.agent_mode) tags.push({ type: 'primary', label: '智能体任务' })
   if (m.llm_provider) {
     tags.push({ type: 'info', label: `${providerLabel(m.llm_provider)}${m.llm_model ? ' · ' + m.llm_model : ''}` })
   }
@@ -323,6 +337,7 @@ async function send() {
     loading: true,
     phase: '正在检索法规条款并重排序…',
     citations: [],
+    steps: [],
     meta: {},
     error: '',
     stopped: false,
@@ -341,12 +356,16 @@ async function send() {
   }, 2500)
 
   try {
+    const useAgent = agentMode.value
     if (props.settings.stream) {
-      await streamChat(buildPayload(query, attachmentIds), {
+      const streamFn = useAgent ? streamAgentChat : streamChat
+      await streamFn(buildPayload(query, attachmentIds), {
         onReferences(data) {
           ai.citations = data.citations || []
+          ai.steps = data.steps || []
           ai.meta = {
             ...ai.meta,
+            agent_mode: useAgent,
             judge_verdict: data.judge_verdict,
             threshold_refused: data.threshold_refused,
             refused: data.refused,
@@ -375,10 +394,12 @@ async function send() {
         ai.text = ai.meta.refused ? '资料中未找到相关内容。' : '（模型未返回内容，请重试或在左侧测试/切换模型服务）'
       }
     } else {
-      const data = await jsonChat(buildPayload(query, attachmentIds))
+      const jsonFn = useAgent ? jsonAgentChat : jsonChat
+      const data = await jsonFn(buildPayload(query, attachmentIds))
       ai.text = data.answer || ''
       ai.citations = data.citations || []
-      ai.meta = data
+      ai.steps = data.steps || []
+      ai.meta = { ...data, agent_mode: useAgent }
     }
   } catch (e) {
     if (e.name === 'AbortError') {
@@ -444,6 +465,9 @@ defineExpose({ clearMessages, setComposerWidth, composerWidth })
 .ai-meta { margin-left: auto; font-size: 11.5px; color: #9ca3af; }
 
 .ai-body { font-size: 14.5px; line-height: 1.85; color: #111827; }
+.agent-steps { margin: 0 0 12px; padding: 10px 14px 10px 30px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fcfcfd; font-size: 12.5px; color: #374151; line-height: 1.7; }
+.agent-steps li + li { margin-top: 3px; }
+.agent-mode-btn { border: 1px solid #d1d5db; border-radius: 6px; }
 .loading-box { display: flex; align-items: center; gap: 10px; color: #6b7280; padding: 6px 0; font-size: 13.5px; }
 
 .refs-section { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #d1d5db; }
