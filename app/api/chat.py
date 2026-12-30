@@ -51,7 +51,7 @@ def _is_self_refusal(text: str) -> bool:
 
 def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list[Citation], str, object]:
     # 先校验附件存在性与就绪状态，避免附件未就绪时白跑检索与 LLM 判官
-    attachment_hits, _ = build_chat_hits(list(req.attachment_ids or []))
+    attachment_hits, _ = build_chat_hits(list(req.attachment_ids or []), query=req.query)
     try:
         retriever = HybridRetriever()
         counts = retriever.counts()

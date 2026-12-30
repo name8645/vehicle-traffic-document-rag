@@ -65,7 +65,7 @@ MAX_ATTACHMENTS_PER_MESSAGE = 5
 MAX_FILENAME_CHARS = 120
 MAX_STORED_TEXT_CHARS = 120_000
 CHAT_ATTACHMENT_TOTAL_CHARS = 3_600
-CHAT_MAX_SEGMENTS_PER_FILE = 4
+CHAT_MAX_SEGMENTS_PER_FILE = 6
 MAX_PDF_OCR_PAGES = 8
 MAX_VIDEO_SECONDS = 10 * 60
 MAX_AUDIO_SECONDS = 30 * 60
@@ -123,8 +123,11 @@ def _now() -> float:
     return time.time()
 
 
+_ATTACHMENT_ID_RE = re.compile(r"[0-9a-f]{12}(?:[0-9a-f]{20})?")
+
+
 def _remove_folder(folder: Path) -> bool:
-    """仅删除单个 12 位 hex 附件目录内的普通文件后 rmdir，不递归遍历或跟随符号链接。
+    """仅删除单个 hex 附件目录内的普通文件后 rmdir，不递归遍历或跟随符号链接。
 
     meta.json 最后删除：若前面文件因占用失败，目录仍保留完整元数据，用户可重试移除而不丢状态。
     返回目录是否已完全移除。
@@ -132,7 +135,7 @@ def _remove_folder(folder: Path) -> bool:
     try:
         root = attachment_root().resolve()
         target = Path(folder).resolve()
-        if target.parent != root or not re.fullmatch(r"[0-9a-f]{12}", target.name):
+        if target.parent != root or not _ATTACHMENT_ID_RE.fullmatch(target.name):
             return False
         if not target.exists():
             return True
@@ -188,21 +191,65 @@ def _prune_records_locked() -> None:
             break
 
 
-def _cleanup_orphans_locked() -> None:
+def _read_disk_info(folder: Path) -> AttachmentInfo | None:
+    meta = folder / "meta.json"
+    if not meta.is_file():
+        return None
+    try:
+        return AttachmentInfo.model_validate(json.loads(meta.read_text(encoding="utf-8")))
+    except Exception:
+        return None
+
+
+def _restore_records_from_disk_locked() -> None:
+    """启动时或清理前扫描磁盘 meta.json 恢复记录，不删除任何文件。"""
     root = attachment_root()
     if not root.exists():
         return
+    for child in root.iterdir():
+        if not (child.is_dir() and _ATTACHMENT_ID_RE.fullmatch(child.name)):
+            continue
+        if child.name in _RECORDS:
+            continue
+        info = _read_disk_info(child)
+        if info is None:
+            continue
+        if info.status in ("queued", "processing"):
+            info.status = "failed"
+            info.stage = "failed"
+            info.error_code = "ATTACHMENT_INTERRUPTED"
+            info.error_message = "服务重启导致附件处理中断，请点击重试"
+            _write_json_atomic(child / "meta.json", info.model_dump())
+        _RECORDS[child.name] = info
+
+
+def _cleanup_orphans_locked() -> None:
+    """仅清理无元数据的真孤儿或磁盘 meta.json 中超 TTL 的终态附件。
+
+    重启后必须以磁盘 meta.json 为准，严禁仅凭内存 _RECORDS 缺失判定孤儿。
+    """
+    root = attachment_root()
+    if not root.exists():
+        return
+    _restore_records_from_disk_locked()
     cutoff = _now() - ORPHAN_TTL_SECONDS
     for child in root.iterdir():
-        if child.is_dir() and re.fullmatch(r"[0-9a-f]{12}", child.name):
-            try:
-                tracked = _RECORDS.get(child.name)
-                expired_terminal = tracked is not None and tracked.status in ("ready", "failed") and tracked.created_at < cutoff
-                if child.stat().st_mtime < cutoff and (tracked is None or expired_terminal):
-                    if _remove_folder(child):
-                        _RECORDS.pop(child.name, None)
-            except OSError:
+        if not (child.is_dir() and _ATTACHMENT_ID_RE.fullmatch(child.name)):
+            continue
+        try:
+            disk_info = _read_disk_info(child)
+            if disk_info is None:
+                if child.stat().st_mtime < cutoff and _remove_folder(child):
+                    _RECORDS.pop(child.name, None)
                 continue
+            info = _RECORDS.get(child.name) or disk_info
+            if info.status in ("queued", "processing"):
+                continue
+            if info.status in ("ready", "failed") and disk_info.created_at < cutoff:
+                if _remove_folder(child):
+                    _RECORDS.pop(child.name, None)
+        except OSError:
+            continue
 
 
 def category_for_filename(filename: str) -> tuple[str, str]:
@@ -361,17 +408,13 @@ async def create_from_upload(file: UploadFile) -> AttachmentInfo:
 
 
 def _load_info(attachment_id: str) -> AttachmentInfo | None:
+    if not _ATTACHMENT_ID_RE.fullmatch(attachment_id or ""):
+        return None
     with _LOCK:
         if attachment_id in _RECORDS:
             return _RECORDS[attachment_id]
-        meta = _attachment_dir(attachment_id) / "meta.json"
-        if not meta.is_file():
-            return None
-        try:
-            import json
-
-            info = AttachmentInfo.model_validate(json.loads(meta.read_text(encoding="utf-8")))
-        except Exception:
+        info = _read_disk_info(_attachment_dir(attachment_id))
+        if info is None:
             return None
         if info.status in ("queued", "processing"):
             info.status = "failed"
@@ -808,8 +851,32 @@ def _metadata_only_segment(info: AttachmentInfo) -> dict[str, Any]:
     return {"page": 1, "label": "附件元数据（未转写）", "text": "".join(parts)}
 
 
-def build_chat_hits(attachment_ids: list[str]) -> tuple[list[RetrievedHit], list[AttachmentInfo]]:
-    """把已就绪附件转成带页码/出处的 RetrievedHit，供引用、判官、生成与降级链路复用。"""
+def _rank_segments(segments: list[dict[str, Any]], query: str) -> list[int]:
+    """按问题对附件片段做轻量 BM25 排序，返回得分降序下标；失败时退回原顺序。"""
+    q = (query or "").strip()
+    if not q or not segments:
+        return list(range(len(segments)))
+    try:
+        from rank_bm25 import BM25Okapi
+
+        from app.retrieval.bm25_index import BM25Index
+
+        tokens = [BM25Index.tokenize(f"{s.get('label', '')} {s.get('text', '')}") for s in segments]
+        bm25 = BM25Okapi(tokens)
+        scores = bm25.get_scores(BM25Index.tokenize(q))
+        return sorted(range(len(segments)), key=lambda i: (-float(scores[i]), i))
+    except Exception:
+        return list(range(len(segments)))
+
+
+def build_chat_hits(
+    attachment_ids: list[str], query: str = ""
+) -> tuple[list[RetrievedHit], list[AttachmentInfo]]:
+    """按问题从已就绪附件召回片段，转成带页码/覆盖说明的 RetrievedHit。
+
+    query 非空时用附件级 BM25 检索，避免顺序前 N 段截断导致后段事实静默丢失；
+    query 为空时保持顺序取段，兼容既有单轮调用契约。附件片段绝不写入全局索引。
+    """
     if len(attachment_ids) > MAX_ATTACHMENTS_PER_MESSAGE:
         raise AttachmentAPIError(
             422, "ATTACHMENT_COUNT_LIMIT", f"单次问答最多携带 {MAX_ATTACHMENTS_PER_MESSAGE} 个附件"
@@ -839,16 +906,28 @@ def build_chat_hits(attachment_ids: list[str]) -> tuple[list[RetrievedHit], list
             segments = []
         if not segments:
             segments = [_metadata_only_segment(info)]
+
         budget = per_budget
         chosen: list[dict[str, Any]] = []
-        for seg in segments:
+        for idx in _rank_segments(segments, query):
             if budget <= 0 or len(chosen) >= CHAT_MAX_SEGMENTS_PER_FILE:
                 break
+            seg = segments[idx]
             text = str(seg.get("text") or "")[:budget].strip()
             if not text:
                 continue
             chosen.append({**seg, "text": text})
             budget -= len(text)
+
+        all_pages = sorted({int(s.get("page") or 1) for s in segments})
+        hit_pages = sorted({int(s.get("page") or 1) for s in chosen})
+        pages_desc = "、".join(str(p) for p in hit_pages)
+        coverage = (
+            f"附件共 {len(all_pages)} 页/{len(segments)} 段，本轮按问题命中第 {pages_desc} 页"
+            f"（纳入 {len(chosen)} 段）"
+        )
+        if len(chosen) < len(segments) or budget < per_budget:
+            coverage += "；其余页码/段落本轮未纳入上下文，如需核查请指定页码或缩小范围"
 
         for seg in chosen:
             is_ocr = info.category == "image" or "OCR" in str(seg.get("label", ""))
@@ -856,7 +935,7 @@ def build_chat_hits(attachment_ids: list[str]) -> tuple[list[RetrievedHit], list
                 chunk_id=f"attachment:{aid}:{len(hits)}",
                 doc_id=f"attachment__{aid}",
                 title=f"[附件] {info.filename}",
-                title_path=[seg.get("label") or "附件正文"],
+                title_path=[seg.get("label") or "附件正文", coverage],
                 page=int(seg.get("page") or 1),
                 type="scan" if is_ocr else "text",
                 content=seg["text"],
