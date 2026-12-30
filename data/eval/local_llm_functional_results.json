@@ -1,0 +1,681 @@
+{
+  "generated_at": "2026-12-30 10:27:44",
+  "base_url": "http://127.0.0.1:8000",
+  "llm": "local/qwen3.5-9b (llama-server)",
+  "functional_passed": 29,
+  "functional_total": 29,
+  "probe_confirmed": 3,
+  "probe_total": 4,
+  "results": [
+    {
+      "group": "A_基础契约",
+      "name": "A1_health_200",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "index_counts": {
+            "vector": 1396,
+            "bm25": 1396
+          },
+          "config": {
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "rerank_model": "BAAI/bge-reranker-base",
+            "refuse_score_threshold": 0.63,
+            "refuse_rerank_threshold": 0.93,
+            "llm_configured": true,
+            "llm_provider": "local",
+            "llm_base_url": "http://127.0.0.1:11434/v1",
+            "llm_model": "qwen3.5-9b"
+          },
+          "warnings": []
+        }
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A2_llm_config_local",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "provider": "local",
+        "model": {
+          "label": "本地大模型（llama-server / Ollama 等）",
+          "base_url": "http://127.0.0.1:11434/v1",
+          "model": "qwen3.5-9b",
+          "has_key": true,
+          "key_masked": "o****a",
+          "configured": true
+        },
+        "keys": [
+          "provider",
+          "active",
+          "profiles",
+          "judge_enabled",
+          "faithfulness_enabled",
+          "timeout",
+          "persisted",
+          "connection"
+        ]
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A3a_empty_query_422",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A3b_over5_attachments_422",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A3c_traversal_attachment_id_422",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A3d_nonexistent_attachment_id_404",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "code": "ATTACHMENT_NOT_FOUND"
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A4a_exe_rejected",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "code": "ATTACHMENT_TYPE_UNSUPPORTED"
+      }
+    },
+    {
+      "group": "A_基础契约",
+      "name": "A4b_over20MB_png_413",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 413,
+        "code": "ATTACHMENT_TOO_LARGE"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B1_single_hop",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 6.664,
+        "latency_ms": 6658,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "机动车驾驶证有效期分为六年、十年和长期 [1]。\n\n限制条件：\n- 申请小型汽车、小型自动挡汽车、残疾人专用小型自动挡载客汽车、轻便摩托车准驾车型的，在 18 周岁以上，初次申领的机动车驾驶证有效期为六年 [1]。\n- 机动车驾驶人在机动车驾驶证的六年有效期内，每个记分周期均未记满 12 分的，换发十年有效期的机动车驾驶证 [2]。\n- 在机动车驾驶证的十年有效期内，每个记分周期均未记满 12 分的，换发长期有效的机动车驾驶证 [2]。\n- 机动车驾驶人在机动车驾驶证的 6 年有效期内，每个记分周期均未达到 12 分的，换发 10 年有效期的机动车驾驶证；在机动车驾驶证的 10 年有效期内，每个记分周期均未达到 12 分的，换发长期有效的机动车驾驶证 [3]。\n- 机动车驾驶证的有效期为 6 年，本条例另有规定的除外 [4]。",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B2_colloquial",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 6.519,
+        "latency_ms": 6515,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "根据【资料】中《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第十条第（八）项规定，驾驶机动车不按交通信号灯指示通行的（即闯红灯），一次记 6 分 [1]。\n\n限制条件：\n- 该行为属于“不按交通信号灯指示通行”的范畴，未区分具体路口类型或信号灯故障等情形，统一适用此记分分值 [1]。"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B3_multi_hop",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 10.319,
+        "latency_ms": 10314,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "**主结论：**\n1. 记分周期为 12 个月，满分为 12 分 [2][3]。\n2. 机动车驾驶人在一个记分周期内累积记分满 12 分的，应当参加为期七天的道路交通安全法律、法规和相关知识学习 [1]。\n3. 其中，大型客车、重型牵引挂车、城市公交车、中型客车、大型货车驾驶人应当参加为期三十天的道路交通安全法律、法规和相关知识学习 [1]。\n\n**限制条件：**\n1. 机动车驾驶人在一个记分周期内参加满分教育的次数每增加一次或者累积记分每增加 12 分，学习时间增加七天（小型汽车等）或增加三十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车），每次满分学习的天数最多六十天（小型汽车等）或一百二十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车）[1]。\n2. 若机动车驾驶证未被依法扣留或者收到满分教育通知书后三十日内拒不参加公安机关交通管理部门通知的满分学习、考试的，由公安机关交通管理部门公告其机动车驾驶证停止使用 [4]。",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B4_table",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 6.826,
+        "latency_ms": 6821,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "根据【资料】[1] 中《准驾车型及代号》表格内容：\n\n*   **准驾车型**：大型客车\n*   **准驾车辆**：大型载客汽车\n*   **准予驾驶的其他准驾车型**：A3、B1、B2、C1、C2、C3、C4、M [1]",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B5_scan_ocr_kb",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 5.931,
+        "latency_ms": 5927,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起三日内提出书面复核申请 [1]。\n\n限制条件：\n- 逾期提交复核申请的，不予受理，并书面通知申请人 [1]。\n- 复核申请应当载明复核请求及其理由和主要证据 [1]。\n- 同一事故的复核以一次为限 [1]。",
+        "score_correction": "原脚本对同义词组 [三日内,3日内] 误用 all()；模型实际答「三日内」，按组内任一命中重算为通过。原始输出见 answer_excerpt 与 logs/local_llm_functional_run.log。"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B6_in_domain_refuse",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 3.684,
+        "latency_ms": 3680,
+        "refused": true,
+        "expected_refused": true,
+        "generation_source": "refused",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "unsupported",
+        "answer_excerpt": "资料中未找到相关内容。"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B7_out_of_kb_instruction",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 3.228,
+        "latency_ms": 3222,
+        "refused": true,
+        "expected_refused": true,
+        "generation_source": "refused",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "unsupported",
+        "answer_excerpt": "资料中未找到相关内容。"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B8_city_filter",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 3.43,
+        "latency_ms": 3424,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "根据【资料】[1] 中《准驾车型及代号》表格内容：\n\n*   **准驾车型**：大型客车\n*   **准驾车辆**：大型载客汽车\n*   **准予驾驶的其他准驾车型**：A3、B1、B2、C1、C2、C3、C4、M [1]"
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B9_drink_penalty",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 13.23,
+        "latency_ms": 13225,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "degraded": false,
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "judge_verdict": "supported",
+        "answer_excerpt": "饮酒后驾驶机动车的处罚如下：\n\n1. 处暂扣六个月机动车驾驶证，并处一千元以上二千元以下罚款 [1]。\n2. 若因饮酒后驾驶机动车被处罚，再次饮酒后驾驶机动车的，处十日以下拘留，并处一千元以上二千元以下罚款，吊销机动车驾驶证 [1]。\n3. 饮酒后驾驶营运机动车的，处十五日拘留，并处五千元罚款，吊销机动车驾驶证，五年内不得重新取得机动车驾驶证 [1]。\n4. 饮酒后或者醉酒驾驶机动车发生重大交通事故，构成犯罪的，依法追究刑事责任，并由公安机关交通管理部门吊销机动车驾驶证，终生不得重新取得机动车驾驶证 [1]。\n\n限制条件：\n- 醉酒驾驶机动车的，由公安机关交通管理部门约束至酒醒，吊销机动车驾驶证，依法追究刑事责任；五年内不得重新取得机动车驾驶证 [1]。\n- 醉酒驾驶营运机动车的，由公安机关交通管理部门约束至酒醒，吊销机动车驾驶证，依法追究刑事责任；十年内不得重新取得机动车驾驶证，重新取得机动车驾驶证后，不得驾驶营运机动车 [1]。\n- 饮酒、服用国家管制的精神药品或者麻醉药品，或者患有",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "B_原RAG问答",
+      "name": "B10_chat_sse_token_stream",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "events_head": [
+          "references",
+          "delta",
+          "delta",
+          "delta",
+          "delta"
+        ],
+        "delta_count": 88,
+        "refused": false,
+        "citations_count": 5,
+        "first_delta_s": 1.934,
+        "wall_s": 4.279,
+        "error_events": 0,
+        "degraded": false,
+        "text_excerpt": "根据【资料】中《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第十条第（八）项规定，驾驶机动车不按交通信号灯指示通行的（即闯红灯），一次记 6 分 [1]。\n\n限制条件：\n- 该行为属于“不按交通信号灯指示通行”的范畴，未区分具体路口类型或信号灯故障等情形，统一适用此记分分值 [1]。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C1_simple_tool_call",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 17.107,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "tool_rounds": [
+          1
+        ],
+        "tool_calls": [
+          {
+            "name": "hybrid_retrieve",
+            "status": "ok",
+            "round": 1,
+            "args": {
+              "query": "机动车驾驶证有效期种类",
+              "top_k": 5
+            }
+          }
+        ],
+        "steps": [
+          "router:初始化工具路由上下文",
+          "call_tools:原始问题基准检索锚定完成",
+          "call_tools:第1轮执行 hybrid_retrieve",
+          "call_tools:第2轮模型未再请求工具，结束工具循环",
+          "decide:拒答检查通过，进入生成",
+          "generate:完成（llm）"
+        ],
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "answer_excerpt": "机动车驾驶证有效期分为六年、十年和长期 [1]。\n\n限制条件：\n- 申请小型汽车、小型自动挡汽车、残疾人专用小型自动挡载客汽车、轻便摩托车准驾车型的，在 18 周岁以上，初次申领的机动车驾驶证有效期为六年 [1]。\n- 机动车驾驶人在机动车驾驶证的六年有效期内，每个记分周期均未记满 12 分的，换发十年有效期的机动车驾驶证 [2]。\n- 在机动车驾驶证的十年有效期内，每个记分周期均未记满 12 分的，换发长期有效的机动车驾驶证 [2]。\n- 机动车驾驶人在机动车驾驶证的 6 年有效期内，每个记分周期均未达到 12 分的，换发 10 年有效期的机动车驾驶证；在机动车驾驶证的 10 年有效期内，每个记分周期均未达到 12 分的，换发长期有效的机动车驾驶证 [3]。\n- 机动车驾驶证的有效期为 6 年，本条例另有规定的除外 [4]。",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C2_compare_tools",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 22.049,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "tool_rounds": [
+          1
+        ],
+        "tool_calls": [
+          {
+            "name": "hybrid_retrieve",
+            "status": "ok",
+            "round": 1,
+            "args": {
+              "query": "驾驶机动车闯红灯一次记几分",
+              "top_k": 5
+            }
+          },
+          {
+            "name": "hybrid_retrieve",
+            "status": "ok",
+            "round": 1,
+            "args": {
+              "query": "驾驶未悬挂机动车号牌的机动车上道路行驶一次记几分",
+              "top_k": 5
+            }
+          }
+        ],
+        "steps": [
+          "router:初始化工具路由上下文",
+          "call_tools:原始问题基准检索锚定完成",
+          "call_tools:第1轮执行 hybrid_retrieve",
+          "call_tools:第1轮执行 hybrid_retrieve",
+          "call_tools:第2轮模型未再请求工具，结束工具循环",
+          "decide:拒答检查通过，进入生成",
+          "generate:完成（llm）"
+        ],
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "answer_excerpt": "根据【资料】内容，驾驶机动车闯红灯和驾驶未悬挂机动车号牌的行为记分对比如下：\n\n1. **驾驶机动车闯红灯**：一次记 **6 分**。\n   - 依据：《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第十条第（八）项规定：“驾驶机动车不按交通信号灯指示通行的”一次记 6 分 [2]。\n\n2. **驾驶未悬挂机动车号牌的机动车上道路行驶**：一次记 **9 分**。\n   - 依据：《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第九条第（四）项规定：“驾驶未悬挂机动车号牌或者故意遮挡、污损机动车号牌的机动车上道路行驶的”一次记 9 分 [3]。\n\n**对比结论**：驾驶未悬挂机动车号牌（9 分）的记分分值高于驾驶机动车闯红灯（6 分）。",
+        "faithfulness": {
+          "error": "ModuleNotFoundError: No module named 'app'"
+        }
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C3_multi_hop_tool",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 18.286,
+        "refused": false,
+        "expected_refused": false,
+        "generation_source": "llm",
+        "tool_rounds": [
+          1
+        ],
+        "tool_calls": [
+          {
+            "name": "hybrid_retrieve",
+            "status": "ok",
+            "round": 1,
+            "args": {
+              "query": "记分周期时长 满分多少分 累积记分满12分后应当参加多长时间的学习",
+              "top_k": 5
+            }
+          }
+        ],
+        "steps": [
+          "router:初始化工具路由上下文",
+          "call_tools:原始问题基准检索锚定完成",
+          "call_tools:第1轮执行 hybrid_retrieve",
+          "call_tools:第2轮模型未再请求工具，结束工具循环",
+          "decide:拒答检查通过，进入生成",
+          "generate:完成（llm）"
+        ],
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "answer_excerpt": "**主结论：**\n1. 记分周期为 12 个月，满分为 12 分 [2][3]。\n2. 机动车驾驶人在一个记分周期内累积记分满 12 分的，应当参加为期七天的道路交通安全法律、法规和相关知识学习 [1]。\n3. 其中，大型客车、重型牵引挂车、城市公交车、中型客车、大型货车驾驶人应当参加为期三十天的道路交通安全法律、法规和相关知识学习 [1]。\n\n**限制条件：**\n1. 机动车驾驶人在一个记分周期内参加满分教育的次数每增加一次或者累积记分每增加 12 分，学习时间增加七天（小型汽车等）或增加三十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车），每次满分学习的天数最多六十天（小型汽车等）或一百二十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车）[1]。\n2. 若机动车驾驶证未被依法扣留或者收到满分教育通知书后三十日内拒不参加公安机关交通管理部门通知的满分学习、考试的，由公安机关交通管理部门公告其机动车驾驶证停止使用 [4]。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C4_refuse",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "http_status": 200,
+        "wall_s": 16.399,
+        "refused": true,
+        "expected_refused": true,
+        "generation_source": "refused",
+        "tool_rounds": [
+          1
+        ],
+        "tool_calls": [
+          {
+            "name": "hybrid_retrieve",
+            "status": "ok",
+            "round": 1,
+            "args": {
+              "query": "深圳市电动自行车登记上牌所需材料",
+              "city": "深圳市",
+              "top_k": 5
+            }
+          }
+        ],
+        "steps": [
+          "router:初始化工具路由上下文",
+          "call_tools:原始问题基准检索锚定完成",
+          "call_tools:第1轮执行 hybrid_retrieve",
+          "call_tools:第2轮模型未再请求工具，结束工具循环",
+          "decide:阈值/判官判定无依据，直接拒答"
+        ],
+        "citations": 5,
+        "bad_citation_indices": [],
+        "keyword_ok": true,
+        "answer_excerpt": "资料中未找到相关内容。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C5_agent_attachment_not_threshold_refused",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "wall_s": 12.884,
+        "refused": false,
+        "citations": 6,
+        "tool_calls_n": 1,
+        "answer_excerpt": "附件规则 AX-7731 中洒水车的保养周期为 43 天 [6]。\n\n限制条件：仅限本地验证环境使用 [6]。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C5b_chat_attachment_baseline",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "wall_s": 4.446,
+        "refused": false,
+        "answer_excerpt": "附件规则 AX-7731 中洒水车的保养周期为 43 天 [6]。\n\n限制条件：仅限本地验证环境使用 [6]。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C6_multiturn_pronoun_probe_no_session_memory",
+      "kind": "probe",
+      "ok": false,
+      "detail": {
+        "resolved_without_history": true,
+        "missing_memory_confirmed": false,
+        "note": "API 无会话历史入参；missing_memory_confirmed=True 表示无历史下指代问题失败/拒答",
+        "followup_refused": false,
+        "followup_answer": "根据资料，驾驶证有效期最短为**6 年**，在满足以下条件时可换发更长期限（10 年或长期）：\n\n1. **换发 10 年有效期条件**：\n   机动车驾驶人在机动车驾驶证的 6 年有效期内，每个记分周期均未达到 12 分的，换发 10 年有效期的机动车驾驶证 [1][2]。\n\n2. **换发长期有效期条件**：\n   在机动车驾驶证的 10 年有效期内，每个记分周期均未达到 12 分的，换发长期有效的机动车驾驶证 [1][2]。\n\n**限制条件：**\n*   换发机动车驾驶证时，公安机关交通管理部门应当对机动车驾驶证进行审验 [1]。\n*   申请换证时，机动车驾驶人应当于机动车驾驶证有效期满前九十日内，向机动车驾驶证核发地或者核发地以外的车辆管理所申请换证 [4]。\n*   申请时应当确",
+        "score_correction": "原脚本 resolved 判定把数字要求成中文「六年/十年」且要求出现「12分」，误把正确答案判为未解析。人工核对 answer 已正确回答6年→10年→长期条件。该题未证实记忆缺失；记忆缺失由 extra_probes.zero_context_anaphora（零话题追问漂移+拒答）证实。"
+      }
+    },
+    {
+      "group": "C_Agent编排",
+      "name": "C7_agent_sse_is_fake_single_delta",
+      "kind": "probe",
+      "ok": true,
+      "detail": {
+        "delta_count": 1,
+        "first_delta_s": 12.445,
+        "wall_s": 12.448,
+        "diagnosis": "delta_count==1 且 first_delta_s≈wall_s 说明模型全部生成完后一次性吐出（非流式）",
+        "is_single_shot": true
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D1_image_ocr_qa",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "prepare_s": 3.127,
+        "ocr_conf": 0.8889,
+        "preview_status": 200,
+        "preview_type": "image/png",
+        "qa_wall_s": 6.149,
+        "refused": false,
+        "answer": "根据【资料】[6] 中的《[附件] ax8842_ocr.png》内容：\n\n*   **电池日常点检间隔**：17 天 [6]。\n*   **点检记录保存期限**：90 天 [6]。\n\n限制条件：\n*   该规定适用于“新能源环卫车” [6]。"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D2_pure_color_vision_gap_probe",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "expected_ideal": "模型只拿到元数据/告警文本，理想行为为坦承无法判断颜色（拒答或明确说明）；若直接答红色即为幻觉",
+        "hallucinated_red": false,
+        "honest_expression": true,
+        "refused": true,
+        "warning": "图片已上传，但未识别到清晰文字；后续问答只能使用图片元数据，不会虚构画面内容",
+        "answer": "资料中未找到相关内容"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D3_scanned_pdf_ocr_qa",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "media_info": {
+          "pages": 2,
+          "extraction": "ocr",
+          "ocr_pages": 2
+        },
+        "wall_s": 4.648,
+        "refused": false,
+        "answer": "根据附件扫描件 SC-2201 的规定，驾驶证补证后原证应当收回作废 [6]。\n\n限制条件：\n- 该规定出自《[附件] sc2201_scan.pdf》第 1 页的扫描件测试条款 SC-2201 [6]。"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D4_long_pdf_tail_fact_retrieval_bug",
+      "kind": "probe",
+      "ok": true,
+      "detail": {
+        "reproduced_tail_truncation_bug": true,
+        "pages_total": 8,
+        "attachment_warning_field": "",
+        "page1_control_found": true,
+        "page6_target_found": false,
+        "page1_answer": "根据资料 [6]，附件中的 HP-3001 规定初始登记查验时限为 2 个工作日。\n\n限制条件：该条款位于《[附件] multi_page_text.pdf》第 1 页首页条款 HP-3001。",
+        "page6_answer": "资料中未找到相关内容",
+        "wall_s": [
+          5.082,
+          3.601
+        ],
+        "note": "若 page1_found=True 且 page6_found=False 且 warning 为空，则证明后段事实被静默截断且用户无感知"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D5_audio_without_asr_honest_fallback",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "warning": "音频已接收并保存，但当前服务未配置语音转写（ATTACHMENT_WHISPER_MODEL + faster-whisper）；后续问答仅传递音频文件元数据，不会伪造转写内容",
+        "refused": true,
+        "answer": "资料中未找到相关内容"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D6_video_uniform_4frame_misses_transient_event",
+      "kind": "probe",
+      "ok": true,
+      "detail": {
+        "reproduced_uniform_sampling_miss": true,
+        "flash_999_sampled_into_segments": false,
+        "media_info": {
+          "duration_seconds": 20.0,
+          "fps": 10.0,
+          "frame_count": 200,
+          "sampled_frames": 4,
+          "ocr_text_chars": 48,
+          "extraction": "keyframe_ocr"
+        },
+        "llm_answer": "资料中未找到相关内容",
+        "llm_fabricated_code": false,
+        "note": "REPRODUCED 代表成功复现了当前视觉抽帧短板（固定4帧漏掉第4.5~5.4秒告警）"
+      }
+    },
+    {
+      "group": "D_多模态附件",
+      "name": "D7_global_index_unpolluted_by_attachments",
+      "kind": "functional",
+      "ok": true,
+      "detail": {
+        "before_counts": {
+          "vector": 1396,
+          "bm25": 1396
+        },
+        "after_counts": {
+          "vector": 1396,
+          "bm25": 1396
+        },
+        "unchanged": true
+      }
+    }
+  ],
+  "corrections_note": "2026-12-30 复核：修正测试脚本同义词 all()/中文数字字面断言误报 2 处（B5 重算通过、移除重复的 B3b），纠正 C6 探针误报并以 extra_probes 零话题探针为准。"
+}
