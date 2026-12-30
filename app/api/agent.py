@@ -1,16 +1,19 @@
 """POST /agent/chat：LangGraph 编排入口，与原 POST /chat 并存。
 
 - 复用 ChatRequest 参数校验（含 config/top_k/city/use_rewrite/attachment_ids/mode）。
-- mode=json 返回 ChatResponse 兼容结构 + steps + tool_calls；mode=stream 返回与 /chat 同序的 SSE 事件，
-  并在 references/done 事件内附带 steps/tool_calls，前端现有 SSE 解析器无需改动。
+- mode=json 返回 ChatResponse 兼容结构 + steps + tool_calls；编译图单例缓存，避免每请求重编译。
+- mode=stream 先出 references（含 steps/tool_calls），再接 llm.stream 真 token 分块输出 delta，
+  最后 done 附带 steps/tool_calls，前端现有 SSE 解析器无需改动。
 - 未安装 requirements-agent.txt 时原应用正常启动，仅本路由返回 503 AGENT_DEPENDENCY_MISSING。
 """
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import logging
 import uuid
 from collections.abc import Iterator
+from typing import Any
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
@@ -18,7 +21,7 @@ from pydantic import Field
 
 from app.config import get_settings
 from app.errors import AppError, GenerationError
-from app.generation.llm import sanitize_error
+from app.generation.llm import LLMClient, fallback_answer, local_fallback_client, sanitize_error
 from app.generation.prompts import PROMPT_VERSION
 from app.logging_utils import Timer
 from app.schemas import ChatRequest, ChatResponse
@@ -26,6 +29,8 @@ from app.schemas import ChatRequest, ChatResponse
 logger = logging.getLogger("vehicle_rag.agent")
 
 router = APIRouter(prefix="/agent", tags=["agent"])
+
+REFUSAL_MARKER = "资料中未找到相关内容"
 
 
 class AgentChatResponse(ChatResponse):
@@ -46,28 +51,41 @@ def _ensure_agent_deps() -> None:
         )
 
 
+def _initial_state(req: ChatRequest, trace_id: str) -> dict[str, Any]:
+    return {
+        "query": req.query,
+        "mode": req.mode,
+        "config": req.config,
+        "top_k": req.top_k,
+        "city": req.city,
+        "use_rewrite": req.use_rewrite,
+        "attachment_ids": list(req.attachment_ids or []),
+        "trace_id": trace_id,
+    }
+
+
+def _make_graph(final_answer: bool) -> Any:
+    """流式模式跳过图内 generate，由本模块接 llm.stream；兼容只接受 0 参数的注入工厂。"""
+    import app.agent as agent_pkg
+
+    if "final_answer" in inspect.signature(agent_pkg.build_graph).parameters:
+        graph = agent_pkg.build_graph(final_answer=final_answer)
+    else:
+        graph = agent_pkg.build_graph()
+    return graph.compile()
+
+
 @router.post("/chat", response_model=AgentChatResponse)
 def agent_chat(req: ChatRequest):
     _ensure_agent_deps()
     from app.api.chat import _log, _sse
-    from app.agent import build_graph
+    from app.agent import get_compiled_graph
 
     timer = Timer()
     trace_id = uuid.uuid4().hex[:12]
     try:
-        compiled = build_graph().compile()
-        final_state = compiled.invoke(
-            {
-                "query": req.query,
-                "mode": req.mode,
-                "config": req.config,
-                "top_k": req.top_k,
-                "city": req.city,
-                "use_rewrite": req.use_rewrite,
-                "attachment_ids": list(req.attachment_ids or []),
-                "trace_id": trace_id,
-            }
-        )
+        compiled = get_compiled_graph() if req.mode == "json" else _make_graph(False)
+        final_state = compiled.invoke(_initial_state(req, trace_id))
     except AppError:
         raise
     except Exception as e:
@@ -76,38 +94,75 @@ def agent_chat(req: ChatRequest):
         logger.exception("Agent 图执行失败 trace_id=%s", trace_id)
         raise GenerationError("Agent 编排执行失败", {"reason": reason, "trace_id": trace_id}) from e
 
-    latency = timer.ms()
-    answer = final_state.get("answer") or ""
-    citations = final_state.get("citations") or []
-    refused = bool(final_state.get("refused", False))
-    degraded = bool(final_state.get("degraded", False))
-    degraded_reason = final_state.get("degraded_reason") or ""
+    steps = list(final_state.get("steps") or [])
+    tool_calls = list(final_state.get("tool_calls") or [])
+    citations = list(final_state.get("citations") or [])
+    decision = final_state.get("decision")
     judge_verdict = final_state.get("judge_verdict") or ""
     provider = final_state.get("llm_provider") or ""
     model = final_state.get("llm_model") or ""
+    refused = bool(final_state.get("refused", False))
+    degraded = bool(final_state.get("degraded", False))
+    degraded_reason = final_state.get("degraded_reason") or ""
+    answer = final_state.get("answer") or ""
     generation_source = final_state.get("generation_source") or ("refused" if refused else "")
-    steps = list(final_state.get("steps") or [])
-    tool_calls = list(final_state.get("tool_calls") or [])
 
-    response = AgentChatResponse(
-        answer=answer,
-        citations=citations,
-        hit=bool(final_state.get("hit", not refused)),
-        refused=refused,
-        degraded=degraded,
-        degraded_reason=degraded_reason,
-        latency_ms=latency,
-        trace_id=trace_id,
-        judge_verdict=judge_verdict,
-        llm_provider=provider,
-        llm_model=model,
-        generation_source=generation_source,
-        attachment_ids=list(req.attachment_ids or []),
-        steps=steps,
-        tool_calls=tool_calls,
-    )
+    def _reference_payload() -> dict[str, Any]:
+        return {
+            "trace_id": trace_id,
+            "citations": [c.model_dump() for c in citations],
+            "refused": refused,
+            "confidence": getattr(decision, "score", 0.0),
+            "refusal_signal": getattr(decision, "signal", ""),
+            "threshold_refused": getattr(decision, "threshold_refused", False),
+            "judge_verdict": judge_verdict,
+            "prompt_version": PROMPT_VERSION,
+            "llm_provider": provider,
+            "llm_model": model,
+            "attachment_ids": list(req.attachment_ids or []),
+            "steps": steps,
+            "tool_calls": tool_calls,
+        }
+
+    def _done_payload(ans: str, is_refused: bool, is_degraded: bool, reason: str, source: str, latency: int) -> dict[str, Any]:
+        return {
+            "hit": not is_refused,
+            "refused": is_refused,
+            "degraded": is_degraded,
+            "degraded_reason": reason,
+            "confidence": getattr(decision, "score", 0.0),
+            "refusal_signal": getattr(decision, "signal", ""),
+            "threshold_refused": getattr(decision, "threshold_refused", False),
+            "judge_verdict": judge_verdict,
+            "latency_ms": latency,
+            "llm_provider": provider,
+            "llm_model": model,
+            "generation_source": source,
+            "attachment_ids": list(req.attachment_ids or []),
+            "steps": steps,
+            "tool_calls": tool_calls,
+            "answer_chars": len(ans),
+        }
 
     if req.mode == "json":
+        latency = timer.ms()
+        response = AgentChatResponse(
+            answer=answer,
+            citations=citations,
+            hit=bool(final_state.get("hit", not refused)),
+            refused=refused,
+            degraded=degraded,
+            degraded_reason=degraded_reason,
+            latency_ms=latency,
+            trace_id=trace_id,
+            judge_verdict=judge_verdict,
+            llm_provider=provider,
+            llm_model=model,
+            generation_source=generation_source,
+            attachment_ids=list(req.attachment_ids or []),
+            steps=steps,
+            tool_calls=tool_calls,
+        )
         _log(
             req, trace_id, len(citations), refused, degraded, latency,
             judge_verdict, provider, model, generation_source, degraded_reason,
@@ -115,51 +170,89 @@ def agent_chat(req: ChatRequest):
         )
         return response
 
-    decision = final_state.get("decision")
-
     def event_stream() -> Iterator[str]:
-        yield _sse(
-            "references",
-            {
-                "trace_id": trace_id,
-                "citations": [c.model_dump() for c in citations],
-                "refused": refused,
-                "confidence": getattr(decision, "score", 0.0),
-                "refusal_signal": getattr(decision, "signal", ""),
-                "threshold_refused": getattr(decision, "threshold_refused", False),
-                "judge_verdict": judge_verdict,
-                "prompt_version": PROMPT_VERSION,
-                "llm_provider": provider,
-                "llm_model": model,
-                "attachment_ids": list(req.attachment_ids or []),
-                "steps": steps,
-                "tool_calls": tool_calls,
-            },
-        )
-        yield _sse("delta", {"text": answer})
-        yield _sse(
-            "done",
-            {
-                "hit": response.hit,
-                "refused": refused,
-                "degraded": degraded,
-                "degraded_reason": degraded_reason,
-                "confidence": getattr(decision, "score", 0.0),
-                "refusal_signal": getattr(decision, "signal", ""),
-                "threshold_refused": getattr(decision, "threshold_refused", False),
-                "judge_verdict": judge_verdict,
-                "latency_ms": latency,
-                "llm_provider": provider,
-                "llm_model": model,
-                "generation_source": generation_source,
-                "attachment_ids": list(req.attachment_ids or []),
-                "steps": steps,
-                "tool_calls": tool_calls,
-            },
-        )
+        nonlocal provider, model
+        yield _sse("references", _reference_payload())
+        chunks: list[str] = []
+        source = generation_source
+        is_refused = refused
+        is_degraded = degraded
+        reason = degraded_reason
+
+        if answer:
+            # 注入工厂未跳过 generate 节点时，仍将完整答案分块推送，保证多 delta 事件序列
+            for i in range(0, len(answer), 16):
+                piece = answer[i : i + 16]
+                chunks.append(piece)
+                yield _sse("delta", {"text": piece})
+        else:
+            from app.generation.refusal import refusal_response
+
+            llm = LLMClient()
+            provider = getattr(llm, "provider", None) or provider
+            model = getattr(llm, "model", None) or model
+            settings = get_settings()
+            context = final_state.get("context") or ""
+            hist = final_state.get("hits") or []
+            if refused:
+                piece = refusal_response()
+                chunks.append(piece)
+                yield _sse("delta", {"text": piece})
+                source = "refused"
+            elif getattr(llm, "available", False):
+                key = getattr(getattr(llm, "settings", None), "llm_api_key", None)
+                try:
+                    for piece in llm.stream(req.query, context):
+                        chunks.append(piece)
+                        yield _sse("delta", {"text": piece})
+                    source = "llm"
+                except Exception as e:
+                    api_reason = sanitize_error(f"{type(e).__name__}: {e}", key)
+                    fb = (
+                        local_fallback_client(settings, llm)
+                        if getattr(llm, "provider", "") == "api" and settings.llm_api_fallback_to_local
+                        else None
+                    )
+                    if fb is not None:
+                        try:
+                            for piece in fb.stream(req.query, context):
+                                chunks.append(piece)
+                                yield _sse("delta", {"text": piece})
+                            provider, model = getattr(fb, "provider", provider), getattr(fb, "model", model)
+                            is_degraded = True
+                            reason = f"流式调用失败，已自动切换本地模型：{api_reason}"[:300]
+                            source = "llm_local_fallback"
+                        except Exception:
+                            piece = fallback_answer(hist, citations)
+                            chunks.append(piece)
+                            yield _sse("delta", {"text": piece})
+                            is_degraded = True
+                            reason = sanitize_error(f"流式与本地模型均失败：{api_reason}", key)
+                            source = "fallback"
+                    else:
+                        piece = fallback_answer(hist, citations)
+                        chunks.append(piece)
+                        yield _sse("delta", {"text": piece})
+                        is_degraded = True
+                        reason = api_reason
+                        source = "fallback"
+            else:
+                piece = fallback_answer(hist, citations)
+                chunks.append(piece)
+                yield _sse("delta", {"text": piece})
+                is_degraded = True
+                reason = "当前模型服务未配置 API Key"
+                source = "fallback"
+
+        final_text = "".join(chunks)
+        if final_text and REFUSAL_MARKER in final_text:
+            is_refused, source = True, "llm_refusal"
+        steps.append(f"generate:完成（{source}，流式 {len(chunks)} 个 delta）")
+        latency = timer.ms()
+        yield _sse("done", _done_payload(final_text, is_refused, is_degraded, reason, source, latency))
         _log(
-            req, trace_id, len(citations), refused, degraded, latency,
-            judge_verdict, provider, model, generation_source, degraded_reason,
+            req, trace_id, len(citations), is_refused, is_degraded, latency,
+            judge_verdict, provider, model, source, reason,
             list(req.attachment_ids or []),
         )
 

@@ -8,6 +8,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/chat': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/agent': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/ingest': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/health': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true }

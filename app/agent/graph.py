@@ -160,6 +160,7 @@ def build_graph(
     llm_factory: Callable[[], Any] | None = None,
     model_factory: Callable[[Any], Any] | None = None,
     judges: Any | None = None,
+    final_answer: bool = True,
 ) -> StateGraph:
     """构建未编译的 StateGraph，便于调用方检查拓扑或自行 compile()。
 
@@ -374,6 +375,13 @@ def build_graph(
         merged_trace, hits, citations, context = _merge_context(
             traces, state["query"], config, top_k, state.get("attachment_hits") or []
         )
+        if needs_continue:
+            # 基于证据覆盖度的充分性判断：本轮已执行检索工具且产出足量证据时，
+            # 不再强制进入下一轮空问模型「还要不要调工具」，省掉一次完整 LLM 往返。
+            sufficient = executed_new_traces > 0 and len(hits) >= 1
+            needs_continue = not sufficient and round_no < MAX_TOOL_ROUNDS
+            if not needs_continue:
+                steps.append(f"call_tools:第{round_no}轮证据覆盖充分，跳过冗余确认轮")
         return {
             "messages": messages,
             "tool_calls": tool_records,
@@ -520,9 +528,15 @@ def build_graph(
     graph.add_node("decide", decide)
     graph.add_node("generate", generate)
 
+    def _route_after_decide(state: AgentState):
+        # 流式模式由 API 层接 llm.stream 逐 token 输出，图本身在 decide 后即结束
+        if not final_answer or _is_refused(state):
+            return END
+        return "generate"
+
     graph.add_edge(START, "router")
     graph.add_edge("router", "call_tools")
     graph.add_conditional_edges("call_tools", _has_more_rounds, {True: "call_tools", False: "decide"})
-    graph.add_conditional_edges("decide", _is_refused, {True: END, False: "generate"})
+    graph.add_conditional_edges("decide", _route_after_decide)
     graph.add_edge("generate", END)
     return graph

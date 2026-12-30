@@ -90,6 +90,11 @@ class FakeLLM:
         self.generate_calls += 1
         return self.answer
 
+    def stream(self, query, context):
+        self.generate_calls += 1
+        for i in range(0, len(self.answer), 4):
+            yield self.answer[i : i + 4]
+
 
 @pytest.fixture(autouse=True)
 def _patch_tool_retriever(monkeypatch):
@@ -153,7 +158,15 @@ def test_no_api_key_degrades(monkeypatch):
     assert body["steps"] and body["tool_calls"]
 
 
-def test_tool_round_limit():
+def test_tool_round_limit(monkeypatch):
+    # 证据持续不足时才会继续下一轮，故模拟每轮合并后无有效命中，验证 MAX_TOOL_ROUNDS 硬上限
+    _orig_merge = graph_mod._merge_context
+
+    def _empty_merge(traces, query, config, top_k, attachment_hits):
+        trace, hits, citations, context = _orig_merge(traces, query, config, top_k, attachment_hits)
+        return trace, [], citations, context
+
+    monkeypatch.setattr(graph_mod, "_merge_context", _empty_merge)
     llm = FakeLLM(available=True)
     model = FakeToolModel(
         [
@@ -319,3 +332,45 @@ def test_merged_context_respects_top_k(monkeypatch):
     )
     kb_count = sum(1 for h in state["hits"] if h.chunk.doc_id != "attachment")
     assert kb_count <= 3 and len(state["citations"]) == kb_count
+
+
+def test_compiled_graph_is_cached():
+    import app.agent as agent_pkg
+
+    assert agent_pkg.get_compiled_graph() is agent_pkg.get_compiled_graph()
+
+
+def test_no_forced_second_tool_round_when_evidence_sufficient():
+    """证据覆盖充分时不再强制第 2 轮空问模型，省掉一次 LLM 往返。"""
+    llm = FakeLLM(available=True)
+    model = FakeToolModel(
+        [AIMessage(content="", tool_calls=[{"name": "hybrid_retrieve", "args": {"query": "闯红灯记分"}, "id": "t1"}])]
+    )
+    state = build_graph(llm_factory=lambda: llm, model_factory=lambda c: model).compile().invoke(
+        {"query": "闯红灯扣几分", "config": "C", "top_k": 5, "mode": "json"}
+    )
+    assert state["tool_round"] == 1
+    assert len(model.seen_messages) == 1
+    assert any("跳过冗余确认轮" in s for s in state["steps"])
+
+
+def test_agent_sse_streams_multiple_token_deltas(monkeypatch):
+    """流式 Agent 先发 references 再逐块发 delta，而非全文一次性吐出。"""
+    stream_llm = FakeLLM(available=True, answer="闯红灯一次记6分，依据第163号令 [1]。")
+    monkeypatch.setattr("app.api.agent.LLMClient", lambda: stream_llm)
+    client = TestClient(app)
+    with client.stream("POST", "/agent/chat", json={"query": "闯红灯扣几分", "mode": "stream", "config": "C"}) as rs:
+        assert rs.status_code == 200
+        text = "".join(rs.iter_text())
+    events = [line.split(": ", 1)[1] for line in text.splitlines() if line.startswith("event: ")]
+    deltas = []
+    cur_event = ""
+    for ln in text.splitlines():
+        if ln.startswith("event: "):
+            cur_event = ln[7:]
+        elif ln.startswith("data: ") and cur_event == "delta":
+            deltas.append(json.loads(ln[6:]).get("text", ""))
+    assert len(deltas) > 1
+    assert events.count("delta") == len(deltas)
+    assert events[0] == "references" and events[-1] == "done"
+    assert "闯红灯一次记6分" in "".join(deltas)
