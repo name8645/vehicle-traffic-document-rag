@@ -7,6 +7,7 @@
 - **输入框多模态问答**：输入框内可直接附带图片、文档、音频、视频进行提问（附件解析结果与库内检索命中统一编号、引用与判官复核），也可在输入框内切换「上传并入库」把 PDF/HTML/图片写入全局知识库。原知识库页的独立上传卡片已迁入输入框。
 - **可溯源与拒答控制**：检索重排后经标定阈值 + LLM 无依据判官联合判定拒答，生成带编号引用的回答（含「限制条件」段），支持 JSON 与 SSE 流式输出。
 - **评测与验收闭环**：自建 v2 100 条评测集、A/B/C/D 四配置对照实验、忠实度抽样与 Docker 端到端验收脚本。
+- **可选 Agent 编排（LangGraph）**：在不改动原 `/chat` 主链路的前提下，新增基于 `langgraph` 的「路由 → 工具调用（≤2 轮）→ 拒答判定 → 生成」图与只读工具 `POST /agent/chat`，详见 §8。
 
 ## 1. 当前实测基线
 
@@ -18,7 +19,7 @@
 | 输入框能力 | 随问题附带四类附件（单次 ≤5 个）；知识库入库上传（PDF/HTML/图片 ≤30MB）内置在输入框；输入框宽窄三档 640 / 820 / 980px |
 | 评测集 | v2 共 100 条：冻结 v1 核心 75 条 + 25 条短口语（含 2 条库外拒答），锚点全部命中 |
 | 主表（1396 块 + v2 + 提示词 v1.1 + 判官 + 忠实度判官，local GPU 口径） | Recall@5 A 0.8253 / B 0.8614 / **C 0.9398 / D 0.9398**；拒答准确率四配置均 1.0000；误拒率 A 0.0964 / B 0.0602 / **C/D 0.0120**；忠实度 0.95 / 0.90 / **C/D 1.0000**；C/D 短口语 R@5 0.9783、误拒 0.0000 |
-| 测试与验收 | 后端 `pytest` **80 passed**（10 个测试文件）；前端 Node 单测 **5 passed**；Playwright 浏览器端到端验收 **16/16 PASS**；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（历史实测） |
+| 测试与验收 | 后端 `pytest` **92 passed**（11 个测试文件，含 12 个 Agent 用例；未装 LangGraph 时该文件自动 skip）；前端 Node 单测 **5 passed**；Playwright 浏览器端到端验收 **16/16 PASS**；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（历史实测） |
 
 两条主线：
 - **离线入库**：采集 → 解析（文本 / OCR / 跨页表格还原）→ 清洗 → 结构感知切分 → 元数据挂载 → Chroma 向量 + BM25 双索引。
@@ -39,10 +40,11 @@
 │   ├── llm_config.py              本地/API 双档配置读写、掩码与原子切换
 │   ├── logging_utils.py           请求级观测日志（写 logs/requests.jsonl）
 │   ├── evaluator.py               A/B/C/D 对照评测执行器
-│   ├── api/                       health / ingest / chat / attachments / eval / ui / llm 路由
+│   ├── api/                       health / ingest / chat / attachments / eval / ui / llm / agent 路由
+│   ├── agent/                     可选 LangGraph 编排包（state / llm_adapter / tools / graph，依赖 requirements-agent.txt）
 │   ├── ingest/                    parser / ocr / pdf_table / table_parser / cleaner / chunker / pipeline / base
 │   ├── retrieval/                 vector_store / bm25_index / rrf / reranker / query_rewrite / hybrid
-│   ├── generation/                prompts / citations / refusal / llm（含降级、脱敏与重试）/ judge
+│   ├── generation/                prompts / citations / refusal / llm（含降级、脱敏、重试与工具调用 chat_message）/ judge
 │   └── static/dist/               Vue 3 生产构建产物（已纳入 Git，由后端 / 与 /assets 直接托管）
 ├── frontend/                      Vue 3 + Element Plus + Vite 前端源码
 │   ├── package.json / package-lock.json   依赖声明与 npm 锁文件
@@ -54,8 +56,8 @@
 │   │   ├── composerWidth.js       输入框窄/标准/宽 640/820/980px 映射与 [640, 980] 边界约束
 │   │   └── components/            ChatPanel.vue（输入框与消息流）、AttachmentComposer.vue（框内附件/入库）、KnowledgePanel.vue（库内文档清单）
 │   └── tests/                     Node 内置 test runner 前端边界单测
-├── tests/                         pytest 测试目录（10 个测试文件，80 个用例）
-├── scripts/                       入库、下载权重、造题、评测、压测、统计、GPU 启动与 Docker 部署/验收脚本
+├── tests/                         pytest 测试目录（11 个测试文件，92 个用例；含 test_agent.py）
+├── scripts/                       入库、下载权重、造题、评测、压测、统计、GPU 启动、Docker 部署/验收与 eval_agent_vs_rag.py 脚本
 ├── data/
 │   ├── raw/                       原始文档（text/scan/table/web）+ sources.csv + README.md；uploads/ 有上传时生成
 │   ├── processed/                 chunks.jsonl / ingest_stats.json / parse_samples.json / ocr_cache
@@ -67,7 +69,8 @@
 ├── logs/                          本地运行与验收产物（已 gitignore；仅保留有效日志、被引用基准 JSON 与最新验收结果）
 ├── huggingface_cache/             HuggingFace 缓存目录（供 docker-compose 挂载，默认空）
 ├── Dockerfile / docker-compose.yml / .dockerignore
-├── requirements.txt / requirements-ocr.txt   Python 依赖声明（精确锁版本）
+├── requirements.txt / requirements-ocr.txt   核心与 OCR Python 依赖声明（精确锁版本）
+├── requirements-agent.txt         可选 LangGraph 编排依赖（langchain-core / langgraph，不并入主线与 Docker）
 └── .env.example / .gitignore / README.md
 ```
 
@@ -83,10 +86,11 @@
 | Python | 3.11+（Docker 镜像为 3.11-slim；本机开发验证于 `D:/Anaconda3/python.exe` 3.14.6，torch 2.11.0+cu128，CUDA 可用） |
 | Python 依赖 | `requirements.txt` 已精确锁版本（fastapi、pydantic、chromadb、sentence-transformers、python-docx 等）；本机 GPU 环境安装后请确认 torch 仍为 CUDA 版，勿被 CPU 版覆盖 |
 | OCR / 视频抽帧 | `requirements-ocr.txt`（RapidOCR ONNX + onnxruntime + opencv + pillow） |
+| 可选 Agent 编排 | `requirements-agent.txt`（`langchain-core>=0.3,<1.0`、`langgraph>=0.2,<1.0`）；不安装时原功能与测试不受影响，`/agent/chat` 返回 503 |
 | 模型权重 | 默认使用 `models/bge-small-zh-v1.5` 与 `models/bge-reranker-base`；缺失时运行 `D:/Anaconda3/python.exe scripts/download_models.py`（ModelScope + 镜像源，直接落 `models/`） |
 | 前端构建 | Node.js + npm；`package-lock.json` 已锁定前端依赖。生产产物已提交在 `app/static/dist/`，不构建前端也能直接启动后端 |
 | LLM 服务 | 云端 OpenAI 兼容 API（如 DeepSeek）或本地 llama-server / Ollama（默认 `http://127.0.0.1:11434/v1`） |
-| Docker | Docker Engine / Docker Desktop（镜像内置 `torch==2.16.0+cpu` 与 RapidOCR，镜像约 3.5GB；当前 Docker 镜像尚未打入最新附件功能代码，见 §9） |
+| Docker | Docker Engine / Docker Desktop（镜像内置 `torch==2.16.0+cpu` 与 RapidOCR，镜像约 3.5GB；当前 Docker 镜像尚未打入最新附件功能代码，见 §10） |
 
 ## 4. 配置说明
 
@@ -113,6 +117,9 @@
 # 首次安装依赖
 D:/Anaconda3/python.exe -m pip install -r requirements.txt
 D:/Anaconda3/python.exe -m pip install -r requirements-ocr.txt
+
+# 可选：安装 LangGraph Agent 编排依赖（加 --no-cache-dir 避免在项目根目录生成 pip_cache/）
+D:/Anaconda3/python.exe -m pip install --no-cache-dir -r requirements-agent.txt
 
 # 首次配置环境变量（按需填入 LLM_API_KEY）
 cp .env.example .env
@@ -160,7 +167,7 @@ npm --prefix frontend run dev     # 可选：开发模式 127.0.0.1:5173，自�
 
 ```bash
 # 测试与验收
-D:/Anaconda3/python.exe -m pytest tests -q                      # 80 个后端单测（无需外部服务在线）
+D:/Anaconda3/python.exe -m pytest tests -q                      # 92 个后端单测（无需外部服务在线；含 12 个 LangGraph Agent 用例）
 npm --prefix frontend run test:unit                            # 5 个前端宽窄/附件边界单测
 npm --prefix frontend run build                                # 前端生产构建到 app/static/dist
 D:/Anaconda3/python.exe scripts/verify_composer_attachments.py # 16 项真实浏览器端到端验收（需 8000 与本地 LLM 在线）
@@ -172,6 +179,7 @@ D:/Anaconda3/python.exe scripts/calibrate_threshold.py         # 拒答阈值标
 D:/Anaconda3/python.exe scripts/run_eval.py --configs A,B,C,D  # 重跑主表 → docs/eval_report.md（自动备份旧报告至 data/eval/backups/）
 D:/Anaconda3/python.exe scripts/sample_faithfulness.py         # 30 条忠实度抽样；--merge-review 合并人工复核
 D:/Anaconda3/python.exe scripts/eval_refusal_judge.py --config C
+D:/Anaconda3/python.exe scripts/eval_agent_vs_rag.py --limit 100 --llm-provider local --resume  # 原 /chat vs Agent 全量对照（支持 --limit 小规模与断点续跑）
 D:/Anaconda3/python.exe scripts/ocr_accuracy.py                # 退化抽样 OCR 字符准确率
 D:/Anaconda3/python.exe scripts/run_benchmark.py --n 30        # /chat 压测（需服务在线）
 D:/Anaconda3/python.exe scripts/stats_logs.py                  # 统计 logs/requests.jsonl
@@ -202,6 +210,7 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项 Docker 
 | `DELETE /api/attachments/{id}` | 删除附件元数据、原文件、解析片段和预览；不存在返回 404（前端幂等处理） |
 | `GET /api/attachments/{id}/preview` | 获取图片缩略 PNG 或视频首帧 JPEG（无预览 404） |
 | `POST /chat` | `mode=stream`（SSE：`references→delta*→done/error`）或 `mode=json`；可选 `attachment_ids: string[]`（≤5） |
+| `POST /agent/chat` | 可选 LangGraph 问答入口（需 `requirements-agent.txt`）；参数复用 `ChatRequest`，JSON 返回 `ChatResponse` 超集（多 `steps`、`tool_calls`），`mode=stream` 返回同序 SSE 并在 `references/done` 附带 `steps/tool_calls` |
 | `POST /eval` | 按评测集跑 A/B/C/D 对照评测 |
 
 输入框关键约定：
@@ -212,9 +221,62 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项 Docker 
 - **错误码**：413 `ATTACHMENT_TOO_LARGE`；422 `ATTACHMENT_TYPE_UNSUPPORTED` / `ATTACHMENT_CORRUPT` / `ATTACHMENT_EMPTY` / `ATTACHMENT_FAILED`（或超量）；404 `ATTACHMENT_NOT_FOUND`；409 `ATTACHMENT_NOT_READY`（仍在处理）/ `ATTACHMENT_RETRY_CONFLICT`。所有错误统一为 `{"code","message","detail"}` 信封。
 - **宽窄调节**：窄/标准/宽映射 640/820/980px，限制在 `[640, 980]` 且受外层容器宽度约束（`App.vue` 的 `isNarrow` 是左侧栏 1100px 抽屉断点，与输入框无关，未改动）。
 
-## 8. Docker 部署说明
+## 8. Agent 编排（LangGraph，可选）
 
-### 8.1 标准部署（正常机器）
+### 8.1 定位与复用关系
+
+Agent 是叠加在自研 RAG 之上的**可选编排层**，不替换任何现有模块：入库、切分、OCR、Chroma、BM25、RRF、reranker 与默认 `/chat` 完全未改，`.env`、`requirements.txt` 与 `Dockerfile` 也未改。`requirements-agent.txt` 按需安装；未安装时后端照常启动，仅 `/agent/chat` 返回 `503 AGENT_DEPENDENCY_MISSING`。
+
+```
+POST /agent/chat  (app/api/agent.py)
+  └─ app/agent/graph.py (StateGraph: router → call_tools ⇄ [≤MAX_TOOL_ROUNDS=2 轮] → decide → generate / END)
+       ├─ app/agent/llm_adapter.py (RagChatModel: LLMClient ↔ BaseChatModel，传 tools、解析 tool_calls、回传 role=tool)
+       ├─ app/agent/tools.py       (只读 @tool: hybrid_retrieve / compare_articles → HybridRetriever.retrieve + build_context + refusal_signal)
+       ├─ 原始问题基准检索锚定 + 多 trace 轮询交织合并（知识库命中数 ≤ top_k）
+       ├─ app/attachment_store.py  (build_chat_hits，沿用附件校验与「附件不因库内阈值误拒」规则)
+       ├─ app/generation/refusal.py + judge.py (decide_refusal / refusal_response / get_default_judges)
+       └─ app/generation/llm.py    (LLMClient.generate / local_fallback_client / fallback_answer / sanitize_error)
+```
+
+两个只读工具：
+- `hybrid_retrieve(query, city=None, config="C", top_k=5)`：混合检索 + 重排，返回带页码出处的 JSON 片段、置信度与拒答信号。
+- `compare_articles(query_a, query_b, city=None, config="C")`：对两个子问题分别检索，返回 `a`/`b` 两组带出处的资料。
+
+调用示例：
+
+```bash
+# mode=json
+curl -X POST http://127.0.0.1:8000/agent/chat \
+  -H "Content-Type: application/json" \
+  -d '{"query":"闯红灯扣几分","mode":"json","config":"C"}'
+
+# mode=stream（SSE：references → delta → done，references/done 额外携带 steps 与 tool_calls）
+curl -N -X POST http://127.0.0.1:8000/agent/chat \
+  -H "Content-Type: application/json" \
+  -d '{"query":"闯红灯和超速记分有什么区别？","mode":"stream","config":"C"}'
+```
+
+- 循环与防爆上限：`MAX_TOOL_ROUNDS=2`、`MAX_TOOL_CALLS_PER_ROUND=3`，单轮模型工具 JSON 超长截断回包为合法 JSON；回传给路由模型的 `ToolMessage` 压缩至 ≤3400 字符防止撑爆 8192 上下文，完整原文保留在图的 `state.context` 供最终作答。
+- 工具失败策略：非法工具名、参数缺失或工具执行异常自动回退 `hybrid_retrieve` 并在 `steps` 与 `tool_calls[].status` 记录 `fallback`；但 `IndexNotReadyError` 等基础设施 `AppError` 会直接按原错误码上抛（如 503 `INDEX_NOT_READY`），绝不伪装成正常拒答。
+- 默认链路不变：前端仍调用 `/chat`；Agent 仅作为独立可选接口开放。对照结果见 `docs/eval_agent_vs_rag.md`（由 `scripts/eval_agent_vs_rag.py` 实测生成）。
+- **已完成的小规模实测（pilot n=6 分层子集、同环境成对）**：Recall@5 **0.90 → 1.00**（`multi_hop_001` 从 0.50 提升到 1.00），Recall@20 均为 1.0，判官与最终响应口径拒答准确率/误拒率均 **1.0 / 0.0** 持平，6/6 查询触发真实 `tool_calls`（另实测对比题可单轮并行 2 次工具调用）。全量 100 条尚未在当前共享 GPU 负载下执行，命令见下节与报告。
+
+### 8.2 与《LangChain_LangGraph接入说明书》的差异及兼容处理（实测依据）
+
+| 说明书条目 | 现状 / 冲突点 | 兼容处理方案 |
+|---|---|---|
+| 基线测试数「63 passed」 | 项目当前主线基线已是 **80 passed**（含附件改造） | 以 80 为真实基线，接入后为 **92 passed**（80 原有用例零改动全过 + 12 个 Agent 用例） |
+| 评测集路径 `data/eval/eval_set_v2.json` | 该文件不存在；v2 100 条实际存于 `data/eval/eval_set.json`（另有旧版 `eval_set_v1.json`） | 评测脚本默认读 `eval_set.json`；若显式传入不存在的 `eval_set_v2.json` 会自动回退并在报告中注明 |
+| §4.2 适配器只调 `chat_messages()` 且不传 `tools` | `chat_messages()` 只返回 `str` 且 payload 不含 `tools`，`bind_tools` 在 langchain-core 0.3 默认抛 `NotImplementedError`，照抄只会得到假 Agent | 保留 `chat_messages()` 原签名与 `str` 返回不变；`LLMClient` 新增 `chat_message()` 返回完整 message dict 并支持 `tools/tool_choice`；`RagChatModel` 覆写 `bind_tools`，完整映射 `assistant.tool_calls` 与 `ToolMessage` |
+| §4.4 路由节点 SystemMessage 含完整答案生成 `SYSTEM_PROMPT` | 真机实测（qwen3.5-9b）：完整 `SYSTEM_PROMPT` 让模型在「闯红灯扣几分」时凭记忆直接答「6分 [1]」而**不调用工具**，编造引用；换用精简路由提示词后 3/3 真实触发 `tool_calls` | 路由节点用专用 `ROUTER_SYSTEM_PROMPT`（职责限定只调工具、不直接作答）；最终 `generate` 节点仍严格复用原 `SYSTEM_PROMPT` 与 `llm.generate(query, context)` |
+| §4.4 工具异常回退 `hybrid_retrieve` | 若索引为空/未就绪（`IndexNotReadyError`）也回退并吞错，会在 LLM 在线时返回 200 拒答而非 503 | `except AppError: raise` 优先于通用异常回退，索引未就绪仍返回 503 错误信封 |
+| §4.4 多轮工具合并 trace | 跨查询直接比 `rerank_score` 或放宽 top_k 上限，会让改写子查询挤掉原问题核心法条、引发误拒（实测对比题从误拒变为正确作答） | 第 1 轮加入原问题基准检索锚定 trace；多 trace 用轮询交织合并、知识库命中上限固定为请求的 `top_k`（与 `/chat` 一致） |
+| §5.3 平均工具调用次数「>1.0 才算真 Agent」 | 单事项问题模型自主只调 1 次 `hybrid_retrieve` 也是真实工具调用；该均值受题型结构影响 | 保留该指标展示，同时在报告补充「触发工具调用的查询占比」与逐题工具记录，不用均值硬判真假 |
+| §6.2 `git push origin main` 与 100 条全量对照 | 当前云端 DeepSeek 实测返回 **402 余额不足**；本地 `llama-server` 全量占约 5.4GB 显存，而 4060（8GB）正被用户无人机检测任务占用约 3.7–5.8GB | 不擅自覆盖运行配置，先在低显存 `-ngl 12` 部分卸载下完成真实 3 类问题与对比题冒烟；全量 100 条提供可断点续跑脚本，在 GPU 空闲或云端充值后执行 |
+
+## 9. Docker 部署说明
+
+### 9.1 标准部署（正常机器）
 
 ```bash
 PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ docker compose build app
@@ -223,7 +285,7 @@ docker compose ps                       # 等待 healthy
 curl -s http://127.0.0.1:8001/health
 ```
 
-### 8.2 本机无挂载部署（virtiofs bind mount 异常时）
+### 9.2 本机无挂载部署（virtiofs bind mount 异常时）
 
 本机 Docker Desktop 迁移 `vm-data` 后 virtiofs bind mount 报 `Invalid argument`（纯 ASCII 路径同样失败），改用 `docker cp` 灌数据：
 
@@ -236,17 +298,17 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 
 **数据持久化差异**：compose 用 bind mount 实时共享宿主 `data/`；nobind 下 `/app/data` 在容器可写层，`--recreate` 会丢弃运行期新上传文件，重建前加 `--save-uploads` 可回拷到 `data/backup_docker_uploads_<时间戳>/`（属临时恢复备份，恢复完成后可自行清理），并把文件放回 `data/raw/uploads` 后才能随下一次重建进入索引。验收脚本加 `--cleanup` 会自动重建容器恢复 1396 干净态。
 
-### 8.3 可复现性要点
+### 9.3 可复现性要点
 
 - 基础镜像 `python:3.11-slim`；分层安装 CPU 版 `torch==2.16.0+cpu` → `requirements-ocr.txt` → `requirements.txt`（避免 PyPI Linux torch 默认拉取 CUDA 依赖）。
 - `.dockerignore` 排除 `models/`、`data/`、`.env`、`frontend/`、`docs/`、`tests/` 与缓存日志，构建上下文保持精简。
 - 可选 `ollama` 服务位于 `local-llm` profile，默认不启动；`ollama:latest` 不保证跨时间可复现，正式启用前请固定 tag。
 - 镜像内默认 CPU torch；若要容器内跑 GPU 重排/编码需自行改为 GPU 版 PyTorch 并配置 NVIDIA Container Toolkit。
 
-## 9. 注意事项、已知限制与待确认项
+## 10. 注意事项、已知限制与待确认项
 
 1. **主表口径**：当前 A/B/C/D 主表为 `local/qwen3.5-9b` GPU 口径；云端 DeepSeek 已实测问答/判官/401 回退链路，但未按云端重跑主表（费用与口径不同）。旧 558 块纯阈值基线见 `docs/eval_report.md` §6，不可与当前主表直接混比。
-2. **Docker 镜像版本滞后**：本次输入框附件、宽窄调节与多模态链路已在宿主机 `app/` 和 `app/static/dist/` 生效并通过测试，但现有本地 Docker 镜像 `rag-app:latest` 仍是此前构建的代码；需在正常网络下重新 `docker compose build` 或 `docker_run_nobind.py --recreate --build` 后才会包含新功能。Dockerfile 官方 PyTorch CPU 源此前下载超时，正式冷构建待网络恢复复验。
+2. **Docker 镜像版本滞后**：本次输入框附件、宽窄调节、多模态链路与可选 LangGraph Agent 已在宿主机生效并通过测试，但现有本地 Docker 镜像 `rag-app:latest` 仍是此前构建的代码（且按说明书要求 `Dockerfile` 未加入 Agent 依赖，如需容器内启用 Agent 需自行在容器内安装 `requirements-agent.txt`）；需在正常网络下重新 `docker compose build` 或 `docker_run_nobind.py --recreate --build` 后才会包含新功能。Dockerfile 官方 PyTorch CPU 源此前下载超时，正式冷构建待网络恢复复验。
 3. **长尾坏例与人工复核**：C 配置剩余 2 条多跳坏例（`multi_hop_004` 第二跳未进 top20、`multi_hop_008` 判官误拦）；忠实度判官与生成器同用 `qwen3.5-9b`，30 条人工复核列仍留「待人工核对」。
 4. **样本与并发限制**：3 份扫描件为官方文本 PDF 退化生成的模拟件，OCR 97.80% 不代表真实拍照/印章质量；4 并发在重排处串行；音视频理解依赖 OCR/元数据，非原生视频音频大模型。
 5. **密钥与外部文件**：
@@ -255,7 +317,7 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
    - `.idea/` 为本机 IDE 配置（已 gitignore），按个人使用习惯保留。
 6. **Docker Desktop GUI**：本机 Docker Desktop 29.x 在混合显卡（AMD 核显 + NVIDIA 独显）上 Electron GPU 进程崩溃弹窗，引擎与容器本身正常；可继续用命令行操作，或降级到 4.61.0。虚拟磁盘放在 `D:\Docker\vm-data`（勿放入安装目录 `D:\Docker\Docker`）。
 
-## 10. 文档索引
+## 11. 文档索引
 
 - `docs/RAG项目方案书_车辆交管文档知识库.md`：总体方案书
 - `docs/项目执行方案.md`：实施计划与阶段拆解
@@ -264,3 +326,5 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - `docs/eval_report_section6.md`：供 `scripts/run_eval.py` 读取并拼接进报告 §6 的独立片段源文件（**勿删或随意改名**，非重复报告）
 - `docs/faithfulness_sample30.md`：30 条忠实度分层抽样核对表
 - `docs/blockers.md`：当前状态快照、已解决项与遗留问题
+- `docs/LangChain_LangGraph接入说明书.md`：LangGraph 接入原始需求说明（差异与兼容处理见本 README §8.2）
+- `docs/eval_agent_vs_rag.md`：原 `/chat` 与 LangGraph `/agent/chat` 实测对照报告（`scripts/eval_agent_vs_rag.py` 生成）

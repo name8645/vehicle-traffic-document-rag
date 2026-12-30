@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from app.api import attachments as attachments_api, chat, eval as eval_api, health, ingest, llm, ui
+from app.api import agent as agent_api, attachments as attachments_api, chat, eval as eval_api, health, ingest, llm, ui
 from app.config import get_settings
 from app.errors import register_exception_handlers
 from app.logging_utils import setup_logging
@@ -39,6 +39,7 @@ app.include_router(eval_api.router)
 app.include_router(ui.router)
 app.include_router(llm.router)
 app.include_router(attachments_api.router)
+app.include_router(agent_api.router)
 if (DIST_DIR / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="assets")
 

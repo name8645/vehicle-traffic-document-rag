@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "date": "2026-12-30 09:31:47",
+    "python": "D:\\Anaconda3\\python.exe",
+    "python_version": "3.14.6",
+    "llm_provider": "local",
+    "llm_model": "qwen3.5-9b",
+    "llm_base_url": "http://127.0.0.1:11434/v1",
+    "prompt_version": "v1.1",
+    "config": "C",
+    "top_k": 5,
+    "use_rewrite": false,
+    "max_tool_rounds": 2,
+    "eval_set": "data/eval/eval_set.json",
+    "total_pool_size": 100,
+    "evaluated_n": 6,
+    "is_full_100": false,
+    "wall_minutes": 13.3,
+    "note": "本机 4060 部分层卸载(-ngl 12)运行 qwen3.5-9b；运行期间用户无人机检测任务(PID 9172)占用 GPU（利用率约 97%，显存约 3.7GB），因此端到端延迟显著高于独占全量 GPU 历史基线；DeepSeek 云端账户实测返回 402 余额不足不可用。本次为 6 条分层 pilot，全量 100 条需在 GPU 空闲或云端充值后用 --resume 续跑。",
+    "eval_set_note": ""
+  },
+  "baseline": {
+    "n": 6,
+    "n_answer": 5,
+    "n_refuse": 1,
+    "recall_at_5": 0.9,
+    "recall_at_20": 1.0,
+    "refusal_accuracy_decide": 1.0,
+    "false_refusal_rate_decide": 0.0,
+    "refusal_accuracy_final": 1.0,
+    "false_refusal_rate_final": 0.0,
+    "avg_latency_s": 44.99,
+    "p50_latency_s": 46.07,
+    "p95_latency_s": 65.07
+  },
+  "agent": {
+    "n": 6,
+    "n_answer": 5,
+    "n_refuse": 1,
+    "recall_at_5": 1.0,
+    "recall_at_20": 1.0,
+    "refusal_accuracy_decide": 1.0,
+    "false_refusal_rate_decide": 0.0,
+    "refusal_accuracy_final": 1.0,
+    "false_refusal_rate_final": 0.0,
+    "avg_latency_s": 86.55,
+    "p50_latency_s": 95.62,
+    "p95_latency_s": 123.75,
+    "avg_tool_calls": 1.0,
+    "queries_with_tool_calls_ratio": 1.0,
+    "tool_name_counts": {
+      "hybrid_retrieve": 6
+    }
+  },
+  "spec_reference": {
+    "recall_at_5": 0.9398,
+    "recall_at_20": 0.988,
+    "refusal_accuracy": 1.0,
+    "false_refusal_rate": 0.012,
+    "source": "docs/eval_report.md 配置 C（2026-12-29 全量 GPU、100 条 v2、提示词 v1.1、生成前判官口径）"
+  },
+  "records": [
+    {
+      "id": "colloquial_001",
+      "type": "colloquial",
+      "question": "闯红灯扣几分",
+      "should_refuse": false,
+      "baseline_r5": 1.0,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": false,
+      "baseline_refused": false,
+      "baseline_latency_ms": 40918.72,
+      "baseline_wall_ms": 40921.9,
+      "baseline_answer": "根据【资料】中《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第十条规定，驾驶机动车不按交通信号灯指示通行的（即闯红灯），一次记 6 分 [1]。\n\n限制条件：\n- 该行为属于“机动车驾驶人有下列交通违法行为之一”的情形，适用一次记 6 分的分值标准 [1]。",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": false,
+      "agent_refused": false,
+      "agent_latency_ms": 34326.12,
+      "agent_wall_ms": 34326.12,
+      "agent_tool_calls": [
+        {
+          "id": "rGoZzH1ywmappm0kSiv0LMf7HQbzrUBV",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "闯红灯扣几分",
+            "top_k": 5
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:拒答检查通过，进入生成",
+        "generate:完成（llm）"
+      ],
+      "agent_answer": "根据【资料】中《道路交通安全违法行为记分管理办法（公安部令第 163 号）》第十条规定，驾驶机动车不按交通信号灯指示通行的（即闯红灯），一次记 6 分 [1]。\n\n限制条件：\n- 该行为属于“机动车驾驶人有下列交通违法行为之一”的情形，适用一次记 6 分的分值标准 [1]。"
+    },
+    {
+      "id": "multi_hop_001",
+      "type": "multi_hop",
+      "question": "记分周期多长、满分多少分？一个记分周期内累积记分满12分后应当参加多长时间的学习？",
+      "should_refuse": false,
+      "baseline_r5": 0.5,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": false,
+      "baseline_refused": false,
+      "baseline_latency_ms": 64125.7,
+      "baseline_wall_ms": 64132.18,
+      "baseline_answer": "**主结论：**\n1. 记分周期为 12 个月，满分为 12 分 [2]。\n2. 机动车驾驶人在一个记分周期内累积记分满 12 分的，应当参加为期七天的道路交通安全法律、法规和相关知识学习 [1]。\n3. 其中，大型客车、重型牵引挂车、城市公交车、中型客车、大型货车驾驶人应当参加为期三十天的道路交通安全法律、法规和相关知识学习 [1]。\n\n**限制条件：**\n1. 机动车驾驶人在一个记分周期内参加满分教育的次数每增加一次或者累积记分每增加 12 分，学习时间增加七天（小型汽车等）或增加三十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车），每次满分学习的天数最多六十天（小型汽车等）或一百二十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车） [1]。\n2. 若机动车驾驶证未被依法扣留或者收到满分教育通知书后三十日内拒不参加公安机关交通管理部门通知的满分学习、考试的，由公安机关交通管理部门公告其机动车驾驶证停止使用 [4]。\n3. 考试不合格的，十日后预约重新考试 [5]。",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": false,
+      "agent_refused": false,
+      "agent_latency_ms": 123753.02,
+      "agent_wall_ms": 123753.02,
+      "agent_tool_calls": [
+        {
+          "id": "iS9dbctOGfTmhruZHrJLeg0ZE52gfUFk",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "记分周期 满分 12分 学习时长",
+            "top_k": 5
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:拒答检查通过，进入生成",
+        "generate:完成（llm）"
+      ],
+      "agent_answer": "**主结论：**\n1. 记分周期为十二个月，满分为 12 分 [3]。\n2. 机动车驾驶人在一个记分周期内累积记分满 12 分的，应当参加为期七天的道路交通安全法律、法规和相关知识学习 [1]。\n3. 其中，大型客车、重型牵引挂车、城市公交车、中型客车、大型货车驾驶人应当参加为期三十天的道路交通安全法律、法规和相关知识学习 [1]。\n\n**限制条件：**\n1. 机动车驾驶人在一个记分周期内参加满分教育的次数每增加一次或者累积记分每增加 12 分，学习时间增加七天（小型汽车等）或增加三十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车），每次满分学习的天数最多六十天（小型汽车等）或最多一百二十天（大型客车、重型牵引挂车、城市公交车、中型客车、大型货车） [1]。\n2. 机动车驾驶人在一个记分周期内累积记分满 12 分，机动车驾驶证未被依法扣留或者收到满分教育通知书后三十日内拒不参加公安机关交通管理部门通知的满分学习、考试的，由公安机关交通管理部门公告其机动车驾驶证停止使用 [5]。"
+    },
+    {
+      "id": "refuse_001",
+      "type": "refuse",
+      "question": "深圳市电动自行车登记上牌需要哪些材料？",
+      "should_refuse": true,
+      "baseline_r5": 1.0,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": true,
+      "baseline_refused": true,
+      "baseline_latency_ms": 18529.26,
+      "baseline_wall_ms": 18531.51,
+      "baseline_answer": "资料中未找到相关内容。",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": true,
+      "agent_refused": true,
+      "agent_latency_ms": 115754.72,
+      "agent_wall_ms": 115754.72,
+      "agent_tool_calls": [
+        {
+          "id": "Nj9tu6SD4a5dKF1UjkAa9fyskYt3s1FE",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "深圳市电动自行车登记上牌所需材料",
+            "city": "深圳市",
+            "top_k": 5
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:阈值/判官判定无依据，直接拒答"
+      ],
+      "agent_answer": "资料中未找到相关内容。"
+    },
+    {
+      "id": "scan_001",
+      "type": "scan",
+      "question": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起多少日内提出书面复核申请？",
+      "should_refuse": false,
+      "baseline_r5": 1.0,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": false,
+      "baseline_refused": false,
+      "baseline_latency_ms": 35226.2,
+      "baseline_wall_ms": 35228.22,
+      "baseline_answer": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起三日内提出书面复核申请 [1]。\n\n限制条件：\n- 当事人逾期提交复核申请的，不予受理，并书面通知申请人 [1]。\n- 复核申请应当载明复核请求及其理由和主要证据 [1]。\n- 同一事故的复核以一次为限 [1]。",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": false,
+      "agent_refused": false,
+      "agent_latency_ms": 65690.85,
+      "agent_wall_ms": 65690.85,
+      "agent_tool_calls": [
+        {
+          "id": "nLsntsyoNIfNBW3lFjv3HYTCUeXzYqM3",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "当事人对道路交通事故认定有异议 复核申请 期限 日",
+            "top_k": 5
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:拒答检查通过，进入生成",
+        "generate:完成（llm）"
+      ],
+      "agent_answer": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起三日内提出书面复核申请 [1]。\n\n限制条件：\n- 当事人逾期提交复核申请的，不予受理，并书面通知申请人 [1]。\n- 复核申请应当载明复核请求及其理由和主要证据 [1]。\n- 同一事故的复核以一次为限 [1]。"
+    },
+    {
+      "id": "single_hop_001",
+      "type": "single_hop",
+      "question": "机动车驾驶证有效期分为哪几种？",
+      "should_refuse": false,
+      "baseline_r5": 1.0,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": false,
+      "baseline_refused": false,
+      "baseline_latency_ms": 65070.62,
+      "baseline_wall_ms": 65072.73,
+      "baseline_answer": "机动车驾驶证有效期分为六年、十年和长期 [1]。\n\n限制条件：\n- 申请小型汽车、小型自动挡汽车、残疾人专用小型自动挡载客汽车、轻便摩托车准驾车型的，在 18 周岁以上 [1]。\n- 机动车驾驶人在机动车驾驶证的六年有效期内，每个记分周期均未记满 12 分的，换发十年有效期的机动车驾驶证；在机动车驾驶证的十年有效期内，每个记分周期均未记满 12 分的，换发长期有效的机动车驾驶证 [2]。\n- 机动车驾驶人在机动车驾驶证的 6 年有效期内，每个记分周期均未达到 12 分的，换发 10 年有效期的机动车驾驶证；在机动车驾驶证的 10 年有效期内，每个记分周期均未达到 12 分的，换发长期有效的机动车驾驶证 [3]。\n- 机动车驾驶证的有效期为 6 年，本条例另有规定的除外 [4]。",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": false,
+      "agent_refused": false,
+      "agent_latency_ms": 95615.17,
+      "agent_wall_ms": 95615.17,
+      "agent_tool_calls": [
+        {
+          "id": "nRh56WnQEVFYVd2NQanEHkePk4H1kelU",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "机动车驾驶证有效期分类"
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:拒答检查通过，进入生成",
+        "generate:完成（llm）"
+      ],
+      "agent_answer": "机动车驾驶证有效期分为六年、十年和长期 [1]。\n\n限制条件：\n- 申请小型汽车、小型自动挡汽车、残疾人专用小型自动挡载客汽车、轻便摩托车准驾车型的，在 18 周岁以上 [1]。\n- 机动车驾驶人在机动车驾驶证的六年有效期内，每个记分周期均未记满 12 分的，换发十年有效期的机动车驾驶证；在机动车驾驶证的十年有效期内，每个记分周期均未记满 12 分的，换发长期有效的机动车驾驶证 [2]。\n- 机动车驾驶人在机动车驾驶证的 6 年有效期内，每个记分周期均未达到 12 分的，换发 10 年有效期的机动车驾驶证；在机动车驾驶证的 10 年有效期内，每个记分周期均未达到 12 分的，换发长期有效的机动车驾驶证 [3]。\n- 机动车驾驶证的有效期为 6 年，本条例另有规定的除外 [4]。"
+    },
+    {
+      "id": "table_001",
+      "type": "table",
+      "question": "北京市准驾车型及代号表中，代号 A1 对应的准驾车型和准驾车辆是什么？",
+      "should_refuse": false,
+      "baseline_r5": 1.0,
+      "baseline_r20": 1.0,
+      "baseline_decision_refused": false,
+      "baseline_refused": false,
+      "baseline_latency_ms": 46071.97,
+      "baseline_wall_ms": 46074.4,
+      "baseline_answer": "根据【资料】[1] 中《准驾车型及代号》表格内容：\n\n*   **准驾车型**：大型客车\n*   **准驾车辆**：大型载客汽车\n*   **准予驾驶的其他准驾车型**：A3、B1、B2、C1、C2、C3、C4、M [1]",
+      "agent_r5": 1.0,
+      "agent_r20": 1.0,
+      "agent_decision_refused": false,
+      "agent_refused": false,
+      "agent_latency_ms": 84141.48,
+      "agent_wall_ms": 84141.48,
+      "agent_tool_calls": [
+        {
+          "id": "RnGuf57aWXijfJ36IEr2NCkbO3yzPie0",
+          "name": "hybrid_retrieve",
+          "args": {
+            "query": "北京市 准驾车型及代号表 A1 准驾车型 准驾车辆",
+            "city": "北京",
+            "top_k": 5
+          },
+          "round": 1,
+          "status": "ok",
+          "ok": true
+        }
+      ],
+      "agent_steps": [
+        "router:初始化工具路由上下文",
+        "call_tools:原始问题基准检索锚定完成",
+        "call_tools:第1轮执行 hybrid_retrieve",
+        "call_tools:第2轮模型未再请求工具，结束工具循环",
+        "decide:拒答检查通过，进入生成",
+        "generate:完成（llm）"
+      ],
+      "agent_answer": "代号 A1 对应的准驾车型是大型客车，准驾车辆是大型载客汽车 [1]。"
+    }
+  ]
+}

@@ -195,10 +195,15 @@ class LLMClient:
             data = resp.json()
             return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
 
-    def chat_messages(
-        self, messages: list[dict[str, str]], temperature: float = 0.0, max_tokens: int | None = None
-    ) -> str:
-        """通用非流式对话（供拒答判官与忠实度判官复用）。"""
+    def chat_message(
+        self,
+        messages: list[dict],
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        tools: list[dict] | None = None,
+        tool_choice: str | dict | None = None,
+    ) -> dict:
+        """通用非流式对话并返回 OpenAI message 字典（供 LangGraph 工具调用复用同一密钥/端点/重试）。"""
         if not self.available:
             raise RuntimeError("LLM_API_KEY 未配置")
         payload: dict = {
@@ -209,6 +214,10 @@ class LLMClient:
         }
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
+        if tools:
+            payload["tools"] = tools
+        if tool_choice is not None:
+            payload["tool_choice"] = tool_choice
         key = self.settings.llm_api_key
         with httpx.Client(timeout=self.settings.llm_timeout) as client:
             resp = _post_with_retry(client, self._endpoint(), self._headers(), payload)
@@ -217,7 +226,18 @@ class LLMClient:
                     sanitize_error(f"LLM HTTP {resp.status_code}: {resp.text[:200]}", key)
                 )
             data = resp.json()
-            return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            choices = data.get("choices") or []
+            message = (choices[0] or {}).get("message") if choices else None
+            if not isinstance(message, dict):
+                raise RuntimeError(f"LLM 返回缺少 choices[0].message：{str(data)[:200]}")
+            return message
+
+    def chat_messages(
+        self, messages: list[dict[str, str]], temperature: float = 0.0, max_tokens: int | None = None
+    ) -> str:
+        """通用非流式对话（供拒答判官与忠实度判官复用），保持原有 str 返回契约不变。"""
+        message = self.chat_message(messages, temperature=temperature, max_tokens=max_tokens)
+        return message.get("content") or ""
 
     def stream(self, query: str, context: str) -> Iterator[str]:
         if not self.available:
