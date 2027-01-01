@@ -140,7 +140,7 @@ def test_ocr_layout_keeps_bbox_and_image_quality(tmp_path: Path, monkeypatch):
         def __exit__(self, *args):
             return False
 
-    monkeypatch.setattr("app.vision.image_quality.Image.open", lambda _p: _HugeImage())
+    monkeypatch.setattr(Image, "open", lambda _p: _HugeImage())
     bomb = check_image_quality(tmp_path / "bomb.png")
     assert bomb.quality_gate == "fail" and "像素炸弹" in "".join(bomb.reasons)
 
