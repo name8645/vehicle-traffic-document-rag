@@ -23,7 +23,7 @@
 | 输入框能力 | 随问题附带四类附件（单次 ≤5 个）；知识库入库上传（PDF/HTML/图片 ≤30MB）内置在输入框；输入框宽窄三档 640 / 820 / 980px |
 | 评测集 | v2 共 100 条：冻结 v1 核心 75 条 + 25 条短口语（含 2 条库外拒答），锚点全部命中 |
 | 主表（1396 块 + v2 + 提示词 v1.1 + 判官 + 忠实度判官，local GPU 口径） | Recall@5 A 0.8253 / B 0.8614 / **C 0.9398 / D 0.9398**；拒答准确率四配置均 1.0000；误拒率 A 0.0964 / B 0.0602 / **C/D 0.0120**；忠实度 0.95 / 0.90 / **C/D 1.0000**；C/D 短口语 R@5 0.9783、误拒 0.0000 |
-| 测试与验收 | 后端 `pytest` **155 passed**（21 个测试文件，含 MS0–MS5 新增回归；50s）；前端 Node 单测 **5 passed**、生产构建成功（vendor 分包后主包 58 kB，`vendor-element` 951 kB 仍有体积告警）；Playwright 浏览器端到端验收 **16/16 PASS**；故障注入 **6/6**；安全对抗 **34/34**；三大演示场景连续 **3/3** 轮全 PASS；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（历史实测，2027-01-01 本轮 Docker 服务未运行未重跑） |
+| 测试与验收 | 后端 `pytest` **155 passed**（22 个测试文件，含 MS0–MS5 新增回归；约 54s）；前端 Node 单测 **5 passed**、生产构建成功（vendor 分包后主包 58 kB，`vendor-element` 951 kB 仍有体积告警）；Playwright 浏览器端到端验收 **16/16 PASS**；故障注入 **6/6**；安全对抗 **34/34**；三大演示场景连续 **3/3** 轮全 PASS；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（2027-01-01 重建镜像后复验，含 MS5 代码，另本地模型档补测 6/6） |
 | 视觉/Agent 能力 | VLM 网关与显存互斥调度、OCR bbox/质量门禁、视频事件驱动采样、16 工具注册中心与 PEV 规划-执行-验证、L2 审批/断点恢复、会话记忆；VQA/mAP/CER/Agent TCR 真机指标待模型权重与全量评测（见 `docs/测试与消融总报告.md` §8） |
 
 两条主线：
@@ -64,7 +64,7 @@
 │   │   ├── composerWidth.js       输入框窄/标准/宽 640/820/980px 映射与 [640, 980] 边界约束
 │   │   └── components/            ChatPanel.vue（输入框与消息流）、AttachmentComposer.vue（框内附件/入库）、KnowledgePanel.vue（库内文档清单）
 │   └── tests/                     Node 内置 test runner 前端边界单测
-├── tests/                         pytest 测试目录（21 个测试文件，155 个用例，含 MS0–MS5 回归与 test_agent.py）
+├── tests/                         pytest 测试目录（22 个测试文件，155 个用例，含 MS0–MS5 回归与 test_agent.py）
 ├── scripts/                       入库、下载权重（download_models.py / download_models_v2.py）、造题、评测、压测、统计、GPU/视觉启动、Docker 部署/验收、eval_agent_vs_rag.py、benchmarks 生成与校验、chaos_drill、security_eval、security_scan、run_eval_platform、check_regression、run_demo_scenarios、export_platform_input、migrate_keys_to_env 等
 ├── examples/demo_assets/          三大演示场景的合成合规素材（50 页 PDF、横幅图、瞬态事件视频，由 run_demo_scenarios.py --generate-assets 生成）
 ├── data/
@@ -259,7 +259,7 @@ Agent 是叠加在自研 RAG 之上的**编排层**，不替换任何现有模�
 POST /agent/chat  (app/api/agent.py)
   └─ app/agent/graph.py (StateGraph: router → call_tools ⇄ [≤MAX_TOOL_ROUNDS=2 轮] → decide → generate / END)
        ├─ app/agent/llm_adapter.py (RagChatModel: LLMClient ↔ BaseChatModel，传 tools、解析 tool_calls、回传 role=tool)
-       ├─ app/agent/tools.py       (只读 @tool: hybrid_retrieve / compare_articles → HybridRetriever.retrieve + build_context + refusal_signal)
+       ├─ app/agent/tools/legacy.py (只读 @tool: hybrid_retrieve / compare_articles → HybridRetriever.retrieve + build_context + refusal_signal；由 tools/__init__.py 统一导出)
        ├─ 原始问题基准检索锚定 + 多 trace 轮询交织合并（知识库命中数 ≤ top_k）
        ├─ app/attachment_store.py  (build_chat_hits，沿用附件校验与「附件不因库内阈值误拒」规则)
        ├─ app/generation/refusal.py + judge.py (decide_refusal / refusal_response / get_default_judges)
@@ -336,12 +336,11 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 ## 10. 注意事项、已知限制与待确认项
 
 1. **主表口径**：当前 A/B/C/D 主表为 `local/qwen3.5-9b` GPU 口径；云端 DeepSeek 已实测问答/判官/401 回退链路，但未按云端重跑主表（费用与口径不同）。旧 558 块纯阈值基线见 `docs/eval_report.md` §6，不可与当前主表直接混比。
-2. **Docker 构建状态**：`Dockerfile` 已改为复制 `requirements-agent.txt` 与 `eval_platform/`，`docker-compose.yml` 增加 `gpu` profile 与可选 `.env`（`required: false`），GPU profile 容器映射 8002。**2027-01-01 收口时本机 Docker Desktop 服务未运行且会话内无法启动，本轮未重新构建/跑容器验收**；历史 `docker_acceptance.py --cleanup` 18/18 通过基于旧镜像。需在 Docker 可用后执行 `scripts/docker_run_nobind.py --recreate` 与 `scripts/docker_acceptance.py --cleanup` 复验。
+2. **Docker 构建与验收状态**：`Dockerfile` 已复制 `requirements-agent.txt` 与 `eval_platform/`，`docker-compose.yml` 含 `gpu` profile（8002）与可选 `.env`（`required: false`）。2027-01-01 已重建 `rag-app:latest` 并完成复验：`scripts/docker_run_nobind.py --recreate` + `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（云端 DeepSeek 档全过，含 OCR 上传 1396→1397、错误 key 回退本地、日志 0 报错、cleanup 恢复 1396 干净态）。注意：默认 pypi.org 易超时，构建请带 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/`；Docker 虚拟磁盘写满会让容器内 Chroma 报 SQLite `code 13`（`/health` 出现 `vector=0`），可用 `docker volume prune -f` 回收匿名卷。
 3. **长尾坏例与人工复核**：C 配置剩余 2 条多跳坏例（`multi_hop_004` 第二跳未进 top20、`multi_hop_008` 判官误拦）；忠实度判官与生成器同用 `qwen3.5-9b`，30 条人工复核列仍留「待人工核对」。
 4. **样本与并发限制**：3 份扫描件为官方文本 PDF 退化生成的模拟件，OCR 97.80% 不代表真实拍照/印章质量；4 并发在重排处串行；音视频理解依赖 OCR/元数据，非原生视频音频大模型。
 5. **密钥与外部文件**：
    - 密钥优先从环境变量 / gitignored `.env` 读取（`API_LLM_API_KEY`、`DEEPSEEK_API_KEY`、`LOCAL_LLM_API_KEY`），来自环境变量的密钥不落盘到 `data/runtime/llm_config.json`；历史明文 key 可用 `D:/Anaconda3/python.exe scripts/migrate_keys_to_env.py` 一键迁移到 `.env`，再用 `D:/Anaconda3/python.exe scripts/security_scan.py` 做 `gitleaks` / `pip-audit`（未安装时自动降级为内置明文扫描）基线核查；勿提交或外发 `.env` 与运行配置。
-   - **待确认保留文件**：`logs/settings-store.backup.json` 是此前排查 Docker Desktop GUI 崩溃时备份的**外部 Docker Desktop 设置**（非本项目运行产物，已保留未删）。确认不再需要回滚 Docker Desktop 设置后，可手动删除该文件。
    - `.idea/` 为本机 IDE 配置（已 gitignore），按个人使用习惯保留。
 6. **Docker Desktop GUI**：本机 Docker Desktop 29.x 在混合显卡（AMD 核显 + NVIDIA 独显）上 Electron GPU 进程崩溃弹窗，引擎与容器本身正常；可继续用命令行操作，或降级到 4.61.0。虚拟磁盘放在 `D:\Docker\vm-data`（勿放入安装目录 `D:\Docker\Docker`）。
 
@@ -358,7 +357,7 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - **PEV Agent（MS3）**：`POST /runs` 触发 `planner → executor → verifier`；16 个工具经 `app/agent/tools/registry.py`（JSON Schema、循环熔断、幂等缓存、L2 审批）；`approve` 恢复执行，`trace` 回放；`/sessions` 与会话记忆提供多轮指代。
 - **评测与安全（MS4）**：`eval_platform/` 四维指标 + 门禁 + 坏例；`scripts/chaos_drill.py`（6 类故障）、`scripts/security_eval.py`（34 条对抗）、`scripts/security_scan.py`；`.github/workflows/pr-gate.yml`（无 GPU 回放基线门禁）与 `nightly-gpu-gate.yml`（夜间真机）；`data/eval/benchmarks/` 四套视觉基准 + 180 条 Agent 任务集，`scripts/validate_datasets.py` 校验。
 - **交付与作品集（MS5）**：`MODEL_CARD.md`、`docs/架构设计说明书_v2.md`、`docs/Agent工具与权限规范.md`、`docs/视觉评测数据集卡.md`、`docs/显存调度与运维手册.md`、`docs/测试与消融总报告.md`、`docs/求职作品集_项目亮点与指标速查.md`、`docs/面试自测20问.md`；演示场景脚本与运维手册见 §6 常用命令。
-- **未实测项**（不得写入简历数字）：VQA 准确率、YOLO mAP、ASR CER、表格 TEDS、Agent 180 条 TCR，以及 Docker 复验；完整清单见 `docs/测试与消融总报告.md` §8。
+- **未实测项**（不得写入简历数字）：VQA 准确率、YOLO mAP、ASR CER、表格 TEDS、Agent 180 条 TCR；完整清单见 `docs/测试与消融总报告.md` §8。
 
 ## 11. 文档索引
 
@@ -380,3 +379,11 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - `docs/测试与消融总报告.md`：MS0–MS5 实测结果、消融、安全/故障演练与未实测清单
 - `docs/求职作品集_项目亮点与指标速查.md`、`docs/面试自测20问.md`：求职封装材料
 - `MODEL_CARD.md`：模型资产卡（用途、显存、SHA256 基线、已知失败场景）
+
+## 12. 变更记录（最近）
+
+- **2027-01-01 清理与文档同步**：删除被包遮蔽的重复旧文件 `app/agent/tools.py`（已由 `app/agent/tools/` 包 + `legacy.py` 取代）、过期复核快照 `data/eval/faithfulness_human_review_v1_prompt10.json`、非项目文件 `logs/settings-store.backup.json`；README 对齐 Docker 验收现状、测试文件数与目录结构。
+- **2027-01-01 Docker 复验**：修正 `scripts/docker_acceptance.py` 拒答断言（拒答时 `citations=[]`），重建 `rag-app:latest` 后 `docker_run_nobind.py --recreate` + `docker_acceptance.py --cleanup` 18/18 通过。
+- **2027-01-01 MS5 收口（`24c3671`）**：Docker 打包（agent 依赖 + `eval_platform/` + `gpu` profile）、视觉基准与 180 条 Agent 任务集、`MODEL_CARD.md`、文档包与作品集。
+- **2027-01-01 MS1–MS4**：视觉证据链与会话记忆（`app/vision/`、`app/evidence/`）、视觉工具箱与事件驱动视频采样、PEV 规划-执行-验证与 16 工具注册中心（`/runs`）、统一评测平台（`eval_platform/`）+ 故障注入/安全对抗 + 双层 CI。
+- **2026-12-29 MS0 与 LangGraph**：`/api/v1` 与统一错误信封、拒答空引用、附件归属隔离、引用 `matched_quote`、配置 D 弃用；`langgraph` `/agent/chat` 可选编排接入。
