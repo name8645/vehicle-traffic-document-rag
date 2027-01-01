@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 
-from app.api import agent as agent_api, attachments as attachments_api, chat, eval as eval_api, health, ingest, llm, sessions, ui
+from app.api import agent as agent_api, attachments as attachments_api, chat, eval as eval_api, health, ingest, llm, runs, sessions, ui
 from app.config import get_settings
 from app.errors import register_exception_handlers
 from app.logging_utils import setup_logging
@@ -67,6 +67,7 @@ for _router, _strip in (
     (attachments_api.router, "/api"),
     (agent_api.router, ""),
     (sessions.router, ""),
+    (runs.router, ""),
 ):
     app.include_router(_router)
     _mount_v1(_router, _strip)

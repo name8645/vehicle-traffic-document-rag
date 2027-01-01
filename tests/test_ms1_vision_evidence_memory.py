@@ -91,7 +91,9 @@ def test_vlm_client_local_and_api(monkeypatch):
             return _Resp()
 
     monkeypatch.setattr("app.vision.vlm_client.httpx.Client", _Client)
-    monkeypatch.setattr("app.vision.vlm_client.get_model_manager", lambda: model_manager.ModelManager())
+    mgr = model_manager.ModelManager()
+    monkeypatch.setattr("app.vision.vlm_client.get_model_manager", lambda: mgr)
+    monkeypatch.setattr(model_manager, "gpu_memory_mb", lambda: {"total": 8188, "used": 500, "free": 7688})
     img = Image.new("RGB", (2000, 1200), (220, 30, 30))
     res = VisionLLMClient(backend="local", base_url="http://127.0.0.1:11435", model="qwen2.5-vl-3b").inspect_images(
         [ImageInput.from_pil(img, max_side=512, roi=[0.0, 0.0, 0.5, 0.5])], "描述画面颜色"
