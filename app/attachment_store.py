@@ -685,7 +685,9 @@ def _extract_audio(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any], st
 
 
 def _extract_video(path: Path, folder: Path) -> tuple[list[dict[str, Any]], dict[str, Any], str, bool]:
+    """事件驱动视频抽帧（场景切分 + 运动触发加密 + pHash 去重），替代固定均匀 4 帧。"""
     import cv2
+    from app.vision.video_events import extract_video_events
 
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
@@ -697,58 +699,61 @@ def _extract_video(path: Path, folder: Path) -> tuple[list[dict[str, Any]], dict
         duration = frame_count / fps if fps > 0 and frame_count > 0 else 0.0
         if duration > MAX_VIDEO_SECONDS:
             raise AttachmentAPIError(422, "ATTACHMENT_DURATION_LIMIT", "视频超过 10 分钟时长限制")
-
-        if frame_count > 0:
-            sample_count = min(4, max(1, frame_count))
-            indices = sorted({min(frame_count - 1, int((i + 0.5) * frame_count / sample_count)) for i in range(sample_count)})
-            frames: list[tuple[int, Any]] = []
-            for idx in indices:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                ok, frame = cap.read()
-                if ok and frame is not None:
-                    frames.append((idx, frame))
-        else:
-            frames = []
-            for idx in range(120):
-                ok, frame = cap.read()
-                if not ok:
-                    break
-                if idx % 30 == 0 and len(frames) < 4:
-                    frames.append((idx, frame))
-        if not frames:
-            raise AttachmentAPIError(422, "ATTACHMENT_VIDEO_DECODE", "视频未解码出任何有效画面帧，文件可能损坏")
-
-        preview = cv2.imencode(".jpg", frames[0][1], [int(cv2.IMWRITE_JPEG_QUALITY), 82])[1].tobytes()
-        (folder / "preview.jpg").write_bytes(preview)
-
-        segments: list[dict[str, Any]] = []
-        ocr_chars = 0
-        for idx, frame in frames:
-            ts = (idx / fps) if fps > 0 else float(len(segments))
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            txt, _ = _ocr_rgb(rgb)
-            ocr_chars += len(txt)
-            if txt:
-                for part in _split_text_segments(txt, 1, f"视频 {ts:.1f} 秒处画面 OCR")[:1]:
-                    part["text"] = f"视频约 {ts:.1f} 秒处画面文字：{part['text']}"
-                    segments.append(part)
-        segments, trunc = _truncate_segments(segments)
-        meta = {
-            "duration_seconds": round(duration, 2),
-            "fps": round(fps, 2),
-            "frame_count": frame_count,
-            "sampled_frames": len(frames),
-            "ocr_text_chars": ocr_chars,
-            "extraction": "keyframe_ocr",
-        }
-        warning = ""
-        if not segments:
-            warning = f"视频已采样 {len(frames)} 帧，但未识别到画面文字；当前文本模型不直接接收视频像素，不会虚构画面内容"
-        elif trunc:
-            warning = "视频关键帧文字超长已截断"
-        return segments, meta, warning, True
     finally:
         cap.release()
+
+    try:
+        analysis = extract_video_events(path, ocr_fn=lambda rgb: _ocr_rgb(rgb)[0], decode_fps=4.0, max_samples=30)
+    except ValueError as exc:
+        raise AttachmentAPIError(422, "ATTACHMENT_VIDEO_DECODE", str(exc)) from exc
+
+    preview_at = analysis.events[0].best_frame_s if analysis.events else 0.0
+    cap = cv2.VideoCapture(str(path))
+    try:
+        cap.set(cv2.CAP_PROP_POS_MSEC, preview_at * 1000)
+        ok, frame = cap.read()
+        if not ok or frame is None:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            ok, frame = cap.read()
+        if ok and frame is not None:
+            (folder / "preview.jpg").write_bytes(
+                cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 82])[1].tobytes()
+            )
+    finally:
+        cap.release()
+
+    segments: list[dict[str, Any]] = []
+    ocr_chars = 0
+    for ev in analysis.events:
+        txt = (ev.ocr_text or "").strip()
+        ocr_chars += len(txt)
+        if txt:
+            for part in _split_text_segments(txt, 1, f"视频 {ev.start_s:.1f}-{ev.end_s:.1f} 秒事件")[:1]:
+                part["text"] = f"视频约 {ev.start_s:.1f}-{ev.end_s:.1f} 秒处画面文字：{part['text']}"
+                segments.append(part)
+    segments, trunc = _truncate_segments(segments)
+    meta = {
+        "duration_seconds": round(analysis.duration_s, 2),
+        "fps": round(analysis.fps, 2),
+        "frame_count": frame_count,
+        "sampled_frames": len(analysis.sampled_timestamps),
+        "scene_count": analysis.scene_count,
+        "dense_windows": analysis.dense_windows,
+        "dedup_dropped": analysis.dedup_dropped,
+        "video_events": [e.model_dump() for e in analysis.events],
+        "ocr_text_chars": ocr_chars,
+        "extraction": "event_driven_ocr",
+    }
+    warning = analysis.warning
+    if not segments:
+        warning = (
+            f"视频已事件驱动采样 {len(analysis.sampled_timestamps)} 帧（场景切换 {analysis.scene_count} 次、"
+            f"加密窗口 {len(analysis.dense_windows)} 个），但未识别到画面文字；"
+            "当前文本模型不直接接收视频像素，不会虚构画面内容"
+        )
+    elif trunc:
+        warning = "视频关键帧文字超长已截断"
+    return segments, meta, warning, True
 
 
 def process_attachment(attachment_id: str) -> None:
