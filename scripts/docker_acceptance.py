@@ -157,12 +157,14 @@ def main() -> int:
         st, raw = http("POST", "/chat", {"query": q, "mode": "json"})
         b = json.loads(raw)
         answers[name] = b
+        # 与 MS0 拒答口径一致：拒答时 citations=[]；正常回答才要求带引用
+        cites = b.get("citations") or []
         ok = (
             st == 200
             and b.get("refused") is expect_refuse
             and b.get("generation_source") == ("refused" if expect_refuse else "llm")
             and b.get("llm_provider") == "api"
-            and len(b.get("citations") or []) > 0
+            and (len(cites) == 0 if expect_refuse else len(cites) > 0)
             and (keywords is None or all(k in b.get("answer", "") for k in keywords))
         )
         check("chat_json_" + name, ok, {
