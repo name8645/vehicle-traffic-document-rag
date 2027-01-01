@@ -1,0 +1,32 @@
+name: Nightly GPU Real-Model Gate
+
+on:
+  schedule:
+    - cron: '0 18 * * *'   # 北京时间次日 02:00，避开用户训练时段
+  workflow_dispatch:
+
+jobs:
+  real-model-eval:
+    runs-on: [self-hosted, windows, gpu]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start local llama-server
+        shell: pwsh
+        run: |
+          $exe = 'D:/Docker/llama-cuda/llama-server.exe'
+          $model = 'E:/.lmstudio/Models/lmstudio-community/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf'
+          Start-Process -FilePath $exe -ArgumentList @('-m', $model, '--alias', 'qwen3.5-9b', '--device', 'CUDA0', '-ngl', '99', '-fa', 'on', '-c', '8192', '-np', '1', '--jinja', '-rea', 'off', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--port', '11434') -RedirectStandardOutput 'logs/llama_nightly.log' -RedirectStandardError 'logs/llama_nightly.err'
+      - name: Run evaluation platform and chaos/security drills
+        shell: pwsh
+        run: |
+          D:/Anaconda3/python.exe scripts/export_platform_input.py
+          D:/Anaconda3/python.exe scripts/run_eval_platform.py --input data/eval/platform_input.json --fail-on-gate
+          D:/Anaconda3/python.exe scripts/chaos_drill.py
+          D:/Anaconda3/python.exe scripts/security_eval.py
+          D:/Anaconda3/python.exe scripts/check_regression.py --baseline data/eval/baseline_metrics.json --current data/eval/platform_report.json
+      - name: Release GPU always
+        if: always()
+        shell: pwsh
+        run: |
+          Get-NetTCPConnection -LocalPort 11434 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -Confirm:$false }

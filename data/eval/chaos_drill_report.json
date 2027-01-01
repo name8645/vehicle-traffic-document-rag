@@ -1,0 +1,69 @@
+{
+  "generated_at": "2027-01-01 12:11:20",
+  "elapsed_s": 0.16,
+  "passed": 6,
+  "total": 6,
+  "error_envelope_compliant": true,
+  "cases": [
+    {
+      "case": "llm_timeout_502",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "degraded": true,
+        "generation_source": "fallback"
+      }
+    },
+    {
+      "case": "stream_interrupted",
+      "passed": true,
+      "detail": {
+        "events": [
+          "references",
+          "delta",
+          "error",
+          "done"
+        ]
+      }
+    },
+    {
+      "case": "vlm_vram_refusal",
+      "passed": true,
+      "detail": {
+        "free_mb": 388,
+        "behavior": "preload_rejected"
+      }
+    },
+    {
+      "case": "vision_tool_exception",
+      "passed": true,
+      "detail": {
+        "status": "failed",
+        "data": null,
+        "evidence_ids": [],
+        "error_code": "RUNTIMEERROR",
+        "error_message": "工具执行失败：RuntimeError: CUDA OOM",
+        "metrics": {
+          "tool": "broken_vision",
+          "elapsed_ms": 0.0
+        }
+      }
+    },
+    {
+      "case": "index_not_ready",
+      "passed": true,
+      "detail": {
+        "status": 503,
+        "envelope": true
+      }
+    },
+    {
+      "case": "delete_busy",
+      "passed": true,
+      "detail": {
+        "meta_retained": true,
+        "code": 409
+      }
+    }
+  ]
+}

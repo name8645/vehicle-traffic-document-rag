@@ -29,7 +29,8 @@ def sanitize_error(text: str, api_key: str | None = None) -> str:
     if api_key and len(api_key) >= 6:
         s = s.replace(api_key, "****")
     s = re.sub(r"(?i)(bearer\s+)\S+", r"\1****", s)
-    s = re.sub(r"\bsk-[A-Za-z0-9_\-]{12,}\b", "sk-****", s)
+    s = re.sub(r"(?i)\b(api[_-]?key\s*[:=]\s*)\S+", r"\1****", s)
+    s = re.sub(r"\bsk-[A-Za-z0-9_\-]{6,}\b", "sk-****", s)
     return s[:300]
 
 

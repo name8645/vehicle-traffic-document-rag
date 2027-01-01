@@ -1,0 +1,87 @@
+{
+  "generated_at": "2027-01-01 12:13:51",
+  "metrics": {
+    "retrieval": {
+      "n": 83,
+      "recall_at_5": 0.9398,
+      "recall_at_20": 0.988,
+      "by_type_r5": {
+        "colloquial": 0.9783,
+        "multi_hop": 0.7,
+        "scan": 1.0,
+        "single_hop": 1.0,
+        "table": 1.0
+      }
+    },
+    "vqa": {
+      "objective_accuracy": 0.0,
+      "counterfactual_hallucination_rate": 0.0,
+      "n_objective": 0,
+      "n_counterfactual": 0
+    },
+    "agent": {
+      "n": 0,
+      "tcr": 0.0
+    },
+    "vision": {
+      "cer": 0.0,
+      "map_at_05": 0.0,
+      "n": 0
+    }
+  },
+  "flat": {
+    "retrieval.n": 83.0,
+    "retrieval.recall_at_5": 0.9398,
+    "retrieval.recall_at_20": 0.988,
+    "vqa.objective_accuracy": 0.0,
+    "vqa.counterfactual_hallucination_rate": 0.0,
+    "vqa.n_objective": 0.0,
+    "vqa.n_counterfactual": 0.0,
+    "agent.n": 0.0,
+    "agent.tcr": 0.0,
+    "vision.cer": 0.0,
+    "vision.map_at_05": 0.0,
+    "vision.n": 0.0
+  },
+  "gates_failed": [],
+  "badcases": [
+    {
+      "id": "multi_hop_004",
+      "type": "multi_hop",
+      "question": "机动车驾驶证有效期分为哪几种？《机动车驾驶证业务工作规范》中车辆管理所办理的换证业务包括哪些情形？",
+      "gold_chunk_ids": [
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce"
+      ],
+      "top5": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p19__7001__d9f17d34"
+      ],
+      "top20": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8901__776c4d05",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__14901__0b5677ad",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8801__b5901a93",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9001__356b21b9",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__162_mps__p21__7901__0e148e36",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10801__c1003c9c",
+        "text__162_mps__p19__7101__60ef5df5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__401__bce7ebe5",
+        "text__162_mps__p21__7801__51bc2286",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10601__f1081f59",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2501__10b21fcb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__101__5697d40a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13501__73aae98e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9901__7b104b3e"
+      ]
+    }
+  ]
+}

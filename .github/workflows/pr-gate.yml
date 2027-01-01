@@ -1,0 +1,36 @@
+name: PR Fast Gate (No GPU)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-and-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install Python deps
+        run: |
+          pip install -r requirements.txt -r requirements-ocr.txt -r requirements-agent.txt pytest httpx jsonschema
+      - name: Backend unit and contract suite
+        run: pytest -q
+      - name: Secret and dependency hygiene
+        run: python scripts/security_scan.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend unit tests and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run test:unit
+          npm run build
+      - name: Regression gate against baseline
+        run: python scripts/check_regression.py --baseline data/eval/baseline_metrics.json --current data/eval/platform_report.json

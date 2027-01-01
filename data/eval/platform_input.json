@@ -1,0 +1,3094 @@
+{
+  "retrieval": [
+    {
+      "id": "single_hop_001",
+      "type": "single_hop",
+      "question": "机动车驾驶证有效期分为哪几种？",
+      "gold_chunk_ids": [
+        "text__162_mps__p5__1601__428eea3f"
+      ],
+      "top5": [
+        "text__162_mps__p5__1601__428eea3f",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653"
+      ],
+      "top20": [
+        "text__162_mps__p5__1601__428eea3f",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__162_mps__p10__3101__52dd215f",
+        "text__162_mps__p23__8501__9e7442c0",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "text__daojiaofa_shishi_tiaoli__p10__3301__e80fe2a3",
+        "text__daojiaofa_shishi_tiaoli__p10__3201__e7e2ee7f",
+        "text__162_mps__p21__8001__b27caffd",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "text__daojiaofa_shishi_tiaoli__p2__701__d079b7fc",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9601__d1073cad",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__15901__60d6bdb6",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10101__38f868e9",
+        "text__162_mps__p21__8101__29a2bf17"
+      ]
+    },
+    {
+      "id": "single_hop_002",
+      "type": "single_hop",
+      "question": "机动车驾驶人的记分周期是多长？满分是多少分？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p2__501__d6c81137"
+      ],
+      "top5": [
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p8__2501__6180dcd0"
+      ],
+      "top20": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__162_mps__p8__2101__768d7726",
+        "text__163_jifen__p3__701__630a78d0",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__163_jifen__p9__3001__76362bc2",
+        "text__163_jifen__p7__1801__d28986d7"
+      ]
+    },
+    {
+      "id": "single_hop_003",
+      "type": "single_hop",
+      "question": "道路交通安全违法行为一次记分的分值分为哪几档？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p3__1001__694402ce"
+      ],
+      "top5": [
+        "text__163_jifen__p3__1001__694402ce",
+        "text__163_jifen__p3__901__575a6d3b",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450"
+      ],
+      "top20": [
+        "text__163_jifen__p3__1001__694402ce",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__163_jifen__p6__1701__fd98f201",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p3__901__575a6d3b",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p6__1601__865d250b",
+        "text__163_jifen__p2__301__1d8742cd",
+        "text__163_jifen__p9__3201__acb7bdb8",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__163_jifen__p4__1301__0cdd1f46",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__163_jifen__p2__201__7a413087",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p9__3101__10733dc4",
+        "text__163_jifen__p2__401__51fa2ade",
+        "text__163_jifen__p3__701__630a78d0"
+      ]
+    },
+    {
+      "id": "single_hop_004",
+      "type": "single_hop",
+      "question": "机动车驾驶人在一个记分周期内累积记分满12分的，应当参加为期多少天的道路交通安全法律、法规和相关知识学习？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p7__2201__a1206931"
+      ],
+      "top5": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p9__3301__3944889c"
+      ],
+      "top20": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__162_mps__p9__2501__f97e39cd",
+        "text__163_jifen__p9__3101__10733dc4",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__162_mps__p22__8201__a6d650af",
+        "text__163_jifen__p7__2301__bd23f7b5",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500"
+      ]
+    },
+    {
+      "id": "single_hop_005",
+      "type": "single_hop",
+      "question": "机动车驾驶人参加交通安全教育扣减记分，一个记分周期内累计最高扣减多少分？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p8__2901__bbfb510f"
+      ],
+      "top5": [
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p9__3101__10733dc4",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__163_jifen__p7__2101__ce1c50c0"
+      ],
+      "top20": [
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p9__3001__76362bc2",
+        "text__163_jifen__p10__3501__58e0a35c",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p9__3101__10733dc4",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__163_jifen__p7__1801__d28986d7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10001__7b0414fa",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__162_mps__p8__2101__768d7726",
+        "text__163_jifen__p8__2801__7705aac2"
+      ]
+    },
+    {
+      "id": "single_hop_006",
+      "type": "single_hop",
+      "question": "高速公路标明的最高车速和最低车速分别是多少？",
+      "gold_chunk_ids": [
+        "text__daojiaofa_shishi_tiaoli__p26__8801__46c1795b"
+      ],
+      "top5": [
+        "text__daojiaofa_shishi_tiaoli__p26__8801__46c1795b",
+        "text__daojiaofa__p7__7701__9f56dc3c",
+        "text__daojiaofa_shishi_tiaoli__p27__9001__ef1b02a7",
+        "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+        "text__daojiaofa_shishi_tiaoli__p14__5201__82792d7c"
+      ],
+      "top20": [
+        "text__daojiaofa_shishi_tiaoli__p26__8801__46c1795b",
+        "text__daojiaofa__p7__7701__9f56dc3c",
+        "text__daojiaofa__p5__4901__66a3dbb4",
+        "text__daojiaofa_shishi_tiaoli__p27__9001__ef1b02a7",
+        "scan__xiaoche_scan__p7__4701__3c013a00",
+        "text__daojiaofa_shishi_tiaoli__p27__8901__18f77975",
+        "scan__xiaoche_scan__p8__4801__ef004aeb",
+        "text__daojiaofa_shishi_tiaoli__p27__9101__3a5cb232",
+        "text__daojiaofa_shishi_tiaoli__p14__5201__82792d7c",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__daojiaofa__p7__6601__d8c97b79",
+        "text__gb17761_2024__p38__5001__e5eb1883",
+        "text__daojiaofa_shishi_tiaoli__p28__9401__87a1ca17",
+        "text__gb17761_2024__p13__1801__ac2d8c8d",
+        "text__daojiaofa_shishi_tiaoli__p22__7401__6bba30aa",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__daojiaofa_shishi_tiaoli__p22__7501__815b94a8",
+        "text__gb17761_2024__p10__1201__ff428bb5",
+        "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+        "text__daojiaofa_shishi_tiaoli__p35__12501__a11d2133"
+      ]
+    },
+    {
+      "id": "single_hop_007",
+      "type": "single_hop",
+      "question": "机动车驾驶人初次取得汽车类准驾车型后的实习期是多长？",
+      "gold_chunk_ids": [
+        "text__162_mps__p23__8601__ee65dc15"
+      ],
+      "top5": [
+        "text__162_mps__p23__8601__ee65dc15",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "text__162_mps__p23__8701__6521d4e0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__162_mps__p15__5001__bbb5d317"
+      ],
+      "top20": [
+        "text__162_mps__p23__8601__ee65dc15",
+        "text__162_mps__p23__8701__6521d4e0",
+        "text__162_mps__p24__9001__66cac260",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "text__162_mps__p14__4601__7d1c7dcb",
+        "text__162_mps__p15__5001__bbb5d317",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11501__5aadd096",
+        "text__162_mps__p8__2101__768d7726",
+        "text__162_mps__p15__4901__9e88dcab",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p7__2001__2b05d59a",
+        "text__162_mps__p23__8801__e8470e5b",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__162_mps__p19__7301__6ac44239",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__801__7149e5e7"
+      ]
+    },
+    {
+      "id": "single_hop_008",
+      "type": "single_hop",
+      "question": "在学习驾驶证明有效期内，科目二和科目三道路驾驶技能考试预约考试的次数分别不得超过几次？",
+      "gold_chunk_ids": [
+        "text__162_mps__p16__5301__c701521e"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2701__c3dcd44b",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p16__5301__c701521e",
+        "text__162_mps__p14__4501__82243175"
+      ],
+      "top20": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2701__c3dcd44b",
+        "text__162_mps__p16__5301__c701521e",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "text__162_mps__p14__4501__82243175",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5401__b35b146e",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "text__162_mps__p15__5001__bbb5d317",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "text__162_mps__p15__4901__9e88dcab",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__4201__9170c984",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5001__08ad5e72",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6401__b73525f0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__163_jifen__p8__2601__b5166068",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5301__64806940",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__901__b6b5720a",
+        "text__162_mps__p13__3901__30d2da60",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3"
+      ]
+    },
+    {
+      "id": "single_hop_009",
+      "type": "single_hop",
+      "question": "已注册登记的机动车所有权发生转让的，现机动车所有人应当自机动车交付之日起多少日内申请转让登记？",
+      "gold_chunk_ids": [
+        "text__164_mps__p11__2901__8ed8b52b"
+      ],
+      "top5": [
+        "text__164_mps__p11__2901__8ed8b52b",
+        "text__164_mps__p12__3101__4f2b7b89",
+        "text__164_mps__p11__3001__a1657131",
+        "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3501__d8992f21"
+      ],
+      "top20": [
+        "text__164_mps__p11__2901__8ed8b52b",
+        "text__164_mps__p11__3001__a1657131",
+        "text__164_mps__p12__3101__4f2b7b89",
+        "text__164_mps__p12__3401__a6018c13",
+        "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+        "text__164_mps__p13__3501__0a670fd3",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3701__511263ae",
+        "text__164_mps__p11__2801__5450888f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3801__802b89b5",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3401__47340afd",
+        "text__164_mps__p17__5101__5faa7719",
+        "text__164_mps__p12__3201__3d301f31",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3601__6e780fc6",
+        "text__164_mps__p8__2101__42995ca2",
+        "web__shanghai_dengji_gongzuo_guifan__p1__1101__c4263556",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3201__84aa9b14",
+        "text__164_mps__p13__3701__bed03a07",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3501__d8992f21",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4601__a8678117",
+        "web__shanghai_dengji_gongzuo_guifan__p1__2201__6ae498b4"
+      ]
+    },
+    {
+      "id": "single_hop_010",
+      "type": "single_hop",
+      "question": "机动车号牌灭失、丢失或者损毁申请补领、换领的，车辆管理所应当自受理之日起多少日内补发、换发号牌？",
+      "gold_chunk_ids": [
+        "text__164_mps__p19__5901__a7add56b"
+      ],
+      "top5": [
+        "text__164_mps__p19__5901__a7add56b",
+        "text__164_mps__p21__6601__0fa3b25a",
+        "text__164_mps__p21__6701__024bbd8e",
+        "text__164_mps__p19__6001__27c3124b",
+        "text__164_mps__p23__7601__9603675f"
+      ],
+      "top20": [
+        "text__164_mps__p19__5901__a7add56b",
+        "text__164_mps__p19__6001__27c3124b",
+        "text__164_mps__p21__6601__0fa3b25a",
+        "text__164_mps__p21__6701__024bbd8e",
+        "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8101__fb65c3f8",
+        "text__164_mps__p23__7701__eb0d2e22",
+        "text__164_mps__p20__6101__615585ce",
+        "text__daojiaofa_shishi_tiaoli__p10__3101__64d07664",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8501__661892b5",
+        "text__164_mps__p20__6201__23fb396c",
+        "text__164_mps__p19__5801__fc5c6868",
+        "text__164_mps__p23__7601__9603675f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10101__38f868e9",
+        "text__162_mps__p21__7701__d2fced4a",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10201__f87f7c26",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8001__ac12293e",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8201__dc5c4f9f",
+        "text__164_mps__p8__2101__42995ca2"
+      ]
+    },
+    {
+      "id": "single_hop_011",
+      "type": "single_hop",
+      "question": "机动车所有人可以在机动车检验有效期满前几个月内向车辆管理所申请检验合格标志？",
+      "gold_chunk_ids": [
+        "text__164_mps__p20__6301__4ac67cae"
+      ],
+      "top5": [
+        "text__164_mps__p20__6301__4ac67cae",
+        "text__164_mps__p20__6401__e968dbad",
+        "text__164_mps__p21__6601__0fa3b25a",
+        "text__164_mps__p22__7201__3ef480ad",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9101__756143c1"
+      ],
+      "top20": [
+        "text__164_mps__p20__6301__4ac67cae",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9101__756143c1",
+        "text__164_mps__p20__6401__e968dbad",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8901__ccb8041f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8801__85d1c947",
+        "text__164_mps__p21__6601__0fa3b25a",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8701__b372cb99",
+        "text__164_mps__p22__7201__3ef480ad",
+        "text__daojiaofa__p2__1601__d06e0b26",
+        "text__164_mps__p21__6701__024bbd8e",
+        "text__164_mps__p8__2101__42995ca2",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8601__3adc5c80",
+        "text__162_mps__p12__3401__2c62cec1",
+        "text__164_mps__p8__2301__260e17ed",
+        "text__164_mps__p20__6501__f18d0a29",
+        "text__164_mps__p20__6201__23fb396c",
+        "text__162_mps__p19__6801__a56f250e",
+        "text__164_mps__p8__2201__94600e15",
+        "text__daojiaofa__p4__2701__5b79cb84",
+        "text__164_mps__p11__2901__8ed8b52b"
+      ]
+    },
+    {
+      "id": "single_hop_012",
+      "type": "single_hop",
+      "question": "申请校车驾驶资格对年龄和驾驶经历有什么要求？",
+      "gold_chunk_ids": [
+        "scan__xiaoche_scan__p5__3201__a0df5f1d"
+      ],
+      "top5": [
+        "text__162_mps__p26__9801__8dfbf682",
+        "scan__xiaoche_scan__p5__3201__a0df5f1d",
+        "text__162_mps__p26__9901__156cdb6f",
+        "scan__xiaoche_scan__p6__3301__412f4e44",
+        "scan__xiaoche_scan__p6__3401__1f67b8fa"
+      ],
+      "top20": [
+        "scan__xiaoche_scan__p5__3201__a0df5f1d",
+        "text__162_mps__p26__9801__8dfbf682",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12801__d43dca84",
+        "scan__xiaoche_scan__p6__3401__1f67b8fa",
+        "scan__xiaoche_scan__p6__3501__be184a2d",
+        "text__162_mps__p27__10301__788a3eb9",
+        "text__162_mps__p26__9901__156cdb6f",
+        "scan__xiaoche_scan__p9__5601__aff4b183",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12301__3d4e51cf",
+        "scan__xiaoche_scan__p10__6301__fd59d398",
+        "text__162_mps__p27__10101__111c1d5a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12601__03e1779c",
+        "scan__xiaoche_scan__p6__3301__412f4e44",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12501__a7e7093e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12201__68255665",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11401__02defd71",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12701__ad7e04da",
+        "text__162_mps__p27__10201__bc5aeec9",
+        "scan__xiaoche_scan__p6__3701__d588a981"
+      ]
+    },
+    {
+      "id": "single_hop_013",
+      "type": "single_hop",
+      "question": "交通技术监控设备收集违法行为记录资料后多少日内应当进行审核？",
+      "gold_chunk_ids": [
+        "text__157_chengxu__p18__2501__0318d9b0"
+      ],
+      "top5": [
+        "text__157_chengxu__p18__2501__0318d9b0",
+        "text__157_chengxu__p2__202__0e21b62d",
+        "text__157_chengxu__p2__201__070e210d",
+        "text__157_chengxu__p15__901__85006963",
+        "text__157_chengxu__p18__2601__8cd8ac18"
+      ],
+      "top20": [
+        "text__157_chengxu__p18__2501__0318d9b0",
+        "text__157_chengxu__p17__2101__6621c824",
+        "text__157_chengxu__p2__202__0e21b62d",
+        "text__157_chengxu__p18__2401__84796d69",
+        "text__157_chengxu__p19__2801__b027f8d5",
+        "text__157_chengxu__p19__2701__75dbe95c",
+        "text__157_chengxu__p18__2601__8cd8ac18",
+        "text__157_chengxu__p2__201__070e210d",
+        "text__157_chengxu__p15__901__85006963",
+        "text__157_chengxu__p2__203__cdb945d4",
+        "text__157_chengxu__p33__6001__a2d514c7",
+        "text__157_chengxu__p41__9001__366afa4f",
+        "text__157_chengxu__p18__2201__508efec3",
+        "text__157_chengxu__p35__6501__b0f67bb2",
+        "text__157_chengxu__p20__2901__fcc8995f",
+        "text__157_chengxu__p17__2001__f6e4dac6",
+        "scan__146_shigu__p14__5601__8d3d0661",
+        "text__157_chengxu__p18__2301__bbe9fce7",
+        "text__163_jifen__p3__801__85953c6c",
+        "scan__146_shigu__p4__1101__685ca01c"
+      ]
+    },
+    {
+      "id": "single_hop_014",
+      "type": "single_hop",
+      "question": "对扣留的车辆，公安机关交通管理部门核实的时间一般不得超过多少日？经批准可以延长至多少日？",
+      "gold_chunk_ids": [
+        "text__157_chengxu__p24__3701__93b6ae05"
+      ],
+      "top5": [
+        "text__157_chengxu__p24__3701__93b6ae05",
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__146_shigu__p21__8501__bafbf7ee",
+        "text__157_chengxu__p34__6101__bc0d2db8",
+        "text__157_chengxu__p23__3501__853de720"
+      ],
+      "top20": [
+        "text__157_chengxu__p24__3701__93b6ae05",
+        "text__157_chengxu__p25__3901__fc054e25",
+        "text__157_chengxu__p23__3501__853de720",
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__146_shigu__p22__8601__ab595c64",
+        "text__daojiaofa__p13__12501__d5a0cd45",
+        "scan__146_shigu__p15__5901__16209ea8",
+        "text__157_chengxu__p2__206__f8e454ab",
+        "scan__xiaoche_scan__p10__6601__8c0eda59",
+        "text__157_chengxu__p28__4501__5e107b9f",
+        "text__157_chengxu__p34__6101__bc0d2db8",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "text__157_chengxu__p2__205__4d40ab07",
+        "scan__146_shigu__p21__8501__bafbf7ee",
+        "text__162_mps__p9__2501__f97e39cd",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "text__daojiaofa__p10__10501__0bf2a676",
+        "text__daojiaofa__p13__12601__9dfc578e",
+        "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+        "text__162_mps__p23__8501__9e7442c0"
+      ]
+    },
+    {
+      "id": "single_hop_015",
+      "type": "single_hop",
+      "question": "GB 17761—2024 规定电动自行车使用的塑料总质量不应超过整车质量的百分之多少？",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p21__3001__4e37a2db"
+      ],
+      "top5": [
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p8__901__304def01",
+        "text__gb17761_2024__p41__5301__739e62af"
+      ],
+      "top20": [
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p41__5301__739e62af",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p10__1201__ff428bb5",
+        "text__gb17761_2024__p12__1601__8597c61e",
+        "text__gb17761_2024__p8__901__304def01",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p25__3701__101e9f99",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p1__101__1edc27e3",
+        "text__gb17761_2024__p17__2301__0ebe3843",
+        "text__gb17761_2024__p25__3702__95ec87e6",
+        "text__gb17761_2024__p26__3801__7130b488",
+        "text__gb17761_2024__p41__5201__a7e28cee",
+        "text__gb17761_2024__p9__1101__50c6a0d6",
+        "text__gb17761_2024__p22__3301__3776aac2"
+      ]
+    },
+    {
+      "id": "single_hop_016",
+      "type": "single_hop",
+      "question": "GB 17761—2024 对电动自行车电池组标示的标称电压上限是多少？",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p20__2701__81ee1924"
+      ],
+      "top5": [
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "text__gb17761_2024__p20__2701__81ee1924",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p5__601__5d022d74"
+      ],
+      "top20": [
+        "text__gb17761_2024__p20__2701__81ee1924",
+        "text__gb17761_2024__p23__3401__64ba935c",
+        "text__gb17761_2024__p17__2301__0ebe3843",
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p18__2401__8d620389",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p25__3702__95ec87e6",
+        "text__gb17761_2024__p11__1301__1a369402",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p1__101__1edc27e3",
+        "text__gb17761_2024__p24__3501__8c0002d7",
+        "text__gb17761_2024__p22__3201__947366cb",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p9__1101__50c6a0d6",
+        "text__gb17761_2024__p15__2001__2fd885e4",
+        "text__gb17761_2024__p7__701__5b4158b6"
+      ]
+    },
+    {
+      "id": "single_hop_017",
+      "type": "single_hop",
+      "question": "GB 17761—2024 规定电动自行车电动机的输出功率应小于或等于多少瓦？",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p18__2501__bd7943ac"
+      ],
+      "top5": [
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "text__gb17761_2024__p15__2001__2fd885e4",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p20__2701__81ee1924",
+        "text__gb17761_2024__p8__901__304def01"
+      ],
+      "top20": [
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p18__2401__8d620389",
+        "text__gb17761_2024__p20__2701__81ee1924",
+        "text__gb17761_2024__p15__2001__2fd885e4",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p17__2301__0ebe3843",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p10__1201__ff428bb5",
+        "text__gb17761_2024__p8__901__304def01",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p12__1601__8597c61e",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p11__1301__1a369402",
+        "text__gb17761_2024__p13__1801__ac2d8c8d",
+        "text__gb17761_2024__p1__101__1edc27e3",
+        "text__gb17761_2024__p34__4701__75cd27bc",
+        "text__gb17761_2024__p16__2201__4d00cbb9"
+      ]
+    },
+    {
+      "id": "single_hop_018",
+      "type": "single_hop",
+      "question": "《道路交通安全法》规定的对道路交通安全违法行为的处罚种类包括哪些？",
+      "gold_chunk_ids": [
+        "text__daojiaofa__p9__10101__8db80349"
+      ],
+      "top5": [
+        "text__daojiaofa__p9__10101__8db80349",
+        "text__daojiaofa__p9__10001__f9162321",
+        "text__daojiaofa_shishi_tiaoli__p33__11501__be83c66d",
+        "text__163_jifen__p11__4001__38c161dd",
+        "text__daojiaofa_shishi_tiaoli__p32__11101__dd8e574c"
+      ],
+      "top20": [
+        "text__daojiaofa__p9__10101__8db80349",
+        "scan__146_shigu__p29__11901__c7d884f5",
+        "text__157_chengxu__p14__401__ed8e34e5",
+        "text__daojiaofa_shishi_tiaoli__p33__11501__be83c66d",
+        "text__163_jifen__p11__4001__38c161dd",
+        "text__157_chengxu__p14__501__3dcf4e8a",
+        "text__162_mps__p29__10901__faf1a085",
+        "text__162_mps__p28__10601__f097589c",
+        "text__daojiaofa__p9__10001__f9162321",
+        "text__157_chengxu__p41__9201__bc5d8df9",
+        "text__163_jifen__p2__301__1d8742cd",
+        "text__157_chengxu__p14__701__4cf33374",
+        "text__daojiaofa_shishi_tiaoli__p1__301__05e91104",
+        "text__157_chengxu__p14__601__a6535a28",
+        "text__daojiaofa_shishi_tiaoli__p32__11101__dd8e574c",
+        "text__157_chengxu__p14__301__3af95787",
+        "text__162_mps__p3__301__42962197",
+        "text__157_chengxu__p38__7901__417a07bc",
+        "scan__baofei_huishou_scan__p1__301__e85cc16a",
+        "text__157_chengxu__p36__6701__a804e871"
+      ]
+    },
+    {
+      "id": "single_hop_019",
+      "type": "single_hop",
+      "question": "广州市公安局交管支队车辆管理大队公告中，何锦抄等多少名驾驶人因逾期未提交身体条件证明被注销机动车驾驶证？",
+      "gold_chunk_ids": [
+        "web__guangzhou_zhuxiao_gonggao__p1__101__4f00536d"
+      ],
+      "top5": [
+        "web__guangzhou_zhuxiao_gonggao__p1__101__4f00536d",
+        "text__162_mps__p10__3101__52dd215f",
+        "text__162_mps__p24__8901__9bf377f5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__162_mps__p24__8902__0f22569a"
+      ],
+      "top20": [
+        "web__guangzhou_zhuxiao_gonggao__p1__101__4f00536d",
+        "text__162_mps__p24__8901__9bf377f5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__162_mps__p10__3101__52dd215f",
+        "text__162_mps__p24__8902__0f22569a",
+        "text__162_mps__p20__7501__ce2b5edc",
+        "text__164_mps__p16__4701__a462649c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11701__7b17bbb3",
+        "text__162_mps__p23__8501__9e7442c0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13601__57e41a01",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "text__daojiaofa_shishi_tiaoli__p4__1201__d5dce588",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10701__a8afb99d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12101__5587b790",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12001__3f4fabf2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce",
+        "text__162_mps__p26__9601__65fdd5ce",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12401__01e03edd",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10901__9360b5ec",
+        "text__162_mps__p31__11801__3fe3d69d"
+      ]
+    },
+    {
+      "id": "single_hop_020",
+      "type": "single_hop",
+      "question": "呼和浩特市2025年9月1日前购买的电动自行车办理登记上牌的截止日期是哪天？",
+      "gold_chunk_ids": [
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81"
+      ],
+      "top5": [
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365",
+        "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed"
+      ],
+      "top20": [
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365",
+        "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+        "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+        "text__164_mps__p32__10801__8e961266",
+        "text__gb17761_2024__p9__1001__03dd53a5",
+        "text__164_mps__p1__101__5d566684",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "text__164_mps__p18__5501__9d5f2d3f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7601__373fc29d",
+        "text__162_mps__p33__12501__6041e6db",
+        "text__164_mps__p18__5401__57386799",
+        "text__gb17761_2024__p7__801__108ae697",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9101__756143c1",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__164_mps__p17__5301__ff4e18ba",
+        "text__gb17761_2024__p9__1101__50c6a0d6",
+        "text__gb17761_2024__p25__3701__101e9f99",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9201__42365c35"
+      ]
+    },
+    {
+      "id": "multi_hop_001",
+      "type": "multi_hop",
+      "question": "记分周期多长、满分多少分？一个记分周期内累积记分满12分后应当参加多长时间的学习？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p7__2201__a1206931"
+      ],
+      "top5": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p8__2501__6180dcd0"
+      ],
+      "top20": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__162_mps__p8__2101__768d7726",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__162_mps__p9__2501__f97e39cd",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__163_jifen__p9__3001__76362bc2",
+        "text__daojiaofa__p4__2801__5c09a91e"
+      ]
+    },
+    {
+      "id": "multi_hop_002",
+      "type": "multi_hop",
+      "question": "《机动车驾驶证申领和使用规定》和《校车安全管理条例》对校车驾驶人的记分周期记录分别有什么要求？",
+      "gold_chunk_ids": [
+        "text__162_mps__p26__9801__8dfbf682",
+        "scan__xiaoche_scan__p5__3201__a0df5f1d"
+      ],
+      "top5": [
+        "scan__xiaoche_scan__p5__3201__a0df5f1d",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__162_mps__p26__9801__8dfbf682",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12401__01e03edd",
+        "text__162_mps__p27__10101__111c1d5a"
+      ],
+      "top20": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12201__68255665",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12801__d43dca84",
+        "scan__xiaoche_scan__p5__3201__a0df5f1d",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__162_mps__p27__10101__111c1d5a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12401__01e03edd",
+        "text__162_mps__p27__10201__bc5aeec9",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12301__3d4e51cf",
+        "text__163_jifen__p2__501__d6c81137",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9901__7b104b3e",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__164_mps__p21__7001__5d295c8d",
+        "text__162_mps__p26__9801__8dfbf682",
+        "text__164_mps__p21__6801__4ca01527",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "scan__xiaoche_scan__p6__3301__412f4e44",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12601__03e1779c",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9501__a9ae40f1",
+        "text__163_jifen__p9__3001__76362bc2",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450"
+      ]
+    },
+    {
+      "id": "multi_hop_003",
+      "type": "multi_hop",
+      "question": "赤峰市和呼和浩特市对2025年9月1日前购买的电动自行车登记上牌时间要求分别是什么？",
+      "gold_chunk_ids": [
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81"
+      ],
+      "top5": [
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+        "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365"
+      ],
+      "top20": [
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+        "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+        "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__164_mps__p1__101__5d566684",
+        "text__164_mps__p32__10801__8e961266",
+        "text__164_mps__p17__5301__ff4e18ba",
+        "text__gb17761_2024__p25__3701__101e9f99",
+        "text__164_mps__p18__5501__9d5f2d3f",
+        "text__gb17761_2024__p22__3301__3776aac2",
+        "text__daojiaofa__p2__1101__13d5c675",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "text__164_mps__p32__10701__a8558a62",
+        "text__gb17761_2024__p9__1101__50c6a0d6",
+        "text__164_mps__p18__5401__57386799",
+        "text__gb17761_2024__p27__4001__058b87c1",
+        "text__gb17761_2024__p9__1001__03dd53a5",
+        "text__gb17761_2024__p15__2001__2fd885e4"
+      ]
+    },
+    {
+      "id": "multi_hop_004",
+      "type": "multi_hop",
+      "question": "机动车驾驶证有效期分为哪几种？《机动车驾驶证业务工作规范》中车辆管理所办理的换证业务包括哪些情形？",
+      "gold_chunk_ids": [
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce"
+      ],
+      "top5": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p19__7001__d9f17d34"
+      ],
+      "top20": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8901__776c4d05",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__14901__0b5677ad",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8801__b5901a93",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9001__356b21b9",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__162_mps__p21__7901__0e148e36",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10801__c1003c9c",
+        "text__162_mps__p19__7101__60ef5df5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__401__bce7ebe5",
+        "text__162_mps__p21__7801__51bc2286",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10601__f1081f59",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2501__10b21fcb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__101__5697d40a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13501__73aae98e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9901__7b104b3e"
+      ]
+    },
+    {
+      "id": "multi_hop_005",
+      "type": "multi_hop",
+      "question": "机动车驾驶人一个记分周期内累积记分满12分应参加多久学习？满12分后三十日内拒不参加学习、考试的有什么后果？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__daojiaofa_shishi_tiaoli__p9__2901__193623f4"
+      ],
+      "top5": [
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p9__2901__193623f4",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450"
+      ],
+      "top20": [
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__daojiaofa_shishi_tiaoli__p9__2901__193623f4",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__162_mps__p22__8201__a6d650af",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__162_mps__p9__2501__f97e39cd"
+      ]
+    },
+    {
+      "id": "multi_hop_006",
+      "type": "multi_hop",
+      "question": "当事人对道路交通事故认定有异议的，申请复核的期限是多少日？上一级公安机关交通管理部门作出复核结论的期限是多少日？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p27__11001__44aab2c0"
+      ],
+      "top5": [
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p29__11501__aa4cbf60",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p27__10901__d6e08d20"
+      ],
+      "top20": [
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p27__10901__d6e08d20",
+        "scan__146_shigu__p26__10701__b498c536",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p29__11501__aa4cbf60",
+        "scan__146_shigu__p28__11201__512d3961",
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p29__11601__8aa0250c",
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p29__11401__d440c9cb",
+        "scan__146_shigu__p29__11801__7afe4932",
+        "scan__146_shigu__p29__11701__1402420e",
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__146_shigu__p27__11101__73a5e35c",
+        "scan__146_shigu__p24__9601__4dcffd35",
+        "scan__146_shigu__p28__11301__9768d31d",
+        "scan__146_shigu__p25__9901__05c60694",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+        "scan__146_shigu__p25__10001__ed292212"
+      ]
+    },
+    {
+      "id": "multi_hop_007",
+      "type": "multi_hop",
+      "question": "当事人申请公安机关交通管理部门调解损害赔偿的期限是多少日？参加损害赔偿调解的人员每方不得超过几人？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p32__13001__0d3e141c"
+      ],
+      "top5": [
+        "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+        "scan__146_shigu__p32__13001__0d3e141c",
+        "text__daojiaofa_shishi_tiaoli__p31__10501__a5f912f6",
+        "scan__146_shigu__p32__13101__58937f00",
+        "scan__146_shigu__p34__13601__2a98ae6a"
+      ],
+      "top20": [
+        "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+        "scan__146_shigu__p32__13001__0d3e141c",
+        "text__daojiaofa_shishi_tiaoli__p31__10501__a5f912f6",
+        "scan__146_shigu__p32__13101__58937f00",
+        "text__daojiaofa_shishi_tiaoli__p31__10701__d4c63343",
+        "scan__146_shigu__p34__13601__2a98ae6a",
+        "scan__146_shigu__p31__12901__02143ebf",
+        "scan__146_shigu__p30__12401__9c7ab257",
+        "scan__146_shigu__p31__12701__0d964283",
+        "text__daojiaofa__p8__8501__0ecfb59b",
+        "scan__146_shigu__p30__12301__f49fc185",
+        "scan__146_shigu__p33__13301__9936e041",
+        "scan__146_shigu__p32__13201__f83cf2a8",
+        "scan__146_shigu__p33__13501__3ff65d22",
+        "scan__146_shigu__p31__12801__f3b75a29",
+        "scan__146_shigu__p34__13701__1fd127ae",
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p31__12501__42485621",
+        "scan__146_shigu__p9__3301__b4608a91",
+        "scan__146_shigu__p19__7501__5728cd06"
+      ]
+    },
+    {
+      "id": "multi_hop_008",
+      "type": "multi_hop",
+      "question": "从事报废机动车回收活动应向哪个部门申请资质认定？机动车所有人办理报废注销登记时应向谁交售机动车？",
+      "gold_chunk_ids": [
+        "scan__baofei_huishou_scan__p3__901__9a80d2df",
+        "text__164_mps__p15__4401__6ef47cd5"
+      ],
+      "top5": [
+        "scan__baofei_huishou_scan__p3__901__9a80d2df",
+        "scan__baofei_huishou_scan__p6__2001__34c94147",
+        "scan__baofei_huishou_scan__p2__701__6886faa0",
+        "scan__baofei_huishou_scan__p6__2301__83b8a8d1",
+        "scan__baofei_huishou_scan__p7__2401__0d80f4e4"
+      ],
+      "top20": [
+        "scan__baofei_huishou_scan__p3__1101__b9222a9e",
+        "scan__baofei_huishou_scan__p3__901__9a80d2df",
+        "scan__baofei_huishou_scan__p4__1201__16a06e21",
+        "scan__baofei_huishou_scan__p2__701__6886faa0",
+        "text__daojiaofa_shishi_tiaoli__p4__1201__d5dce588",
+        "text__164_mps__p15__4401__6ef47cd5",
+        "scan__baofei_huishou_scan__p8__2801__d7386418",
+        "scan__baofei_huishou_scan__p2__801__8328fd8c",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4901__93f2c72d",
+        "scan__baofei_huishou_scan__p3__1001__c6bbb1db",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4701__bb271a48",
+        "scan__baofei_huishou_scan__p6__2001__34c94147",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4601__a8678117",
+        "web__shanghai_dengji_gongzuo_guifan__p1__5001__a24f57f3",
+        "scan__baofei_huishou_scan__p6__2301__83b8a8d1",
+        "scan__baofei_huishou_scan__p7__2401__0d80f4e4",
+        "scan__baofei_huishou_scan__p7__2501__62db2423",
+        "text__164_mps__p15__4301__5ad1a778",
+        "web__shanghai_dengji_gongzuo_guifan__p1__5101__781fd2ec",
+        "scan__baofei_huishou_scan__p8__2701__9e06a70b"
+      ]
+    },
+    {
+      "id": "multi_hop_009",
+      "type": "multi_hop",
+      "question": "《道路交通安全法》规定对累积记分达到规定分值的驾驶人如何处理？《记分管理办法》规定满12分后学习期限是多久？",
+      "gold_chunk_ids": [
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__163_jifen__p7__2201__a1206931"
+      ],
+      "top5": [
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__163_jifen__p9__3301__3944889c"
+      ],
+      "top20": [
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__163_jifen__p9__3301__3944889c",
+        "scan__baofei_huishou_scan__p1__301__e85cc16a",
+        "text__163_jifen__p2__301__1d8742cd",
+        "text__163_jifen__p1__101__6b335a44",
+        "text__163_jifen__p2__401__51fa2ade",
+        "text__163_jifen__p8__2701__b9e96223"
+      ]
+    },
+    {
+      "id": "multi_hop_010",
+      "type": "multi_hop",
+      "question": "GB 17761—2024 对电动自行车最高设计车速和塑料总质量占比分别有什么要求？",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p21__3001__4e37a2db"
+      ],
+      "top5": [
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p41__5301__739e62af"
+      ],
+      "top20": [
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p13__1801__ac2d8c8d",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p41__5301__739e62af",
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "text__gb17761_2024__p17__2301__0ebe3843",
+        "text__gb17761_2024__p12__1601__8597c61e",
+        "text__gb17761_2024__p22__3301__3776aac2",
+        "text__gb17761_2024__p41__5201__a7e28cee",
+        "text__gb17761_2024__p1__101__1edc27e3",
+        "text__gb17761_2024__p38__5001__e5eb1883",
+        "text__gb17761_2024__p10__1201__ff428bb5",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p7__701__5b4158b6"
+      ]
+    },
+    {
+      "id": "multi_hop_011",
+      "type": "multi_hop",
+      "question": "福州市通告中，C1、C3准驾车型科目二考试内容是什么？科目三考试里程要求不少于多少公里？",
+      "gold_chunk_ids": [
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "text__162_mps__p13__3901__30d2da60",
+        "text__162_mps__p12__3801__62119610",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "text__162_mps__p12__3601__d4048654"
+      ],
+      "top20": [
+        "text__162_mps__p13__3901__30d2da60",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "text__162_mps__p12__3501__53ae885c",
+        "text__162_mps__p12__3801__62119610",
+        "text__162_mps__p14__4301__0d8c6db2",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5101__5a900f55",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6401__b73525f0",
+        "text__162_mps__p15__5001__bbb5d317",
+        "text__162_mps__p15__4901__9e88dcab",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5001__08ad5e72",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "text__162_mps__p13__4101__2a8c478b",
+        "text__162_mps__p13__4201__63c352a4",
+        "text__162_mps__p14__4501__82243175",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "text__162_mps__p12__3601__d4048654",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4"
+      ]
+    },
+    {
+      "id": "multi_hop_012",
+      "type": "multi_hop",
+      "question": "申请小型汽车准驾车型驾驶证的最低年龄是多少？年龄在70周岁以上的驾驶人身体条件证明提交有什么要求？",
+      "gold_chunk_ids": [
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__162_mps__p24__8901__9bf377f5"
+      ],
+      "top5": [
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__162_mps__p22__8301__f1a3532d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__162_mps__p6__1801__0c883edb",
+        "text__162_mps__p19__7301__6ac44239"
+      ],
+      "top20": [
+        "text__162_mps__p22__8301__f1a3532d",
+        "text__162_mps__p24__8901__9bf377f5",
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__162_mps__p19__7301__6ac44239",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1201__7f9a8d89",
+        "text__162_mps__p6__1801__0c883edb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1202__d475e593",
+        "text__162_mps__p20__7501__ce2b5edc",
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__801__7149e5e7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "text__162_mps__p15__5001__bbb5d317",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "text__162_mps__p25__9501__9c21a262",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__162_mps__p8__2101__768d7726",
+        "text__162_mps__p11__3201__2d7b97db",
+        "text__162_mps__p10__3101__52dd215f",
+        "text__162_mps__p10__3001__eff940dc",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11401__02defd71"
+      ]
+    },
+    {
+      "id": "multi_hop_013",
+      "type": "multi_hop",
+      "question": "《校车安全管理条例》和《机动车登记规定》分别对校车安全技术检验周期作了什么规定？",
+      "gold_chunk_ids": [
+        "scan__xiaoche_scan__p5__2801__ceccd315",
+        "text__164_mps__p22__7201__3ef480ad"
+      ],
+      "top5": [
+        "scan__xiaoche_scan__p5__2801__ceccd315",
+        "text__164_mps__p22__7201__3ef480ad",
+        "text__164_mps__p4__1401__1969d79c",
+        "scan__xiaoche_scan__p5__3101__7c2924c3",
+        "scan__xiaoche_scan__p9__5601__aff4b183"
+      ],
+      "top20": [
+        "scan__xiaoche_scan__p5__2801__ceccd315",
+        "text__164_mps__p22__7201__3ef480ad",
+        "text__164_mps__p21__6801__4ca01527",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "scan__xiaoche_scan__p1__101__374c4852",
+        "scan__xiaoche_scan__p8__5101__f1095bab",
+        "text__164_mps__p21__7001__5d295c8d",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9901__1d244075",
+        "scan__xiaoche_scan__p9__5601__aff4b183",
+        "text__164_mps__p4__1401__1969d79c",
+        "text__162_mps__p27__10101__111c1d5a",
+        "text__daojiaofa__p10__10701__b218007d",
+        "scan__xiaoche_scan__p8__5001__32da9615",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12401__01e03edd",
+        "scan__xiaoche_scan__p2__701__1c9d80ef",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8701__b372cb99",
+        "scan__xiaoche_scan__p10__6201__e34c7258",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8901__ccb8041f",
+        "scan__xiaoche_scan__p5__3101__7c2924c3",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10301__8f8add5e"
+      ]
+    },
+    {
+      "id": "multi_hop_014",
+      "type": "multi_hop",
+      "question": "机动车驾驶人满分学习共几天？其中现场学习和网络学习的天数有什么要求？",
+      "gold_chunk_ids": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p7__2301__bd23f7b5"
+      ],
+      "top5": [
+        "text__163_jifen__p7__2301__bd23f7b5",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__162_mps__p21__8001__b27caffd"
+      ],
+      "top20": [
+        "text__163_jifen__p7__2301__bd23f7b5",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p3__601__a49191e0",
+        "text__163_jifen__p7__2101__ce1c50c0",
+        "text__163_jifen__p10__3501__58e0a35c",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "text__163_jifen__p9__3301__3944889c",
+        "text__163_jifen__p8__2801__7705aac2",
+        "text__daojiaofa_shishi_tiaoli__p7__2401__b2a7940e",
+        "text__daojiaofa_shishi_tiaoli__p9__2901__193623f4",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p8__2401__a9ddb839",
+        "text__163_jifen__p8__2501__6180dcd0",
+        "text__163_jifen__p8__2701__b9e96223",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__162_mps__p29__11201__3c1f39eb",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "text__157_chengxu__p39__8401__4a46141f"
+      ]
+    },
+    {
+      "id": "multi_hop_015",
+      "type": "multi_hop",
+      "question": "交强险条例规定保险公司在哪些情形下垫付抢救费用并有权追偿？道路交通事故社会救助基金在哪些情形下先行垫付？",
+      "gold_chunk_ids": [
+        "scan__jiaoqiangxian_scan__p8__3201__7bfb3526",
+        "scan__jiaoqiangxian_scan__p9__3601__34a88f5f"
+      ],
+      "top5": [
+        "scan__jiaoqiangxian_scan__p8__3201__7bfb3526",
+        "scan__jiaoqiangxian_scan__p9__3501__c4cf33b1",
+        "text__daojiaofa__p8__8601__a55f7e61",
+        "scan__jiaoqiangxian_scan__p9__3601__34a88f5f",
+        "scan__146_shigu__p16__6301__ad060239"
+      ],
+      "top20": [
+        "scan__jiaoqiangxian_scan__p9__3501__c4cf33b1",
+        "text__daojiaofa__p8__8601__a55f7e61",
+        "scan__146_shigu__p16__6301__ad060239",
+        "text__daojiaofa_shishi_tiaoli__p30__10101__30e5bbcf",
+        "scan__jiaoqiangxian_scan__p8__3201__7bfb3526",
+        "scan__jiaoqiangxian_scan__p11__4601__a54d024c",
+        "scan__jiaoqiangxian_scan__p11__4401__38fca0bf",
+        "scan__146_shigu__p18__7101__147eddaf",
+        "scan__jiaoqiangxian_scan__p10__4301__e8d43e9c",
+        "scan__146_shigu__p18__7201__4c564843",
+        "scan__jiaoqiangxian_scan__p9__3601__34a88f5f",
+        "scan__jiaoqiangxian_scan__p8__3401__dfc38f21",
+        "text__daojiaofa__p3__2001__83eb9f0f",
+        "scan__jiaoqiangxian_scan__p9__3701__3011fcc1",
+        "scan__146_shigu__p16__6401__0b8fd194",
+        "scan__jiaoqiangxian_scan__p14__5901__2012a158",
+        "scan__jiaoqiangxian_scan__p5__1601__c56e6b21",
+        "scan__jiaoqiangxian_scan__p12__5201__3ff83099",
+        "scan__jiaoqiangxian_scan__p9__3801__3daf1782",
+        "scan__jiaoqiangxian_scan__p11__4701__6241e123"
+      ]
+    },
+    {
+      "id": "table_001",
+      "type": "table",
+      "question": "北京市准驾车型及代号表中，代号 A1 对应的准驾车型和准驾车辆是什么？",
+      "gold_chunk_ids": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top5": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "text__162_mps__p15__4901__9e88dcab",
+        "text__162_mps__p5__1701__1ef998fb"
+      ],
+      "top20": [
+        "text__162_mps__p8__2101__768d7726",
+        "text__162_mps__p9__2301__e4bd3501",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__162_mps__p13__4101__2a8c478b",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "text__gb17761_2024__p21__3101__bede5448",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11401__02defd71",
+        "text__162_mps__p9__2401__4808fb80",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "text__162_mps__p12__3601__d4048654",
+        "text__162_mps__p14__4301__0d8c6db2",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1101__3b4d1109",
+        "text__162_mps__p15__4901__9e88dcab",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__163_jifen__p8__2801__7705aac2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11701__7b17bbb3",
+        "text__164_mps__p28__9801__e0ca3bba"
+      ]
+    },
+    {
+      "id": "table_002",
+      "type": "table",
+      "question": "北京市准驾车型及代号表中，代号 C6 的准驾车型名称及其准驾车辆是什么？",
+      "gold_chunk_ids": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top5": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "text__162_mps__p7__2001__2b05d59a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1202__d475e593",
+        "text__162_mps__p15__4901__9e88dcab"
+      ],
+      "top20": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__162_mps__p8__2101__768d7726",
+        "text__162_mps__p5__1701__1ef998fb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1201__7f9a8d89",
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1101__3b4d1109",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11401__02defd71",
+        "text__162_mps__p14__4301__0d8c6db2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p15__4901__9e88dcab",
+        "text__164_mps__p28__9801__e0ca3bba",
+        "text__162_mps__p9__2401__4808fb80",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7601__373fc29d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__162_mps__p7__2001__2b05d59a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11701__7b17bbb3",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1202__d475e593",
+        "text__gb17761_2024__p27__4001__058b87c1",
+        "text__162_mps__p15__5001__bbb5d317"
+      ]
+    },
+    {
+      "id": "table_003",
+      "type": "table",
+      "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目三道路驾驶技能考试里程要求不少于多少公里？",
+      "gold_chunk_ids": [
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "text__162_mps__p13__3901__30d2da60",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top20": [
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "text__162_mps__p13__3901__30d2da60",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6401__b73525f0",
+        "text__162_mps__p15__5001__bbb5d317",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5401__b35b146e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2701__c3dcd44b",
+        "text__162_mps__p14__4501__82243175",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p13__4001__353292cb"
+      ]
+    },
+    {
+      "id": "table_004",
+      "type": "table",
+      "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目二考试内容包括哪些项目？",
+      "gold_chunk_ids": [
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top20": [
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "text__162_mps__p12__3501__53ae885c",
+        "text__162_mps__p12__3801__62119610",
+        "text__162_mps__p13__3901__30d2da60",
+        "text__162_mps__p15__4901__9e88dcab",
+        "text__162_mps__p14__4301__0d8c6db2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5101__5a900f55",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "text__162_mps__p12__3701__b7ff52b7",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__162_mps__p14__4501__82243175",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6401__b73525f0",
+        "text__162_mps__p13__4101__2a8c478b",
+        "text__162_mps__p14__4401__b0ca8f6e"
+      ]
+    },
+    {
+      "id": "table_005",
+      "type": "table",
+      "question": "福州市通告中，A1、A2、A3、B1、B2 准驾车型科目三道路驾驶技能考试项目包括哪些？",
+      "gold_chunk_ids": [
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__162_mps__p13__3901__30d2da60"
+      ],
+      "top20": [
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__fuzhou_kaoshi_neirong__p1__301__9449b305",
+        "table__fuzhou_kaoshi_neirong__p1__201__5f2d489d",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "text__162_mps__p13__3901__30d2da60",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6401__b73525f0",
+        "text__162_mps__p15__5001__bbb5d317",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5401__b35b146e",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5001__08ad5e72",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__162_mps__p13__4001__353292cb",
+        "text__162_mps__p14__4501__82243175",
+        "text__162_mps__p12__3801__62119610"
+      ]
+    },
+    {
+      "id": "table_006",
+      "type": "table",
+      "question": "福州市通告的准驾车型表中，代号 C1 准予驾驶的其他准驾车型包括哪些？",
+      "gold_chunk_ids": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top5": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "text__162_mps__p4__1401__489078b2",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c"
+      ],
+      "top20": [
+        "table__fuzhou_kaoshi_neirong__p1__102__2fa4dca7",
+        "table__fuzhou_kaoshi_neirong__p1__401__b43b7c1c",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__162_mps__p8__2101__768d7726",
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1201__7f9a8d89",
+        "text__162_mps__p15__5001__bbb5d317",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02",
+        "text__162_mps__p20__7501__ce2b5edc",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1101__3b4d1109",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11701__7b17bbb3",
+        "text__162_mps__p4__1401__489078b2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__162_mps__p7__2001__2b05d59a",
+        "text__162_mps__p12__3601__d4048654",
+        "text__162_mps__p13__4101__2a8c478b",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6901__5b0e1cdb"
+      ]
+    },
+    {
+      "id": "table_007",
+      "type": "table",
+      "question": "绍兴市车辆管理所收费目录中，汽车号牌（反光）的收费标准是多少元/副？",
+      "gold_chunk_ids": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+      ],
+      "top5": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719"
+      ],
+      "top20": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "text__164_mps__p24__8201__bd4d00b2",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "web__shanghai_dengji_gongzuo_guifan__p1__11001__ef771696",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "text__164_mps__p19__5701__9cca9852",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "web__shanghai_dengji_gongzuo_guifan__p1__11301__480ab6ac",
+        "text__daojiaofa__p10__10701__b218007d",
+        "web__shanghai_dengji_gongzuo_guifan__p1__11901__dae643b7"
+      ]
+    },
+    {
+      "id": "table_008",
+      "type": "table",
+      "question": "绍兴市车辆管理所收费目录中，汽车驾驶人科目二场地驾驶技能考试收费标准是多少元/人次？",
+      "gold_chunk_ids": [
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6"
+      ],
+      "top5": [
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+      ],
+      "top20": [
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "text__162_mps__p14__4501__82243175",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5101__5a900f55",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__2701__c3dcd44b",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+      ]
+    },
+    {
+      "id": "table_009",
+      "type": "table",
+      "question": "南宁市收费公示中，汽车反光号牌的收费标准是多少元/副？",
+      "gold_chunk_ids": [
+        "table__nanning_jiaojing_shoufei__p1__101__75441719"
+      ],
+      "top5": [
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb"
+      ],
+      "top20": [
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "text__daojiaofa__p10__10701__b218007d",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "text__164_mps__p24__8201__bd4d00b2",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "text__daojiaofa__p11__11001__e5bd6a7c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "text__daojiaofa__p12__11901__c2aac622",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10801__9c778027",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6901__5b0e1cdb"
+      ]
+    },
+    {
+      "id": "table_010",
+      "type": "table",
+      "question": "南宁市收费公示中，电动自行车牌证收费合计多少元/辆？其中号牌工本费和行驶证工本费各是多少？",
+      "gold_chunk_ids": [
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f"
+      ],
+      "top5": [
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+      ],
+      "top20": [
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "web__chifeng_dianzixing_che_dengji__p1__301__1c5132ed",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "web__chifeng_dianzixing_che_dengji__p1__201__0b4b8af0",
+        "text__gb17761_2024__p10__1201__ff428bb5",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "web__huhehaote_dianzixing_che_tonggao__p1__201__511f3365",
+        "web__chifeng_dianzixing_che_dengji__p1__101__0df48ca6",
+        "text__164_mps__p19__5801__fc5c6868",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "table__kunming_cheguansuo_shoufei__p1__201__a9a90ce4"
+      ]
+    },
+    {
+      "id": "table_011",
+      "type": "table",
+      "question": "昆明市车辆管理所收费项目中，机动车行驶证工本费的收费标准是多少元/本？",
+      "gold_chunk_ids": [
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f"
+      ],
+      "top5": [
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1"
+      ],
+      "top20": [
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__kunming_cheguansuo_shoufei__p1__201__a9a90ce4",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "text__daojiaofa__p10__10701__b218007d",
+        "text__162_mps__p3__501__bf3a8e24",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6701__b7513cf2",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__17101__c3f4c558",
+        "text__daojiaofa__p2__1601__d06e0b26"
+      ]
+    },
+    {
+      "id": "table_012",
+      "type": "table",
+      "question": "昆明市车辆管理所收费项目中，汽车（含轮式自行机械车）道路驾驶考试费（科目三）是多少元/人次？",
+      "gold_chunk_ids": [
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c"
+      ],
+      "top5": [
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+      ],
+      "top20": [
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__kunming_cheguansuo_shoufei__p1__201__a9a90ce4",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "text__162_mps__p12__3501__53ae885c",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "text__162_mps__p12__3801__62119610",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "text__162_mps__p13__3901__30d2da60",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "text__162_mps__p15__5001__bbb5d317",
+        "text__162_mps__p15__4901__9e88dcab"
+      ]
+    },
+    {
+      "id": "table_013",
+      "type": "table",
+      "question": "济源市公安交通管理收费项目中，汽车年度检测检验（含移动检测）的收费标准是多少元/次？",
+      "gold_chunk_ids": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+      ],
+      "top5": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "scan__146_shigu__p18__7401__d3c93c30",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+      ],
+      "top20": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "text__daojiaofa__p10__10701__b218007d",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "scan__146_shigu__p18__7401__d3c93c30",
+        "text__daojiaofa__p2__1601__d06e0b26",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__6501__aae8c1c8",
+        "table__kunming_cheguansuo_shoufei__p1__201__a9a90ce4",
+        "text__gb17761_2024__p22__3301__3776aac2"
+      ]
+    },
+    {
+      "id": "table_014",
+      "type": "table",
+      "question": "济源市公安交通管理收费项目中，申请C型驾照实际道路驾驶（道路驾驶技能考试）收费标准是多少元/人次？",
+      "gold_chunk_ids": [
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d"
+      ],
+      "top5": [
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36"
+      ],
+      "top20": [
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "text__162_mps__p14__4401__b0ca8f6e",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__fuzhou_kaoshi_neirong__p1__501__ba65cec3",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6201__734ecd1e",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10301__9c2111f0"
+      ]
+    },
+    {
+      "id": "table_015",
+      "type": "table",
+      "question": "济源市公安交通管理收费项目中，单独补发安装号牌架时，铁质号牌架和铝合金号牌架每只分别收费多少元？",
+      "gold_chunk_ids": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+      ],
+      "top5": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+      ],
+      "top20": [
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__jiyuan_jiaoguan_shoufei__p1__101__83b41bb1",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+        "text__daojiaofa__p9__9301__1e68f95a",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "text__164_mps__p19__5801__fc5c6868",
+        "text__164_mps__p9__2501__22484a3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "text__daojiaofa__p10__10701__b218007d",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "text__daojiaofa__p10__10501__0bf2a676",
+        "text__164_mps__p19__5901__a7add56b",
+        "text__164_mps__p19__5701__9cca9852",
+        "text__daojiaofa__p11__11001__e5bd6a7c"
+      ]
+    },
+    {
+      "id": "scan_001",
+      "type": "scan",
+      "question": "当事人对道路交通事故认定有异议的，可以自道路交通事故认定书送达之日起多少日内提出书面复核申请？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p26__10601__dbec15dc"
+      ],
+      "top5": [
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "scan__146_shigu__p27__11001__44aab2c0"
+      ],
+      "top20": [
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p26__10701__b498c536",
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p24__9601__4dcffd35",
+        "scan__146_shigu__p10__3901__aa6232f5",
+        "scan__146_shigu__p29__11601__8aa0250c",
+        "scan__146_shigu__p26__10501__0b1ff54c",
+        "scan__146_shigu__p23__9101__7f4f3a15",
+        "scan__146_shigu__p22__8701__984bca55",
+        "scan__146_shigu__p11__4001__b9dd0bc8",
+        "scan__146_shigu__p26__10201__7130afa3",
+        "text__daojiaofa_shishi_tiaoli__p31__10501__a5f912f6",
+        "scan__146_shigu__p27__10901__d6e08d20",
+        "scan__146_shigu__p29__11501__aa4cbf60",
+        "scan__146_shigu__p27__11101__73a5e35c",
+        "scan__146_shigu__p25__9801__a98243cf",
+        "scan__146_shigu__p29__11401__d440c9cb"
+      ]
+    },
+    {
+      "id": "scan_002",
+      "type": "scan",
+      "question": "上一级公安机关交通管理部门自受理复核申请之日起多少日内作出复核结论？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p27__11001__44aab2c0"
+      ],
+      "top5": [
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p29__11501__aa4cbf60",
+        "scan__146_shigu__p27__10901__d6e08d20",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p26__10701__b498c536"
+      ],
+      "top20": [
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p29__11501__aa4cbf60",
+        "scan__146_shigu__p26__10701__b498c536",
+        "scan__146_shigu__p27__10801__305f681a",
+        "scan__146_shigu__p29__11701__1402420e",
+        "scan__146_shigu__p27__10901__d6e08d20",
+        "scan__146_shigu__p29__11801__7afe4932",
+        "scan__146_shigu__p28__11201__512d3961",
+        "scan__146_shigu__p29__11601__8aa0250c",
+        "scan__146_shigu__p31__12601__519a582c",
+        "scan__146_shigu__p29__11401__d440c9cb",
+        "scan__146_shigu__p27__11101__73a5e35c",
+        "scan__146_shigu__p26__10601__dbec15dc",
+        "scan__146_shigu__p28__11301__9768d31d",
+        "scan__146_shigu__p32__13101__58937f00",
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+        "text__164_mps__p10__2701__78251245",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "scan__jiaoqiangxian_scan__p10__4001__4737df23"
+      ]
+    },
+    {
+      "id": "scan_003",
+      "type": "scan",
+      "question": "道路交通事故检验、鉴定完成的期限一般不得超过多少日？经批准最长不得超过多少日？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p19__7501__5728cd06"
+      ],
+      "top5": [
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__146_shigu__p25__10001__ed292212",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "text__157_chengxu__p2__205__4d40ab07",
+        "scan__146_shigu__p21__8501__bafbf7ee"
+      ],
+      "top20": [
+        "scan__146_shigu__p19__7501__5728cd06",
+        "scan__146_shigu__p25__10001__ed292212",
+        "scan__146_shigu__p21__8301__b9b63d09",
+        "scan__146_shigu__p20__7901__3f03f6d5",
+        "scan__146_shigu__p23__9101__7f4f3a15",
+        "scan__146_shigu__p21__8201__7e838081",
+        "scan__146_shigu__p18__7301__c2c3be54",
+        "text__daojiaofa_shishi_tiaoli__p6__1901__cf1c2b71",
+        "text__157_chengxu__p2__205__4d40ab07",
+        "text__164_mps__p18__5501__9d5f2d3f",
+        "scan__146_shigu__p20__8001__de500aa8",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "scan__146_shigu__p21__8101__36237025",
+        "scan__xiaoche_scan__p8__4801__ef004aeb",
+        "text__daojiaofa_shishi_tiaoli__p31__10401__92dfe780",
+        "text__157_chengxu__p34__6101__bc0d2db8",
+        "scan__146_shigu__p21__8501__bafbf7ee",
+        "text__daojiaofa_shishi_tiaoli__p31__10601__13dc9690",
+        "text__157_chengxu__p24__3701__93b6ae05",
+        "scan__146_shigu__p1__101__3e48a025"
+      ]
+    },
+    {
+      "id": "scan_004",
+      "type": "scan",
+      "question": "哪些道路交通事故可以适用简易程序处理？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p9__3501__88a5cdea"
+      ],
+      "top5": [
+        "scan__146_shigu__p4__901__9b377713",
+        "scan__146_shigu__p9__3501__88a5cdea",
+        "scan__146_shigu__p3__801__101d256b",
+        "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+        "scan__146_shigu__p10__3701__503005a3"
+      ],
+      "top20": [
+        "scan__146_shigu__p9__3501__88a5cdea",
+        "scan__146_shigu__p3__801__101d256b",
+        "scan__146_shigu__p4__901__9b377713",
+        "scan__146_shigu__p9__3601__cf9873bb",
+        "scan__146_shigu__p9__3401__ede65db1",
+        "text__157_chengxu__p40__8801__c7dc8d88",
+        "scan__146_shigu__p36__15001__28fb22c8",
+        "scan__146_shigu__p34__13901__86bc551b",
+        "text__157_chengxu__p33__6001__a2d514c7",
+        "scan__146_shigu__p11__4301__0ca8243f",
+        "scan__146_shigu__p10__3701__503005a3",
+        "scan__146_shigu__p4__1201__8489d8e7",
+        "text__157_chengxu__p30__5101__613e40a6",
+        "scan__146_shigu__p3__501__2b5b096c",
+        "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+        "scan__146_shigu__p37__15201__88e161d3",
+        "scan__146_shigu__p10__3901__aa6232f5",
+        "scan__146_shigu__p4__1301__061f9b90",
+        "text__157_chengxu__p30__5201__b5401239",
+        "scan__146_shigu__p11__4401__0ad57bd5"
+      ]
+    },
+    {
+      "id": "scan_005",
+      "type": "scan",
+      "question": "除简易程序外，交通警察调查道路交通事故时不得少于几人？",
+      "gold_chunk_ids": [
+        "scan__146_shigu__p11__4101__407c4e79"
+      ],
+      "top5": [
+        "scan__146_shigu__p11__4101__407c4e79",
+        "scan__146_shigu__p14__5701__0692553c",
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "text__157_chengxu__p16__1201__58a21390",
+        "scan__146_shigu__p11__4301__0ca8243f"
+      ],
+      "top20": [
+        "scan__146_shigu__p9__3601__cf9873bb",
+        "scan__146_shigu__p4__901__9b377713",
+        "scan__146_shigu__p11__4101__407c4e79",
+        "scan__146_shigu__p3__801__101d256b",
+        "scan__146_shigu__p11__4201__b4395a6d",
+        "scan__146_shigu__p9__3501__88a5cdea",
+        "scan__146_shigu__p14__5701__0692553c",
+        "text__157_chengxu__p16__1201__58a21390",
+        "scan__146_shigu__p38__15401__fc153105",
+        "text__daojiaofa__p8__8001__d746a970",
+        "scan__146_shigu__p12__4901__c5e61a58",
+        "scan__146_shigu__p27__11001__44aab2c0",
+        "scan__146_shigu__p11__4501__dcb46417",
+        "scan__146_shigu__p37__15201__88e161d3",
+        "scan__146_shigu__p10__3701__503005a3",
+        "text__daojiaofa__p9__9101__c30af1fd",
+        "scan__146_shigu__p34__14001__d1c68b47",
+        "scan__146_shigu__p35__14101__8553e4a9",
+        "scan__146_shigu__p11__4301__0ca8243f",
+        "scan__146_shigu__p11__4401__0ad57bd5"
+      ]
+    },
+    {
+      "id": "scan_006",
+      "type": "scan",
+      "question": "机动车交通事故责任强制保险的保险期间一般为多久？",
+      "gold_chunk_ids": [
+        "scan__jiaoqiangxian_scan__p7__2801__fff46854"
+      ],
+      "top5": [
+        "scan__jiaoqiangxian_scan__p7__2901__00f62fbf",
+        "scan__jiaoqiangxian_scan__p7__2801__fff46854",
+        "scan__jiaoqiangxian_scan__p15__6401__524166f7",
+        "scan__jiaoqiangxian_scan__p14__6301__60b189b5",
+        "scan__jiaoqiangxian_scan__p7__2701__722bbc02"
+      ],
+      "top20": [
+        "scan__jiaoqiangxian_scan__p7__2801__fff46854",
+        "scan__jiaoqiangxian_scan__p7__2901__00f62fbf",
+        "scan__jiaoqiangxian_scan__p3__1201__8a87f383",
+        "scan__jiaoqiangxian_scan__p2__701__ab2817a5",
+        "scan__jiaoqiangxian_scan__p8__3101__95070181",
+        "scan__jiaoqiangxian_scan__p2__601__c18925d3",
+        "scan__jiaoqiangxian_scan__p7__3001__458b62d9",
+        "scan__jiaoqiangxian_scan__p15__6401__524166f7",
+        "scan__jiaoqiangxian_scan__p14__6301__60b189b5",
+        "scan__jiaoqiangxian_scan__p8__3201__7bfb3526",
+        "scan__jiaoqiangxian_scan__p7__2701__722bbc02",
+        "scan__jiaoqiangxian_scan__p6__2301__7a23d180",
+        "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+        "scan__jiaoqiangxian_scan__p3__1101__da67924e",
+        "scan__jiaoqiangxian_scan__p12__5101__8e18b68c",
+        "scan__jiaoqiangxian_scan__p6__2201__c3dbade7",
+        "scan__jiaoqiangxian_scan__p1__101__e7d8f2d0",
+        "scan__jiaoqiangxian_scan__p7__2601__d4836931",
+        "scan__jiaoqiangxian_scan__p13__5401__c47e00f6",
+        "scan__jiaoqiangxian_scan__p7__2501__74aa3892"
+      ]
+    },
+    {
+      "id": "scan_007",
+      "type": "scan",
+      "question": "投保人对重要事项未履行如实告知义务的，保险公司解除合同前应书面通知，投保人应当自收到通知之日起几日内履行如实告知义务？",
+      "gold_chunk_ids": [
+        "scan__jiaoqiangxian_scan__p6__2101__e9ec0fac"
+      ],
+      "top5": [
+        "scan__jiaoqiangxian_scan__p6__2101__e9ec0fac",
+        "scan__jiaoqiangxian_scan__p5__1701__ddbb5273",
+        "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+        "scan__jiaoqiangxian_scan__p10__4001__4737df23",
+        "scan__jiaoqiangxian_scan__p6__2401__2ca61671"
+      ],
+      "top20": [
+        "scan__jiaoqiangxian_scan__p6__2101__e9ec0fac",
+        "scan__jiaoqiangxian_scan__p5__1701__ddbb5273",
+        "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+        "scan__jiaoqiangxian_scan__p10__4001__4737df23",
+        "scan__jiaoqiangxian_scan__p10__3901__c5a5e4bb",
+        "scan__jiaoqiangxian_scan__p5__1601__c56e6b21",
+        "scan__jiaoqiangxian_scan__p4__1501__3be69cf0",
+        "scan__146_shigu__p16__6301__ad060239",
+        "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+        "scan__jiaoqiangxian_scan__p12__5201__3ff83099",
+        "scan__jiaoqiangxian_scan__p6__2401__2ca61671",
+        "scan__jiaoqiangxian_scan__p7__2501__74aa3892",
+        "scan__jiaoqiangxian_scan__p13__5801__1a2200c0",
+        "scan__jiaoqiangxian_scan__p6__2301__7a23d180",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9701__72a66fa4",
+        "text__162_mps__p4__901__38f3f75e",
+        "scan__jiaoqiangxian_scan__p15__6401__524166f7",
+        "scan__jiaoqiangxian_scan__p6__2201__c3dbade7",
+        "text__164_mps__p4__901__3f45726b",
+        "scan__jiaoqiangxian_scan__p14__6301__60b189b5"
+      ]
+    },
+    {
+      "id": "scan_008",
+      "type": "scan",
+      "question": "《校车安全管理条例》所称校车是指什么车辆？",
+      "gold_chunk_ids": [
+        "scan__xiaoche_scan__p1__401__7aaa791c"
+      ],
+      "top5": [
+        "scan__xiaoche_scan__p1__401__7aaa791c",
+        "scan__xiaoche_scan__p1__101__374c4852",
+        "scan__xiaoche_scan__p3__1501__2b0a7cdd",
+        "scan__xiaoche_scan__p6__3701__d588a981",
+        "scan__xiaoche_scan__p9__5601__aff4b183"
+      ],
+      "top20": [
+        "scan__xiaoche_scan__p1__401__7aaa791c",
+        "scan__xiaoche_scan__p3__1501__2b0a7cdd",
+        "scan__baofei_huishou_scan__p1__301__e85cc16a",
+        "scan__xiaoche_scan__p9__5901__a3d2886d",
+        "scan__xiaoche_scan__p1__101__374c4852",
+        "scan__xiaoche_scan__p6__4001__7cef9f5f",
+        "text__164_mps__p21__6801__4ca01527",
+        "scan__xiaoche_scan__p6__3801__0994c16a",
+        "text__162_mps__p32__12401__6b8fea1c",
+        "scan__xiaoche_scan__p8__5101__f1095bab",
+        "text__164_mps__p21__7001__5d295c8d",
+        "scan__xiaoche_scan__p5__3101__7c2924c3",
+        "text__163_jifen__p11__4101__c829d10e",
+        "scan__xiaoche_scan__p9__5601__aff4b183",
+        "scan__jiaoqiangxian_scan__p2__601__c18925d3",
+        "scan__xiaoche_scan__p4__2001__66bcb6f3",
+        "text__164_mps__p32__10701__a8558a62",
+        "scan__xiaoche_scan__p6__3701__d588a981",
+        "text__164_mps__p32__10501__88b1603e",
+        "scan__xiaoche_scan__p3__1601__0b119c8a"
+      ]
+    },
+    {
+      "id": "scan_009",
+      "type": "scan",
+      "question": "《校车安全管理条例》规定校车应当多久进行一次机动车安全技术检验？",
+      "gold_chunk_ids": [
+        "scan__xiaoche_scan__p5__2801__ceccd315"
+      ],
+      "top5": [
+        "scan__xiaoche_scan__p5__2801__ceccd315",
+        "text__164_mps__p22__7201__3ef480ad",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9301__2fc0bb57",
+        "text__164_mps__p4__1401__1969d79c",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a"
+      ],
+      "top20": [
+        "scan__xiaoche_scan__p5__2801__ceccd315",
+        "text__164_mps__p22__7201__3ef480ad",
+        "text__164_mps__p21__6801__4ca01527",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9301__2fc0bb57",
+        "scan__xiaoche_scan__p1__101__374c4852",
+        "scan__xiaoche_scan__p5__3101__7c2924c3",
+        "scan__xiaoche_scan__p9__5601__aff4b183",
+        "text__162_mps__p27__10101__111c1d5a",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "text__164_mps__p4__1401__1969d79c",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9901__1d244075",
+        "scan__xiaoche_scan__p8__5101__f1095bab",
+        "text__164_mps__p21__7001__5d295c8d",
+        "text__162_mps__p27__10201__bc5aeec9",
+        "text__daojiaofa_shishi_tiaoli__p6__1801__6474eb22",
+        "scan__xiaoche_scan__p8__5001__32da9615",
+        "text__daojiaofa__p10__10701__b218007d",
+        "scan__xiaoche_scan__p12__7901__5b8a12fc",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9501__a9ae40f1",
+        "text__daojiaofa__p2__1601__d06e0b26"
+      ]
+    },
+    {
+      "id": "scan_010",
+      "type": "scan",
+      "question": "《报废机动车回收管理办法》自何时起施行？",
+      "gold_chunk_ids": [
+        "scan__baofei_huishou_scan__p1__101__d521766e"
+      ],
+      "top5": [
+        "scan__baofei_huishou_scan__p1__101__d521766e",
+        "scan__baofei_huishou_scan__p9__3401__a2ebb8a7",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "text__163_jifen__p11__4201__1509d7b3",
+        "text__164_mps__p32__10801__8e961266"
+      ],
+      "top20": [
+        "scan__baofei_huishou_scan__p1__101__d521766e",
+        "scan__baofei_huishou_scan__p9__3401__a2ebb8a7",
+        "scan__baofei_huishou_scan__p1__301__e85cc16a",
+        "scan__baofei_huishou_scan__p1__201__7397a3de",
+        "scan__baofei_huishou_scan__p9__3301__5c120daa",
+        "scan__baofei_huishou_scan__p4__1201__16a06e21",
+        "scan__baofei_huishou_scan__p8__2801__d7386418",
+        "scan__baofei_huishou_scan__p1__501__7e8c5b73",
+        "scan__baofei_huishou_scan__p6__2001__34c94147",
+        "text__daojiaofa_shishi_tiaoli__p36__12901__98a6301a",
+        "text__163_jifen__p11__4201__1509d7b3",
+        "scan__baofei_huishou_scan__p1__401__a147c886",
+        "text__163_jifen__p1__101__6b335a44",
+        "scan__baofei_huishou_scan__p8__3001__7ce47292",
+        "scan__baofei_huishou_scan__p9__3201__690e1e3e",
+        "text__164_mps__p32__10801__8e961266",
+        "scan__baofei_huishou_scan__p2__701__6886faa0",
+        "scan__baofei_huishou_scan__p7__2501__62db2423",
+        "scan__baofei_huishou_scan__p3__1101__b9222a9e",
+        "scan__baofei_huishou_scan__p3__901__9a80d2df"
+      ]
+    },
+    {
+      "id": "colloquial_001",
+      "type": "colloquial",
+      "question": "闯红灯扣几分",
+      "gold_chunk_ids": [
+        "text__163_jifen__p4__1301__0cdd1f46"
+      ],
+      "top5": [
+        "text__163_jifen__p4__1301__0cdd1f46",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__163_jifen__p3__1001__694402ce",
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p6__1601__865d250b"
+      ],
+      "top20": [
+        "text__163_jifen__p3__1001__694402ce",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__163_jifen__p3__1101__79940675",
+        "text__daojiaofa_shishi_tiaoli__p12__4401__5353cf68",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p4__1301__0cdd1f46",
+        "text__163_jifen__p6__1701__fd98f201",
+        "text__daojiaofa__p7__7101__aa8f8230",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p10__3401__d7894c07",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p6__1601__865d250b",
+        "text__163_jifen__p9__3201__acb7bdb8",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__daojiaofa_shishi_tiaoli__p13__4601__a3a97a24",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__daojiaofa_shishi_tiaoli__p16__5801__795ff9ac",
+        "text__163_jifen__p2__201__7a413087",
+        "text__daojiaofa__p6__5101__5a7fba49",
+        "text__163_jifen__p3__901__575a6d3b"
+      ]
+    },
+    {
+      "id": "colloquial_002",
+      "type": "colloquial",
+      "question": "车子年检去哪办",
+      "gold_chunk_ids": [
+        "text__164_mps__p20__6301__4ac67cae"
+      ],
+      "top5": [
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "text__164_mps__p20__6301__4ac67cae",
+        "web__shanghai_dengji_gongzuo_guifan__p1__5701__c2b35065",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__14401__2b41fb44",
+        "web__shanghai_dengji_gongzuo_guifan__p1__13101__4b5b25fe"
+      ],
+      "top20": [
+        "text__daojiaofa__p2__1601__d06e0b26",
+        "web__shanghai_dengji_gongzuo_guifan__p1__6901__25b56327",
+        "text__162_mps__p22__8301__f1a3532d",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9001__185a53b5",
+        "text__164_mps__p20__6301__4ac67cae",
+        "text__164_mps__p20__6401__e968dbad",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4801__07992ba4",
+        "web__shanghai_dengji_gongzuo_guifan__p1__13501__83248ae5",
+        "web__shanghai_dengji_gongzuo_guifan__p1__5701__c2b35065",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9101__756143c1",
+        "web__shanghai_dengji_gongzuo_guifan__p1__11201__0e92ce42",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8801__85d1c947",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13701__1b0e2f7b",
+        "text__daojiaofa__p4__2701__5b79cb84",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__14401__2b41fb44",
+        "web__shanghai_dengji_gongzuo_guifan__p1__4301__60d99594",
+        "scan__xiaoche_scan__p6__3601__9cf2a15a",
+        "web__shanghai_dengji_gongzuo_guifan__p1__1701__e0009d4d",
+        "web__shanghai_dengji_gongzuo_guifan__p1__13101__4b5b25fe",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7701__74046ff7"
+      ]
+    },
+    {
+      "id": "colloquial_003",
+      "type": "colloquial",
+      "question": "不戴头盔罚多少钱",
+      "gold_chunk_ids": [
+        "text__daojiaofa__p9__10201__f9b45ad1"
+      ],
+      "top5": [
+        "text__163_jifen__p6__1601__865d250b",
+        "text__daojiaofa__p10__10301__ebebfd49",
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__daojiaofa__p11__11201__ee8e2249",
+        "text__daojiaofa__p9__10201__f9b45ad1"
+      ],
+      "top20": [
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__163_jifen__p6__1601__865d250b",
+        "text__daojiaofa__p10__10301__ebebfd49",
+        "text__daojiaofa__p9__10201__f9b45ad1",
+        "text__163_jifen__p10__3401__94e5cc2d",
+        "text__daojiaofa_shishi_tiaoli__p34__12201__9d452c7d",
+        "text__daojiaofa__p12__12001__001e07c3",
+        "text__daojiaofa__p10__10701__b218007d",
+        "text__gb17761_2024__p26__3801__7130b488",
+        "text__daojiaofa__p9__9901__e387ed10",
+        "text__daojiaofa__p9__9801__82081287",
+        "text__daojiaofa__p11__11201__ee8e2249",
+        "text__157_chengxu__p36__6801__35375a6e",
+        "text__daojiaofa__p9__10101__8db80349",
+        "text__daojiaofa__p13__12701__00e0ed71",
+        "text__157_chengxu__p16__1101__6b6dc932",
+        "text__163_jifen__p10__3501__58e0a35c",
+        "text__157_chengxu__p16__1001__d2b36f1e",
+        "text__daojiaofa__p10__10401__055c0b8e",
+        "text__daojiaofa__p9__10001__f9162321"
+      ]
+    },
+    {
+      "id": "colloquial_004",
+      "type": "colloquial",
+      "question": "号牌丢了怎么补办",
+      "gold_chunk_ids": [
+        "text__164_mps__p19__5901__a7add56b"
+      ],
+      "top5": [
+        "web__shanghai_dengji_gongzuo_guifan__p1__8101__fb65c3f8",
+        "text__164_mps__p19__5901__a7add56b",
+        "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+        "text__164_mps__p19__5701__9cca9852",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70"
+      ],
+      "top20": [
+        "text__daojiaofa__p10__10801__b5a3e33e",
+        "text__164_mps__p19__5901__a7add56b",
+        "text__164_mps__p20__6101__615585ce",
+        "text__164_mps__p24__8201__bd4d00b2",
+        "text__164_mps__p19__5701__9cca9852",
+        "text__164_mps__p19__5801__fc5c6868",
+        "scan__jiaoqiangxian_scan__p13__5501__d4519534",
+        "text__164_mps__p19__6001__27c3124b",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__157_chengxu__p24__3701__93b6ae05",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8101__fb65c3f8",
+        "text__gb17761_2024__p5__601__5d022d74",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70",
+        "text__daojiaofa__p11__10901__8295b241",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8501__661892b5",
+        "web__shanghai_dengji_gongzuo_guifan__p1__101__d5c90b67",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__101__5697d40a",
+        "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+        "text__daojiaofa_shishi_tiaoli__p34__12001__0125b672",
+        "text__164_mps__p23__7701__eb0d2e22"
+      ]
+    },
+    {
+      "id": "colloquial_005",
+      "type": "colloquial",
+      "question": "换驾驶证要啥材料",
+      "gold_chunk_ids": [
+        "text__162_mps__p19__7101__60ef5df5"
+      ],
+      "top5": [
+        "text__162_mps__p19__7101__60ef5df5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9201__d635f2c9",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13501__73aae98e"
+      ],
+      "top20": [
+        "text__162_mps__p19__7101__60ef5df5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9201__d635f2c9",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13501__73aae98e",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8901__776c4d05",
+        "text__162_mps__p20__7401__6790e020",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8801__b5901a93",
+        "text__162_mps__p21__7901__0e148e36",
+        "text__162_mps__p23__8501__9e7442c0",
+        "text__162_mps__p31__11801__3fe3d69d",
+        "text__162_mps__p21__7801__51bc2286",
+        "text__162_mps__p19__7201__eb3ad1bf",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "text__164_mps__p19__6001__27c3124b",
+        "text__162_mps__p4__901__38f3f75e",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8201__dc5c4f9f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10801__c1003c9c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9"
+      ]
+    },
+    {
+      "id": "colloquial_006",
+      "type": "colloquial",
+      "question": "摩托车不戴头盔扣几分",
+      "gold_chunk_ids": [
+        "text__163_jifen__p6__1601__865d250b"
+      ],
+      "top5": [
+        "text__163_jifen__p6__1601__865d250b",
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p3__1201__8b4e31be"
+      ],
+      "top20": [
+        "text__163_jifen__p6__1601__865d250b",
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p10__3501__58e0a35c",
+        "text__163_jifen__p3__1201__8b4e31be",
+        "text__daojiaofa__p4__2901__fae44faf",
+        "text__163_jifen__p10__3401__94e5cc2d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5001__08ad5e72",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__gb17761_2024__p26__3801__7130b488",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__162_mps__p4__1401__489078b2",
+        "text__163_jifen__p6__1701__fd98f201",
+        "text__162_mps__p12__3501__53ae885c",
+        "text__163_jifen__p9__3001__76362bc2"
+      ]
+    },
+    {
+      "id": "colloquial_007",
+      "type": "colloquial",
+      "question": "实习期多长时间",
+      "gold_chunk_ids": [
+        "text__162_mps__p23__8601__ee65dc15"
+      ],
+      "top5": [
+        "text__162_mps__p23__8601__ee65dc15",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "text__163_jifen__p7__2301__bd23f7b5",
+        "text__162_mps__p23__8701__6521d4e0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598"
+      ],
+      "top20": [
+        "text__162_mps__p23__8601__ee65dc15",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "text__162_mps__p24__9001__66cac260",
+        "text__162_mps__p23__8701__6521d4e0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11501__5aadd096",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11601__119d7598",
+        "text__162_mps__p29__11001__e98fa08f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__163_jifen__p9__3001__76362bc2",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "text__162_mps__p19__6801__a56f250e",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "text__daojiaofa__p4__2701__5b79cb84",
+        "text__163_jifen__p7__2201__a1206931",
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8001__04e53db9",
+        "text__163_jifen__p7__2301__bd23f7b5",
+        "text__162_mps__p27__10101__111c1d5a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8201__72736023"
+      ]
+    },
+    {
+      "id": "colloquial_008",
+      "type": "colloquial",
+      "question": "酒驾扣几分",
+      "gold_chunk_ids": [
+        "text__163_jifen__p3__1101__79940675"
+      ],
+      "top5": [
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p3__1001__694402ce",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p3__1201__8b4e31be",
+        "text__163_jifen__p6__1601__865d250b"
+      ],
+      "top20": [
+        "text__163_jifen__p7__2201__a1206931",
+        "text__163_jifen__p3__1101__79940675",
+        "text__163_jifen__p3__1001__694402ce",
+        "text__daojiaofa_shishi_tiaoli__p9__2801__4be46c87",
+        "text__daojiaofa_shishi_tiaoli__p8__2701__8ea2e450",
+        "text__163_jifen__p7__1901__29c5323c",
+        "text__163_jifen__p8__2901__bbfb510f",
+        "text__163_jifen__p7__1801__d28986d7",
+        "text__163_jifen__p3__701__630a78d0",
+        "text__163_jifen__p6__1601__865d250b",
+        "text__162_mps__p21__8001__b27caffd",
+        "text__163_jifen__p3__1201__8b4e31be",
+        "text__163_jifen__p6__1501__6d00257b",
+        "text__162_mps__p22__8301__f1a3532d",
+        "text__daojiaofa__p4__2801__5c09a91e",
+        "text__163_jifen__p4__1301__0cdd1f46",
+        "text__163_jifen__p2__501__d6c81137",
+        "text__163_jifen__p9__3101__10733dc4",
+        "text__163_jifen__p5__1401__6414feb5",
+        "text__daojiaofa__p4__2901__fae44faf"
+      ]
+    },
+    {
+      "id": "colloquial_009",
+      "type": "colloquial",
+      "question": "车卖掉过户要什么材料",
+      "gold_chunk_ids": [
+        "text__164_mps__p11__3001__a1657131"
+      ],
+      "top5": [
+        "text__164_mps__p11__3001__a1657131",
+        "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3601__6e780fc6",
+        "text__164_mps__p12__3401__a6018c13",
+        "text__164_mps__p12__3101__4f2b7b89"
+      ],
+      "top20": [
+        "text__daojiaofa_shishi_tiaoli__p4__1001__ffd03d96",
+        "text__164_mps__p11__3001__a1657131",
+        "text__164_mps__p11__2901__8ed8b52b",
+        "text__daojiaofa__p2__1501__794ca4ba",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3601__6e780fc6",
+        "text__164_mps__p12__3401__a6018c13",
+        "text__164_mps__p13__3501__0a670fd3",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3501__d8992f21",
+        "text__164_mps__p12__3301__d9c19ee5",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3401__47340afd",
+        "text__164_mps__p11__2801__5450888f",
+        "text__daojiaofa_shishi_tiaoli__p2__701__d079b7fc",
+        "text__164_mps__p8__2101__42995ca2",
+        "text__164_mps__p4__901__3f45726b",
+        "text__164_mps__p12__3101__4f2b7b89",
+        "text__164_mps__p25__8501__cef79bde",
+        "web__shanghai_dengji_gongzuo_guifan__p1__11501__abbe73e1",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3301__78acdafe",
+        "web__shanghai_dengji_gongzuo_guifan__p1__3701__511263ae",
+        "web__shanghai_dengji_gongzuo_guifan__p1__2101__d6f0d24d"
+      ]
+    },
+    {
+      "id": "colloquial_010",
+      "type": "colloquial",
+      "question": "驾照期满换证去哪办",
+      "gold_chunk_ids": [
+        "text__162_mps__p19__7101__60ef5df5"
+      ],
+      "top5": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "text__162_mps__p19__7101__60ef5df5",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb"
+      ],
+      "top20": [
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "text__162_mps__p19__7101__60ef5df5",
+        "text__162_mps__p23__8501__9e7442c0",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9101__9ec2c8ce",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9201__d635f2c9",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "text__162_mps__p19__7201__eb3ad1bf",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8901__776c4d05",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8801__b5901a93",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__1401__b20a7653",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "text__162_mps__p21__7801__51bc2286",
+        "text__162_mps__p21__7901__0e148e36",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10601__f1081f59",
+        "text__162_mps__p20__7401__6790e020",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10801__c1003c9c",
+        "text__162_mps__p19__6801__a56f250e"
+      ]
+    },
+    {
+      "id": "colloquial_011",
+      "type": "colloquial",
+      "question": "电动车最高能骑多快",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p11__1401__7a862ab2"
+      ],
+      "top5": [
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__daojiaofa__p7__6601__d8c97b79",
+        "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+        "text__daojiaofa_shishi_tiaoli__p35__12501__a11d2133",
+        "text__daojiaofa__p7__7701__9f56dc3c"
+      ],
+      "top20": [
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__daojiaofa__p7__6601__d8c97b79",
+        "text__daojiaofa__p7__7701__9f56dc3c",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "scan__xiaoche_scan__p7__4701__3c013a00",
+        "scan__xiaoche_scan__p8__4801__ef004aeb",
+        "text__gb17761_2024__p18__2501__bd7943ac",
+        "web__shanghai_dengji_gongzuo_guifan__p1__13701__46efd714",
+        "text__daojiaofa_shishi_tiaoli__p14__5301__3be714fb",
+        "text__gb17761_2024__p13__1801__ac2d8c8d",
+        "text__daojiaofa_shishi_tiaoli__p35__12501__a11d2133",
+        "text__gb17761_2024__p15__2001__2fd885e4",
+        "text__gb17761_2024__p16__2102__6c9e59f6",
+        "text__gb17761_2024__p22__3301__3776aac2",
+        "text__daojiaofa__p10__10701__b218007d",
+        "text__gb17761_2024__p34__4701__75cd27bc",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p23__3401__64ba935c",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__163_jifen__p10__3401__94e5cc2d"
+      ]
+    },
+    {
+      "id": "colloquial_012",
+      "type": "colloquial",
+      "question": "电动车连电池最重能多重",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p12__1501__a69a72e4"
+      ],
+      "top5": [
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p16__2101__a1a70f99",
+        "text__gb17761_2024__p16__2102__6c9e59f6",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p20__2701__81ee1924"
+      ],
+      "top20": [
+        "text__gb17761_2024__p23__3401__64ba935c",
+        "text__gb17761_2024__p15__2001__2fd885e4",
+        "text__gb17761_2024__p20__2701__81ee1924",
+        "text__gb17761_2024__p24__3501__8c0002d7",
+        "text__gb17761_2024__p22__3201__947366cb",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p39__5101__e83a39e7",
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p36__4801__a6c09603",
+        "text__gb17761_2024__p20__2801__245fe407",
+        "text__gb17761_2024__p9__1001__03dd53a5",
+        "text__gb17761_2024__p19__2601__c48d6872",
+        "text__gb17761_2024__p18__2401__8d620389",
+        "text__gb17761_2024__p11__1401__7a862ab2",
+        "text__gb17761_2024__p16__2102__6c9e59f6",
+        "text__gb17761_2024__p36__4802__392eb8f3",
+        "text__gb17761_2024__p16__2101__a1a70f99",
+        "text__gb17761_2024__p26__3801__7130b488",
+        "text__gb17761_2024__p26__3901__4de79b52"
+      ]
+    },
+    {
+      "id": "colloquial_013",
+      "type": "colloquial",
+      "question": "新车上正式牌前临牌能开多久",
+      "gold_chunk_ids": [
+        "text__164_mps__p18__5401__57386799"
+      ],
+      "top5": [
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "text__164_mps__p18__5501__9d5f2d3f",
+        "text__164_mps__p18__5401__57386799",
+        "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70",
+        "text__164_mps__p20__6101__615585ce"
+      ],
+      "top20": [
+        "web__shanghai_dengji_gongzuo_guifan__p1__8401__40371e70",
+        "web__huhehaote_dianzixing_che_tonggao__p1__101__5385bd81",
+        "text__164_mps__p18__5401__57386799",
+        "text__164_mps__p17__5301__ff4e18ba",
+        "scan__146_shigu__p6__2101__201528a0",
+        "text__164_mps__p18__5501__9d5f2d3f",
+        "web__shanghai_dengji_gongzuo_guifan__p1__5201__3d030c96",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7601__373fc29d",
+        "scan__146_shigu__p6__2001__ae0dfea9",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7501__8081f455",
+        "text__gb17761_2024__p18__2401__8d620389",
+        "text__164_mps__p20__6101__615585ce",
+        "text__daojiaofa__p2__1101__13d5c675",
+        "text__daojiaofa__p7__7801__1b610256",
+        "text__daojiaofa_shishi_tiaoli__p35__12701__d7cf53ec",
+        "text__164_mps__p11__3001__a1657131",
+        "web__shanghai_dengji_gongzuo_guifan__p1__7801__e6d5671d",
+        "text__164_mps__p20__6201__23fb396c",
+        "text__164_mps__p19__5701__9cca9852",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13201__b4f19f02"
+      ]
+    },
+    {
+      "id": "colloquial_014",
+      "type": "colloquial",
+      "question": "驾驶证过期一年没换会咋样",
+      "gold_chunk_ids": [
+        "text__162_mps__p24__8901__9bf377f5"
+      ],
+      "top5": [
+        "text__162_mps__p24__8901__9bf377f5",
+        "text__162_mps__p24__8902__0f22569a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "text__162_mps__p23__8501__9e7442c0"
+      ],
+      "top20": [
+        "text__162_mps__p23__8501__9e7442c0",
+        "text__162_mps__p22__8401__aa0d9ba3",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__11001__668abdfb",
+        "text__daojiaofa_shishi_tiaoli__p9__3001__eb64f500",
+        "table__fuzhou_kaoshi_neirong__p1__601__c3403b18",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8601__33d01b42",
+        "text__162_mps__p28__10501__179fcb5e",
+        "text__162_mps__p19__7001__d9f17d34",
+        "text__162_mps__p9__2401__4808fb80",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8701__bbdc74bb",
+        "text__162_mps__p14__4701__0b6ad0a7",
+        "text__162_mps__p24__8901__9bf377f5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12101__5587b790",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__12201__68255665",
+        "text__162_mps__p5__1601__428eea3f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__13401__b89fc04f",
+        "text__daojiaofa_shishi_tiaoli__p8__2601__60b4a10f",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "text__162_mps__p24__8902__0f22569a",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9701__a9e540bc"
+      ]
+    },
+    {
+      "id": "colloquial_015",
+      "type": "colloquial",
+      "question": "撞了车没人受伤要不要报警",
+      "gold_chunk_ids": [
+        "text__daojiaofa__p8__8101__fecd1329"
+      ],
+      "top5": [
+        "text__daojiaofa_shishi_tiaoli__p29__9701__22c58da4",
+        "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+        "text__daojiaofa_shishi_tiaoli__p29__9801__20bcd678",
+        "text__daojiaofa__p8__8101__fecd1329",
+        "scan__146_shigu__p6__2001__ae0dfea9"
+      ],
+      "top20": [
+        "text__daojiaofa_shishi_tiaoli__p29__9801__20bcd678",
+        "text__daojiaofa__p8__8101__fecd1329",
+        "text__daojiaofa_shishi_tiaoli__p29__9701__22c58da4",
+        "scan__146_shigu__p6__2001__ae0dfea9",
+        "text__daojiaofa__p8__8701__552f32e5",
+        "text__daojiaofa_shishi_tiaoli__p29__10001__08df3113",
+        "scan__146_shigu__p5__1901__b33c0f65",
+        "scan__xiaoche_scan__p12__7501__7070ed51",
+        "scan__jiaoqiangxian_scan__p14__6101__d8d21261",
+        "text__daojiaofa__p8__8301__d842cd70",
+        "scan__jiaoqiangxian_scan__p7__3001__458b62d9",
+        "scan__xiaoche_scan__p12__7601__0df706ac",
+        "scan__146_shigu__p26__10301__464c0ffc",
+        "scan__jiaoqiangxian_scan__p8__3101__95070181",
+        "scan__146_shigu__p6__2101__201528a0",
+        "text__daojiaofa_shishi_tiaoli__p31__10501__a5f912f6",
+        "scan__jiaoqiangxian_scan__p2__601__c18925d3",
+        "scan__146_shigu__p25__10101__b5135343",
+        "scan__jiaoqiangxian_scan__p14__6001__1d2f3bc1",
+        "text__daojiaofa__p14__13201__41c1dc31"
+      ]
+    },
+    {
+      "id": "colloquial_016",
+      "type": "colloquial",
+      "question": "校车要拿到啥许可才能接学生",
+      "gold_chunk_ids": [
+        "scan__xiaoche_scan__p4__2101__4f8d5e98"
+      ],
+      "top5": [
+        "text__164_mps__p21__7001__5d295c8d",
+        "scan__xiaoche_scan__p4__2201__d8eea2a3",
+        "text__164_mps__p21__6801__4ca01527",
+        "scan__xiaoche_scan__p12__7901__5b8a12fc",
+        "scan__xiaoche_scan__p4__2101__4f8d5e98"
+      ],
+      "top20": [
+        "text__164_mps__p21__6801__4ca01527",
+        "scan__xiaoche_scan__p4__2401__8d38602e",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9801__017d6ab6",
+        "scan__xiaoche_scan__p11__7001__62013a7a",
+        "text__164_mps__p21__7001__5d295c8d",
+        "scan__xiaoche_scan__p4__2201__d8eea2a3",
+        "scan__xiaoche_scan__p4__2101__4f8d5e98",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9301__2fc0bb57",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9501__a9ae40f1",
+        "scan__xiaoche_scan__p4__2301__482fa53a",
+        "text__164_mps__p22__7301__fa7fb500",
+        "scan__xiaoche_scan__p12__7901__5b8a12fc",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9901__1d244075",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10601__2d682768",
+        "scan__xiaoche_scan__p5__2701__376c9e34",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10501__7aed60cd",
+        "web__shanghai_dengji_gongzuo_guifan__p1__10101__38f868e9",
+        "scan__xiaoche_scan__p1__401__7aaa791c",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9601__19b5e7b9",
+        "scan__xiaoche_scan__p5__2501__8a16ebc5"
+      ]
+    },
+    {
+      "id": "colloquial_017",
+      "type": "colloquial",
+      "question": "报废车能私下整车卖给别人吗",
+      "gold_chunk_ids": [
+        "scan__baofei_huishou_scan__p5__1801__69fad660"
+      ],
+      "top5": [
+        "scan__baofei_huishou_scan__p5__1801__69fad660",
+        "scan__baofei_huishou_scan__p3__1001__c6bbb1db",
+        "scan__baofei_huishou_scan__p4__1501__e47be843",
+        "scan__baofei_huishou_scan__p7__2601__2c074952",
+        "scan__baofei_huishou_scan__p2__701__6886faa0"
+      ],
+      "top20": [
+        "scan__baofei_huishou_scan__p3__1001__c6bbb1db",
+        "scan__baofei_huishou_scan__p5__1801__69fad660",
+        "scan__baofei_huishou_scan__p8__2801__d7386418",
+        "scan__baofei_huishou_scan__p2__701__6886faa0",
+        "scan__baofei_huishou_scan__p3__901__9a80d2df",
+        "scan__baofei_huishou_scan__p7__2601__2c074952",
+        "scan__baofei_huishou_scan__p2__801__8328fd8c",
+        "scan__baofei_huishou_scan__p4__1201__16a06e21",
+        "scan__baofei_huishou_scan__p3__1101__b9222a9e",
+        "scan__baofei_huishou_scan__p8__2701__9e06a70b",
+        "scan__baofei_huishou_scan__p7__2501__62db2423",
+        "scan__baofei_huishou_scan__p6__2301__83b8a8d1",
+        "text__164_mps__p15__4401__6ef47cd5",
+        "scan__baofei_huishou_scan__p7__2401__0d80f4e4",
+        "scan__baofei_huishou_scan__p4__1501__e47be843",
+        "scan__baofei_huishou_scan__p1__301__e85cc16a",
+        "text__daojiaofa_shishi_tiaoli__p4__1201__d5dce588",
+        "scan__baofei_huishou_scan__p4__1301__ef387917",
+        "text__daojiaofa__p3__1701__cbb882b5",
+        "scan__baofei_huishou_scan__p4__1401__61e974b0"
+      ]
+    },
+    {
+      "id": "colloquial_018",
+      "type": "colloquial",
+      "question": "交强险保险标志要放车上吗",
+      "gold_chunk_ids": [
+        "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+        "text__daojiaofa__p2__1401__3652eb27"
+      ],
+      "top5": [
+        "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+        "scan__jiaoqiangxian_scan__p13__5501__d4519534",
+        "scan__jiaoqiangxian_scan__p13__5701__abe05bdc",
+        "scan__jiaoqiangxian_scan__p13__5601__b7f3f440",
+        "scan__jiaoqiangxian_scan__p6__2201__c3dbade7"
+      ],
+      "top20": [
+        "scan__jiaoqiangxian_scan__p5__1801__ed4be1ce",
+        "scan__jiaoqiangxian_scan__p13__5501__d4519534",
+        "scan__jiaoqiangxian_scan__p13__5601__b7f3f440",
+        "scan__jiaoqiangxian_scan__p6__2201__c3dbade7",
+        "text__daojiaofa__p2__1401__3652eb27",
+        "scan__jiaoqiangxian_scan__p13__5701__abe05bdc",
+        "scan__jiaoqiangxian_scan__p6__2401__2ca61671",
+        "scan__jiaoqiangxian_scan__p10__4101__b2cc89e0",
+        "web__shanghai_dengji_gongzuo_guifan__p1__9001__185a53b5",
+        "text__daojiaofa__p6__6001__daae2711",
+        "text__daojiaofa__p10__10801__b5a3e33e",
+        "text__157_chengxu__p22__3401__638606e2",
+        "text__164_mps__p20__6401__e968dbad",
+        "scan__jiaoqiangxian_scan__p5__1901__4fd6736a",
+        "scan__146_shigu__p14__5401__482b48e1",
+        "text__daojiaofa__p3__1801__ff2a0dad",
+        "scan__146_shigu__p6__2101__201528a0",
+        "scan__jiaoqiangxian_scan__p7__2601__d4836931",
+        "text__157_chengxu__p28__4601__501766a1",
+        "scan__146_shigu__p13__5301__a4cfdb01"
+      ]
+    },
+    {
+      "id": "colloquial_019",
+      "type": "colloquial",
+      "question": "绍兴补个驾驶证本多少钱",
+      "gold_chunk_ids": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880"
+      ],
+      "top5": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9"
+      ],
+      "top20": [
+        "table__shaoxing_cheguansuo_shoufei__p1__101__1fba7880",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__shaoxing_cheguansuo_shoufei__p1__301__5ff552a0",
+        "text__162_mps__p9__2301__e4bd3501",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__301__0712263b",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__401__bce7ebe5",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "text__162_mps__p32__12301__3d1dafe3",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9401__cd693609",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "text__162_mps__p9__2401__4808fb80",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "scan__146_shigu__p5__1701__b79072d2",
+        "text__daojiaofa_shishi_tiaoli__p10__3101__64d07664",
+        "text__162_mps__p33__12501__6041e6db",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "text__157_chengxu__p25__3901__fc054e25",
+        "text__162_mps__p21__7801__51bc2286",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__9301__4a55c8a8"
+      ]
+    },
+    {
+      "id": "colloquial_020",
+      "type": "colloquial",
+      "question": "南宁考个汽车科目一交多少考试费",
+      "gold_chunk_ids": [
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb"
+      ],
+      "top5": [
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+      ],
+      "top20": [
+        "table__nanning_jiaojing_shoufei__p1__102__7326b6eb",
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__shaoxing_cheguansuo_shoufei__p1__201__dd0914d6",
+        "text__162_mps__p14__4501__82243175",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "table__fuzhou_kaoshi_neirong__p1__502__f3301ef4",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__6601__d9502639",
+        "text__162_mps__p12__3801__62119610",
+        "text__162_mps__p13__3901__30d2da60",
+        "table__kunming_cheguansuo_shoufei__p1__102__68a0913c",
+        "table__kunming_cheguansuo_shoufei__p1__101__33a7787f",
+        "text__daojiaofa_shishi_tiaoli__p36__12801__32374c36",
+        "text__162_mps__p12__3501__53ae885c",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5201__7e55220d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__7901__07afd460",
+        "text__162_mps__p15__4901__9e88dcab",
+        "text__162_mps__p12__3701__b7ff52b7"
+      ]
+    },
+    {
+      "id": "colloquial_021",
+      "type": "colloquial",
+      "question": "南宁考驾照第一次没过补考要钱不",
+      "gold_chunk_ids": [
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f"
+      ],
+      "top5": [
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7"
+      ],
+      "top20": [
+        "table__nanning_jiaojing_shoufei__p1__103__c578c96f",
+        "table__nanning_jiaojing_shoufei__p1__101__75441719",
+        "text__162_mps__p16__5301__c701521e",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__8501__463bacd9",
+        "text__daojiaofa_shishi_tiaoli__p23__7801__ab985f59",
+        "text__162_mps__p16__5601__61c9c7c9",
+        "text__daojiaofa_shishi_tiaoli__p26__8401__247393de",
+        "text__daojiaofa__p7__7101__aa8f8230",
+        "text__162_mps__p28__10501__179fcb5e",
+        "text__daojiaofa_shishi_tiaoli__p5__1401__5a7d8903",
+        "text__daojiaofa_shishi_tiaoli__p11__3701__c55bc872",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__16501__0627dec5",
+        "text__daojiaofa__p5__4001__cdad244b",
+        "table__fuzhou_kaoshi_neirong__p1__601__c3403b18",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5101__5a900f55",
+        "text__163_jifen__p8__2601__b5166068",
+        "text__daojiaofa__p5__3901__24ee9a92",
+        "text__162_mps__p16__5501__ff202efb"
+      ]
+    },
+    {
+      "id": "colloquial_022",
+      "type": "colloquial",
+      "question": "C1驾照能不能开摩托",
+      "gold_chunk_ids": [
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49"
+      ],
+      "top5": [
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__162_mps__p6__1801__0c883edb",
+        "text__162_mps__p7__2001__2b05d59a"
+      ],
+      "top20": [
+        "text__162_mps__p12__3501__53ae885c",
+        "text__daojiaofa_shishi_tiaoli__p11__4001__79116b05",
+        "text__162_mps__p19__7301__6ac44239",
+        "table__jiyuan_jiaoguan_shoufei__p1__301__c1b0e00d",
+        "text__daojiaofa__p6__5801__de4dbd3e",
+        "text__daojiaofa_shishi_tiaoli__p19__6701__ef2e5a10",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5001__08ad5e72",
+        "table__fuzhou_kaoshi_neirong__p1__101__5cb05f14",
+        "text__162_mps__p7__2001__2b05d59a",
+        "table__beijing_zhunjia_chexing__p1__101__bc6dad49",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__5101__5a900f55",
+        "table__jiyuan_jiaoguan_shoufei__p1__201__851ea4a7",
+        "text__daojiaofa__p3__2301__16fc66ce",
+        "text__daojiaofa__p7__7301__3d45cace",
+        "text__162_mps__p6__1801__0c883edb",
+        "text__162_mps__p16__5201__07d3e415",
+        "text__162_mps__p5__1701__1ef998fb",
+        "text__gb17761_2024__p23__3401__64ba935c",
+        "text__157_chengxu__p2__205__4d40ab07",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__4301__c6dcccf5"
+      ]
+    },
+    {
+      "id": "colloquial_023",
+      "type": "colloquial",
+      "question": "电动车塑料件最多占多重比例",
+      "gold_chunk_ids": [
+        "text__gb17761_2024__p21__3001__4e37a2db"
+      ],
+      "top5": [
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "text__gb17761_2024__p8__901__304def01"
+      ],
+      "top20": [
+        "text__gb17761_2024__p21__3001__4e37a2db",
+        "text__gb17761_2024__p3__202__df27496e",
+        "text__gb17761_2024__p26__3801__7130b488",
+        "text__gb17761_2024__p4__502__c8c48b21",
+        "text__gb17761_2024__p7__801__108ae697",
+        "text__gb17761_2024__p36__4801__a6c09603",
+        "text__gb17761_2024__p12__1501__a69a72e4",
+        "scan__jiaoqiangxian_scan__p9__3701__3011fcc1",
+        "text__gb17761_2024__p41__5301__739e62af",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__15801__30a758ed",
+        "text__gb17761_2024__p13__1701__9acad5ce",
+        "scan__146_shigu__p34__13601__2a98ae6a",
+        "text__gb17761_2024__p16__2102__6c9e59f6",
+        "web__shanghai_jiashizheng_yewu_guifan__p1__10001__7b0414fa",
+        "text__gb17761_2024__p12__1601__8597c61e",
+        "scan__146_shigu__p33__13301__9936e041",
+        "text__gb17761_2024__p16__2101__a1a70f99",
+        "text__daojiaofa__p8__8701__552f32e5",
+        "text__gb17761_2024__p8__901__304def01",
+        "text__gb17761_2024__p19__2601__c48d6872"
+      ]
+    }
+  ],
+  "vqa": [],
+  "vision": [],
+  "trajectory": []
+}
