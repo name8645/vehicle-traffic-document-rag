@@ -71,6 +71,8 @@ MAX_VIDEO_SECONDS = 10 * 60
 MAX_AUDIO_SECONDS = 30 * 60
 MAX_ATTACHMENT_RECORDS = 200
 ORPHAN_TTL_SECONDS = 24 * 3600
+DEFAULT_OWNER_ID = "default"
+_OWNER_ID_RE = re.compile(r"[A-Za-z0-9._@\-]{1,64}")
 
 KB_UPLOAD_LIMITS = {
     "extensions": sorted({".pdf", ".html", ".htm"} | IMAGE_SUFFIXES),
@@ -124,6 +126,16 @@ def _now() -> float:
 
 
 _ATTACHMENT_ID_RE = re.compile(r"[0-9a-f]{12}(?:[0-9a-f]{20})?")
+
+
+def normalize_owner(owner_id: str | None) -> str:
+    """归属标识校验；未传时沿用 default，兼容既有单用户客户端与测试。"""
+    if owner_id is None or not str(owner_id).strip():
+        return DEFAULT_OWNER_ID
+    owner = str(owner_id).strip()
+    if not _OWNER_ID_RE.fullmatch(owner):
+        raise AttachmentAPIError(403, "INVALID_OWNER", "附件归属标识格式非法")
+    return owner
 
 
 def _remove_folder(folder: Path) -> bool:
@@ -349,7 +361,7 @@ def validate_file_content(path: Path, category: str, ext: str) -> None:
         ) from e
 
 
-async def create_from_upload(file: UploadFile) -> AttachmentInfo:
+async def create_from_upload(file: UploadFile, owner_id: str | None = None) -> AttachmentInfo:
     """流式写入并同步校验格式/大小/容器；解析在后台任务完成。"""
     raw_name = file.filename or "upload"
     category, ext = category_for_filename(raw_name)
@@ -360,7 +372,8 @@ async def create_from_upload(file: UploadFile) -> AttachmentInfo:
     with _LOCK:
         _cleanup_orphans_locked()
 
-    attachment_id = uuid.uuid4().hex[:12]
+    owner = normalize_owner(owner_id)
+    attachment_id = uuid.uuid4().hex
     folder = root / attachment_id
     folder.mkdir(parents=True, exist_ok=False)
     target = folder / f"source{ext}"
@@ -388,6 +401,7 @@ async def create_from_upload(file: UploadFile) -> AttachmentInfo:
         now = _now()
         info = AttachmentInfo(
             attachment_id=attachment_id,
+            owner_id=owner,
             filename=filename,
             category=category,  # type: ignore[arg-type]
             mime_type=mime,
@@ -407,16 +421,21 @@ async def create_from_upload(file: UploadFile) -> AttachmentInfo:
         raise
 
 
-def _load_info(attachment_id: str) -> AttachmentInfo | None:
+def _load_info(attachment_id: str, owner_id: str | None = None) -> AttachmentInfo | None:
     if not _ATTACHMENT_ID_RE.fullmatch(attachment_id or ""):
         return None
+    expected_owner = normalize_owner(owner_id)
     with _LOCK:
         if attachment_id in _RECORDS:
-            return _RECORDS[attachment_id]
-        info = _read_disk_info(_attachment_dir(attachment_id))
-        if info is None:
+            info = _RECORDS[attachment_id]
+        else:
+            info = _read_disk_info(_attachment_dir(attachment_id))
+            if info is None:
+                return None
+        # 归属不匹配一律视作不存在，避免泄露其他用户的附件元数据
+        if (info.owner_id or DEFAULT_OWNER_ID) != expected_owner:
             return None
-        if info.status in ("queued", "processing"):
+        if attachment_id not in _RECORDS and info.status in ("queued", "processing"):
             info.status = "failed"
             info.stage = "failed"
             info.error_code = "ATTACHMENT_INTERRUPTED"
@@ -426,8 +445,8 @@ def _load_info(attachment_id: str) -> AttachmentInfo | None:
         return info
 
 
-def get_attachment(attachment_id: str) -> AttachmentInfo:
-    info = _load_info(attachment_id)
+def get_attachment(attachment_id: str, owner_id: str | None = None) -> AttachmentInfo:
+    info = _load_info(attachment_id, owner_id)
     if info is None:
         raise AttachmentAPIError(404, "ATTACHMENT_NOT_FOUND", f"附件不存在或已移除：{attachment_id}")
     return info
@@ -794,9 +813,9 @@ def process_attachment(attachment_id: str) -> None:
             _save_meta_locked(info)
 
 
-def retry_attachment(attachment_id: str) -> AttachmentInfo:
+def retry_attachment(attachment_id: str, owner_id: str | None = None) -> AttachmentInfo:
     with _LOCK:
-        info = get_attachment(attachment_id)
+        info = get_attachment(attachment_id, owner_id)
         if info.status != "failed":
             raise AttachmentAPIError(
                 409, "ATTACHMENT_RETRY_CONFLICT", f"仅失败附件可重试，当前状态为 {info.status}"
@@ -814,9 +833,9 @@ def retry_attachment(attachment_id: str) -> AttachmentInfo:
         return info
 
 
-def remove_attachment(attachment_id: str) -> None:
+def remove_attachment(attachment_id: str, owner_id: str | None = None) -> None:
     with _LOCK:
-        info = _load_info(attachment_id)
+        info = _load_info(attachment_id, owner_id)
         if info is None:
             raise AttachmentAPIError(404, "ATTACHMENT_NOT_FOUND", f"附件不存在或已移除：{attachment_id}")
         folder = _attachment_dir(attachment_id)
@@ -827,8 +846,8 @@ def remove_attachment(attachment_id: str) -> None:
         _RECORDS.pop(attachment_id, None)
 
 
-def preview_file(attachment_id: str) -> Path:
-    info = get_attachment(attachment_id)
+def preview_file(attachment_id: str, owner_id: str | None = None) -> Path:
+    info = get_attachment(attachment_id, owner_id)
     folder = _attachment_dir(info.attachment_id)
     png = folder / "preview.png"
     jpg = folder / "preview.jpg"
@@ -870,7 +889,7 @@ def _rank_segments(segments: list[dict[str, Any]], query: str) -> list[int]:
 
 
 def build_chat_hits(
-    attachment_ids: list[str], query: str = ""
+    attachment_ids: list[str], query: str = "", owner_id: str | None = None
 ) -> tuple[list[RetrievedHit], list[AttachmentInfo]]:
     """按问题从已就绪附件召回片段，转成带页码/覆盖说明的 RetrievedHit。
 
@@ -887,7 +906,7 @@ def build_chat_hits(
     import json
 
     for aid in attachment_ids:
-        info = _load_info(aid)
+        info = _load_info(aid, owner_id)
         if info is None:
             raise AttachmentAPIError(404, "ATTACHMENT_NOT_FOUND", f"附件不存在或已被移除：{aid}")
         if info.status == "failed":

@@ -1,0 +1,14 @@
+{
+  "generated_at": "2027-01-01 11:13:59",
+  "gitleaks": {
+    "installed": false,
+    "status": "skipped",
+    "findings": []
+  },
+  "pip_audit": {
+    "installed": false,
+    "status": "skipped",
+    "note": "安装 pip-audit 后可启用依赖漏洞基线扫描"
+  },
+  "secret_findings": 0
+}

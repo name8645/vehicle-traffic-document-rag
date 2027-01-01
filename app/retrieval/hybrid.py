@@ -1,9 +1,13 @@
 """混合检索总控：A 纯向量 / B 向量+BM25(RRF) / C B+重排 / D C+query 改写。"""
 from __future__ import annotations
 
+import logging
+
 from app.config import get_settings
 from app.retrieval.bm25_index import BM25Index
-from app.retrieval.query_rewrite import normalize_colloquial, rewrite_query
+from app.retrieval.query_rewrite import CONFIG_D_NOTE, normalize_colloquial, rewrite_query
+
+logger = logging.getLogger("vehicle_rag.retrieval")
 from app.retrieval.reranker import CrossEncoderReranker
 from app.retrieval.rrf import rrf_fuse
 from app.retrieval.vector_store import VectorStore
@@ -49,6 +53,7 @@ class HybridRetriever:
         q = query
         rewrite_used = False
         if config == "D" or use_rewrite:
+            logger.warning("使用已弃用的规则改写（配置 D / use_rewrite）：%s", CONFIG_D_NOTE)
             q = rewrite_query(query)
             rewrite_used = q != query
         if getattr(s, "colloquial_expand_enabled", True):

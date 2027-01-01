@@ -8,6 +8,7 @@ from app.api.llm import probe_active
 from app.config import get_settings
 from app.ingest.base import load_manifest
 from app.llm_config import get_state
+from app.retrieval.query_rewrite import CONFIG_D_DEPRECATED, CONFIG_D_NOTE
 
 router = APIRouter(tags=["ui"])
 
@@ -49,4 +50,5 @@ def overview(refresh: int = 0) -> dict:
         "llm": state,
         "documents": docs,
         "doc_type_counts": type_counts,
+        "config_notes": {"D": CONFIG_D_NOTE} if CONFIG_D_DEPRECATED else {},
     }

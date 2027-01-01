@@ -19,7 +19,7 @@
               <el-option label="配置 C · 混合检索 + 重排（推荐）" value="C" />
               <el-option label="配置 A · 纯向量检索" value="A" />
               <el-option label="配置 B · 向量 + BM25 混合" value="B" />
-              <el-option label="配置 D · 查询改写 + 混合 + 重排" value="D" />
+              <el-option label="配置 D · 规则改写（已弃用，零增益对照）" value="D" />
             </el-select>
             <div class="field-hint">{{ cfgDesc }}</div>
           </div>
@@ -232,14 +232,14 @@ const cfgDesc = computed(() => ({
   A: '仅用向量余弦相似度召回，速度快，适合语义相近的口语问题。',
   B: '向量与 BM25 关键词做 RRF 融合，不跑重排模型，兼顾专有名词。',
   C: '向量与 BM25 融合召回，再用 bge-reranker 重排，默认推荐配置。',
-  D: '先对口语问题做术语改写，再执行混合检索与重排。'
+  D: '规则改写相对 C 实测零增益（R@5/R@20 0.9398/0.9880 完全一致），已弃用并关闭默认，仅保留历史对照复现。'
 })[settings.config])
 
 const cfgLabel = computed(() => ({
   A: '纯向量检索（A）',
   B: '向量+BM25 混合（B）',
   C: '混合检索 + 重排（C）',
-  D: '改写+混合+重排（D）'
+  D: '改写+混合+重排（D，已弃用）'
 })[settings.config])
 
 const activeLlm = computed(() => {

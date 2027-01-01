@@ -312,10 +312,17 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 3. **长尾坏例与人工复核**：C 配置剩余 2 条多跳坏例（`multi_hop_004` 第二跳未进 top20、`multi_hop_008` 判官误拦）；忠实度判官与生成器同用 `qwen3.5-9b`，30 条人工复核列仍留「待人工核对」。
 4. **样本与并发限制**：3 份扫描件为官方文本 PDF 退化生成的模拟件，OCR 97.80% 不代表真实拍照/印章质量；4 并发在重排处串行；音视频理解依赖 OCR/元数据，非原生视频音频大模型。
 5. **密钥与外部文件**：
-   - `data/runtime/llm_config.json` 明文存 key，勿提交或外发。
+   - 密钥优先从环境变量 / gitignored `.env` 读取（`API_LLM_API_KEY`、`DEEPSEEK_API_KEY`、`LOCAL_LLM_API_KEY`），来自环境变量的密钥不落盘到 `data/runtime/llm_config.json`；历史明文 key 可用 `D:/Anaconda3/python.exe scripts/migrate_keys_to_env.py` 一键迁移到 `.env`，再用 `D:/Anaconda3/python.exe scripts/security_scan.py` 做 `gitleaks` / `pip-audit`（未安装时自动降级为内置明文扫描）基线核查；勿提交或外发 `.env` 与运行配置。
    - **待确认保留文件**：`logs/settings-store.backup.json` 是此前排查 Docker Desktop GUI 崩溃时备份的**外部 Docker Desktop 设置**（非本项目运行产物，已保留未删）。确认不再需要回滚 Docker Desktop 设置后，可手动删除该文件。
    - `.idea/` 为本机 IDE 配置（已 gitignore），按个人使用习惯保留。
 6. **Docker Desktop GUI**：本机 Docker Desktop 29.x 在混合显卡（AMD 核显 + NVIDIA 独显）上 Electron GPU 进程崩溃弹窗，引擎与容器本身正常；可继续用命令行操作，或降级到 4.61.0。虚拟磁盘放在 `D:\Docker\vm-data`（勿放入安装目录 `D:\Docker\Docker`）。
+
+### 10.7 阶段 0 工程约定（MS0）
+
+- 统一路由前缀 `/api/v1/...`（如 `/api/v1/chat`、`/api/v1/agent/chat`、`/api/v1/attachments`、`/api/v1/health`），旧路径完全保留兼容。
+- 附件归属由可选请求头 `X-Owner-Id` 标识（缺省 `default`），跨归属查询/重试/预览/删除及 `/chat`、`/agent/chat` 引用统一返回 404；新附件 ID 为完整 UUID4 hex（兼容旧 12 位 hex 记录）。
+- 引用卡片优先显示 `matched_quote` 命中句窗口（≤300 字），旧 `excerpt`（前 240 字）保留兼容；拒答时 `citations` 为空，检索候选仅存 `nearby_unadopted_hits` 供审计。
+- 配置 D 规则改写相对 C 实测零增益，已关闭默认并标记弃用，仅保留历史对照复现；接口在 `config_note` / `/api/v1/overview.config_notes` 给出结论说明。
 
 ## 11. 文档索引
 
@@ -328,3 +335,5 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - `docs/blockers.md`：当前状态快照、已解决项与遗留问题
 - `docs/LangChain_LangGraph接入说明书.md`：LangGraph 接入原始需求说明（差异与兼容处理见本 README §8.2）
 - `docs/eval_agent_vs_rag.md`：原 `/chat` 与 LangGraph `/agent/chat` 实测对照报告（`scripts/eval_agent_vs_rag.py` 生成）
+- `docs/本地大模型功能测试报告.md`：本地 Qwen3.5-9B 真机功能验证、缺陷复现与分级改进项
+- `docs/项目深化计划书_视觉Agent方向.md`：面向视觉优先 Agent 系统的阶段目标、模块、测试方案与里程碑

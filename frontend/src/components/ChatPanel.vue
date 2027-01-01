@@ -89,7 +89,7 @@
                     <el-tag size="small" effect="plain">{{ kindLabel(c.kind, c.doc_id) }}</el-tag>
                     <el-tag size="small" effect="plain">{{ pageLabel(c) }}</el-tag>
                   </div>
-                  <div class="ref-excerpt">{{ c.excerpt }}</div>
+                  <div class="ref-excerpt">{{ c.matched_quote || c.excerpt }}</div>
                   <div class="ref-foot">
                     <span>
                       文档编号 {{ c.doc_id }}<template v-if="c.table_id"> · 表格 {{ c.table_id }}</template>
@@ -387,6 +387,7 @@ async function send() {
           scrollBottom()
         },
         onDone(data) {
+          if (Array.isArray(data.citations)) ai.citations = data.citations
           ai.meta = { ...ai.meta, ...data }
         }
       }, abortCtrl.signal)

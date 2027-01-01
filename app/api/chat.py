@@ -9,18 +9,19 @@ import json
 import uuid
 from collections.abc import Iterator
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
 from fastapi.responses import StreamingResponse
 
-from app.attachment_store import build_chat_hits
+from app.attachment_store import build_chat_hits, normalize_owner
 from app.config import get_settings
 from app.errors import IndexNotReadyError, RetrievalError
-from app.generation.citations import build_context
+from app.generation.citations import build_context, refine_matched_quotes, separate_refusal_citations
 from app.generation.judge import get_default_judges
 from app.generation.llm import LLMClient, fallback_answer, local_fallback_client, sanitize_error
 from app.generation.prompts import PROMPT_VERSION, REFUSAL_MESSAGE
 from app.generation.refusal import RefusalDecision, decide_refusal, refusal_response
 from app.logging_utils import Timer, log_request
+from app.retrieval.query_rewrite import CONFIG_D_NOTE
 from app.retrieval.hybrid import HybridRetriever
 from app.schemas import ChatRequest, ChatResponse, Citation, RetrievalTrace, RetrievedHit
 
@@ -49,9 +50,15 @@ def _is_self_refusal(text: str) -> bool:
     return REFUSAL_MARKER in (text or "")
 
 
-def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list[Citation], str, object]:
-    # 先校验附件存在性与就绪状态，避免附件未就绪时白跑检索与 LLM 判官
-    attachment_hits, _ = build_chat_hits(list(req.attachment_ids or []), query=req.query)
+def _config_note(req: ChatRequest) -> str:
+    return CONFIG_D_NOTE if (req.config == "D" or req.use_rewrite) else ""
+
+
+def _prepare(
+    req: ChatRequest, owner_id: str | None = None
+) -> tuple[RetrievalTrace, list[RetrievedHit], list[Citation], str, object]:
+    # 先校验附件存在性、归属与就绪状态，避免附件未就绪时白跑检索与 LLM 判官
+    attachment_hits, _ = build_chat_hits(list(req.attachment_ids or []), query=req.query, owner_id=owner_id)
     try:
         retriever = HybridRetriever()
         counts = retriever.counts()
@@ -79,7 +86,7 @@ def _prepare(req: ChatRequest) -> tuple[RetrievalTrace, list[RetrievedHit], list
     # 附件片段与知识库命中统一编号进【资料】，复用引用、判官、LLM 自拒答与离线摘录降级
     combined_hits = [*trace.final_hits, *attachment_hits]
     trace.final_hits = combined_hits
-    context, citations = build_context(combined_hits)
+    context, citations = build_context(combined_hits, query=req.query)
     decision = decide_refusal(trace, judges=_get_judges())
     if attachment_hits and decision.refused:
         # 用户显式附加文件时，不因库内 top1 阈值误拒附件问题；最终仍受 LLM 无依据自拒答约束
@@ -138,10 +145,13 @@ def _log(
 
 
 @router.post("")
-def chat(req: ChatRequest):
+def chat(
+    req: ChatRequest,
+    x_owner_id: str | None = Header(default=None, alias="X-Owner-Id"),
+):
     timer = Timer()
     trace_id = uuid.uuid4().hex[:12]
-    trace, hits, citations, context, decision = _prepare(req)
+    trace, hits, citations, context, decision = _prepare(req, owner_id=normalize_owner(x_owner_id))
     settings = get_settings()
     llm = LLMClient()
     provider, model = _llm_identity(llm)
@@ -204,14 +214,19 @@ def chat(req: ChatRequest):
                 hit = True
                 generation_source = "fallback"
         latency = timer.ms()
+        visible_citations = (
+            [] if refused else refine_matched_quotes(citations, hits, req.query, answer)
+        )
+        nearby_hits = citations if refused else []
         _log(
-            req, trace_id, len(citations), refused, degraded, latency,
+            req, trace_id, len(visible_citations), refused, degraded, latency,
             decision.judge_verdict, provider, model, generation_source, degraded_reason,
             list(req.attachment_ids or []),
         )
         return ChatResponse(
             answer=answer,
-            citations=citations,
+            citations=visible_citations,
+            nearby_unadopted_hits=nearby_hits,
             hit=hit,
             refused=refused,
             degraded=degraded,
@@ -223,6 +238,7 @@ def chat(req: ChatRequest):
             llm_model=model,
             generation_source=generation_source,
             attachment_ids=list(req.attachment_ids or []),
+            config_note=_config_note(req),
         )
 
     def event_stream() -> Iterator[str]:
@@ -232,22 +248,29 @@ def chat(req: ChatRequest):
         degraded_reason_local = ""
         provider_final, model_final = provider, model
         source = "refused" if refused else ""
-        yield _sse(
-            "references",
-            {
-                "trace_id": trace_id,
-                "citations": [c.model_dump() for c in citations],
-                "refused": refused,
-                "confidence": decision.score,
-                "refusal_signal": decision.signal,
-                "threshold_refused": decision.threshold_refused,
-                "judge_verdict": decision.judge_verdict,
-                "prompt_version": PROMPT_VERSION,
-                "llm_provider": provider,
-                "llm_model": model,
-                "attachment_ids": list(req.attachment_ids or []),
-            },
-        )
+
+        def _reference_event(visible: list[Citation], nearby: list[Citation], is_refused: bool) -> str:
+            return _sse(
+                "references",
+                {
+                    "trace_id": trace_id,
+                    "citations": [c.model_dump() for c in visible],
+                    "nearby_unadopted_hits": [c.model_dump() for c in nearby],
+                    "refused": is_refused,
+                    "confidence": decision.score,
+                    "refusal_signal": decision.signal,
+                    "threshold_refused": decision.threshold_refused,
+                    "judge_verdict": decision.judge_verdict,
+                    "prompt_version": PROMPT_VERSION,
+                    "llm_provider": provider_final,
+                    "llm_model": model_final,
+                    "attachment_ids": list(req.attachment_ids or []),
+                    "config_note": _config_note(req),
+                },
+            )
+
+        visible_initial, nearby_initial = separate_refusal_citations(citations, refused)
+        yield _reference_event(visible_initial, nearby_initial, refused)
         full_text = ""
         try:
             if refused:
@@ -288,6 +311,7 @@ def chat(req: ChatRequest):
                                     refused_final = True
                                     hit_final = False
                                     source = "llm_refusal"
+                                    yield _reference_event([], citations, True)
                                 else:
                                     source = "llm_local_fallback"
                             except Exception as fe:
@@ -320,6 +344,7 @@ def chat(req: ChatRequest):
                         refused_final = True
                         hit_final = False
                         source = "llm_refusal"
+                        yield _reference_event([], citations, True)
             else:
                 degraded_local = True
                 degraded_reason_local = "当前模型服务未配置 API Key"
@@ -334,9 +359,14 @@ def chat(req: ChatRequest):
                 {"code": "GENERATION_ERROR", "message": "生成过程异常，请稍后重试", "detail": degraded_reason_local},
             )
         latency = timer.ms()
+        visible_final = (
+            [] if refused_final else refine_matched_quotes(citations, hits, req.query, full_text)
+        )
         yield _sse(
             "done",
             {
+                "citations": [c.model_dump() for c in visible_final],
+                "nearby_unadopted_hits": [c.model_dump() for c in (citations if refused_final else [])],
                 "hit": hit_final,
                 "refused": refused_final,
                 "degraded": degraded_local,
@@ -350,10 +380,11 @@ def chat(req: ChatRequest):
                 "llm_model": model_final,
                 "generation_source": source,
                 "attachment_ids": list(req.attachment_ids or []),
+                "config_note": _config_note(req),
             },
         )
         _log(
-            req, trace_id, len(citations), refused_final, degraded_local, latency,
+            req, trace_id, len(visible_final), refused_final, degraded_local, latency,
             decision.judge_verdict, provider_final, model_final, source, degraded_reason_local,
             list(req.attachment_ids or []),
         )

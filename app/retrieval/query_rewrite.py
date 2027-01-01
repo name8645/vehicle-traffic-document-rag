@@ -9,6 +9,13 @@ from __future__ import annotations
 
 import re
 
+CONFIG_D_DEPRECATED = True
+CONFIG_D_NOTE = (
+    "配置 D 确定性规则改写相对 C 在 100 条评测集上实测零增益（R@5/R@20 增益为 0，"
+    "0.9398 / 0.9880 完全一致），已关闭默认并标记弃用，仅保留用于历史对照复现；"
+    "多跳查询分解由后续 Planner 规划器实现。"
+)
+
 # 简称 / 别称 → 规范名称（追加到查询后用于检索）
 ABBREVIATIONS: dict[str, str] = {
     "道交法": "中华人民共和国道路交通安全法",

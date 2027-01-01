@@ -93,6 +93,7 @@ class Citation(BaseModel):
     page_end: int | None = None
     source_url: str
     excerpt: str
+    matched_quote: str = Field(default="", description="按查询/答案句定位的支撑句窗口（≤300字）")
     kind: Literal["text", "table", "ocr"] = "text"
     table_id: str | None = None
 
@@ -158,12 +159,17 @@ class ChatResponse(BaseModel):
     llm_model: str = ""
     generation_source: Literal["llm", "llm_refusal", "llm_local_fallback", "fallback", "refused", ""] = ""
     attachment_ids: list[str] = Field(default_factory=list)
+    nearby_unadopted_hits: list[Citation] = Field(
+        default_factory=list, description="拒答时未采用的检索候选，仅供审计，不作为参考来源展示"
+    )
+    config_note: str = Field(default="", description="已弃用配置/改写选项的实测说明")
 
 
 class AttachmentInfo(BaseModel):
     """问答附件元数据（客户端只持有 ID，解析文本由服务端保存，禁止客户端伪造）。"""
 
     attachment_id: str
+    owner_id: str = "default"
     filename: str
     category: AttachmentCategory
     mime_type: str = ""

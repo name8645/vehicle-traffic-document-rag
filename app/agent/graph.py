@@ -106,7 +106,7 @@ def _merge_context(
         if removable < 0:
             break
         final_hits.pop(removable)
-        context, citations = build_context(final_hits)
+        context, citations = build_context(final_hits, query=query)
 
     trace = RetrievalTrace(
         config=config,
@@ -182,7 +182,7 @@ def build_graph(
         city = state.get("city") or None
         attachment_ids = list(state.get("attachment_ids") or [])
         # 与 /chat 一致：先校验附件存在与就绪状态（失败抛统一 AppError 信封），附件片段不入全局索引
-        attachment_hits, _ = build_chat_hits(attachment_ids, query=query)
+        attachment_hits, _ = build_chat_hits(attachment_ids, query=query, owner_id=state.get("owner_id"))
         messages = [
             SystemMessage(content=ROUTER_SYSTEM_PROMPT),
             HumanMessage(content=query + (f"\n（城市限定：{city}）" if city else "")),

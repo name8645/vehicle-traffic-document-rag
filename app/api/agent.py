@@ -15,15 +15,18 @@ import uuid
 from collections.abc import Iterator
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
 from fastapi.responses import StreamingResponse
 from pydantic import Field
 
+from app.attachment_store import normalize_owner
 from app.config import get_settings
 from app.errors import AppError, GenerationError
+from app.generation.citations import refine_matched_quotes, separate_refusal_citations
 from app.generation.llm import LLMClient, fallback_answer, local_fallback_client, sanitize_error
 from app.generation.prompts import PROMPT_VERSION
 from app.logging_utils import Timer
+from app.retrieval.query_rewrite import CONFIG_D_NOTE
 from app.schemas import ChatRequest, ChatResponse
 
 logger = logging.getLogger("vehicle_rag.agent")
@@ -51,8 +54,9 @@ def _ensure_agent_deps() -> None:
         )
 
 
-def _initial_state(req: ChatRequest, trace_id: str) -> dict[str, Any]:
+def _initial_state(req: ChatRequest, trace_id: str, owner_id: str = "default") -> dict[str, Any]:
     return {
+        "owner_id": owner_id,
         "query": req.query,
         "mode": req.mode,
         "config": req.config,
@@ -76,7 +80,10 @@ def _make_graph(final_answer: bool) -> Any:
 
 
 @router.post("/chat", response_model=AgentChatResponse)
-def agent_chat(req: ChatRequest):
+def agent_chat(
+    req: ChatRequest,
+    x_owner_id: str | None = Header(default=None, alias="X-Owner-Id"),
+):
     _ensure_agent_deps()
     from app.api.chat import _log, _sse
     from app.agent import get_compiled_graph
@@ -85,7 +92,7 @@ def agent_chat(req: ChatRequest):
     trace_id = uuid.uuid4().hex[:12]
     try:
         compiled = get_compiled_graph() if req.mode == "json" else _make_graph(False)
-        final_state = compiled.invoke(_initial_state(req, trace_id))
+        final_state = compiled.invoke(_initial_state(req, trace_id, normalize_owner(x_owner_id)))
     except AppError:
         raise
     except Exception as e:
@@ -107,11 +114,21 @@ def agent_chat(req: ChatRequest):
     answer = final_state.get("answer") or ""
     generation_source = final_state.get("generation_source") or ("refused" if refused else "")
 
-    def _reference_payload() -> dict[str, Any]:
+    hits = list(final_state.get("hits") or [])
+
+    def _reference_payload(
+        visible: list | None = None,
+        nearby: list | None = None,
+        is_refused: bool | None = None,
+    ) -> dict[str, Any]:
+        vis = citations if visible is None else visible
+        near = [] if nearby is None else nearby
+        ref = refused if is_refused is None else is_refused
         return {
             "trace_id": trace_id,
-            "citations": [c.model_dump() for c in citations],
-            "refused": refused,
+            "citations": [c.model_dump() for c in vis],
+            "nearby_unadopted_hits": [c.model_dump() for c in near],
+            "refused": ref,
             "confidence": getattr(decision, "score", 0.0),
             "refusal_signal": getattr(decision, "signal", ""),
             "threshold_refused": getattr(decision, "threshold_refused", False),
@@ -120,12 +137,16 @@ def agent_chat(req: ChatRequest):
             "llm_provider": provider,
             "llm_model": model,
             "attachment_ids": list(req.attachment_ids or []),
+            "config_note": CONFIG_D_NOTE if (req.config == "D" or req.use_rewrite) else "",
             "steps": steps,
             "tool_calls": tool_calls,
         }
 
     def _done_payload(ans: str, is_refused: bool, is_degraded: bool, reason: str, source: str, latency: int) -> dict[str, Any]:
+        visible = [] if is_refused else refine_matched_quotes(citations, hits, req.query, ans)
         return {
+            "citations": [c.model_dump() for c in visible],
+            "nearby_unadopted_hits": [c.model_dump() for c in (citations if is_refused else [])],
             "hit": not is_refused,
             "refused": is_refused,
             "degraded": is_degraded,
@@ -139,6 +160,7 @@ def agent_chat(req: ChatRequest):
             "llm_model": model,
             "generation_source": source,
             "attachment_ids": list(req.attachment_ids or []),
+            "config_note": CONFIG_D_NOTE if (req.config == "D" or req.use_rewrite) else "",
             "steps": steps,
             "tool_calls": tool_calls,
             "answer_chars": len(ans),
@@ -146,9 +168,12 @@ def agent_chat(req: ChatRequest):
 
     if req.mode == "json":
         latency = timer.ms()
+        visible_citations = [] if refused else refine_matched_quotes(citations, hits, req.query, answer)
+        nearby_hits = citations if refused else []
         response = AgentChatResponse(
             answer=answer,
-            citations=citations,
+            citations=visible_citations,
+            nearby_unadopted_hits=nearby_hits,
             hit=bool(final_state.get("hit", not refused)),
             refused=refused,
             degraded=degraded,
@@ -160,11 +185,12 @@ def agent_chat(req: ChatRequest):
             llm_model=model,
             generation_source=generation_source,
             attachment_ids=list(req.attachment_ids or []),
+            config_note=CONFIG_D_NOTE if (req.config == "D" or req.use_rewrite) else "",
             steps=steps,
             tool_calls=tool_calls,
         )
         _log(
-            req, trace_id, len(citations), refused, degraded, latency,
+            req, trace_id, len(visible_citations), refused, degraded, latency,
             judge_verdict, provider, model, generation_source, degraded_reason,
             list(req.attachment_ids or []),
         )
@@ -172,7 +198,8 @@ def agent_chat(req: ChatRequest):
 
     def event_stream() -> Iterator[str]:
         nonlocal provider, model
-        yield _sse("references", _reference_payload())
+        visible_initial, nearby_initial = separate_refusal_citations(citations, refused)
+        yield _sse("references", _reference_payload(visible_initial, nearby_initial, refused))
         chunks: list[str] = []
         source = generation_source
         is_refused = refused
@@ -245,8 +272,9 @@ def agent_chat(req: ChatRequest):
                 source = "fallback"
 
         final_text = "".join(chunks)
-        if final_text and REFUSAL_MARKER in final_text:
+        if final_text and REFUSAL_MARKER in final_text and not is_refused:
             is_refused, source = True, "llm_refusal"
+            yield _sse("references", _reference_payload([], citations, True))
         steps.append(f"generate:完成（{source}，流式 {len(chunks)} 个 delta）")
         latency = timer.ms()
         yield _sse("done", _done_payload(final_text, is_refused, is_degraded, reason, source, latency))

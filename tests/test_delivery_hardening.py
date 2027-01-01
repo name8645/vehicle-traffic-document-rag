@@ -156,7 +156,7 @@ def test_stream_double_failure_redacts_local_secret(monkeypatch):
             raise RuntimeError(self.fail_text)
             yield ""
 
-    monkeypatch.setattr(chat_api, "_prepare", lambda req: (None, [], [], "ctx", type("D", (), {"refused": False, "score": 0.9, "signal": "", "threshold_refused": False, "judge_verdict": ""})()))
+    monkeypatch.setattr(chat_api, "_prepare", lambda req, owner_id=None: (None, [], [], "ctx", type("D", (), {"refused": False, "score": 0.9, "signal": "", "threshold_refused": False, "judge_verdict": ""})()))
     monkeypatch.setattr(chat_api, "LLMClient", lambda: _FailLLM(secret_api, "api", f"API down {secret_api}"))
     monkeypatch.setattr(
         chat_api,

@@ -4,8 +4,9 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 
 from app.api import agent as agent_api, attachments as attachments_api, chat, eval as eval_api, health, ingest, llm, ui
@@ -32,14 +33,44 @@ app = FastAPI(
 DIST_DIR = Path(__file__).parent / "static" / "dist"
 
 register_exception_handlers(app)
-app.include_router(health.router)
-app.include_router(ingest.router)
-app.include_router(chat.router)
-app.include_router(eval_api.router)
-app.include_router(ui.router)
-app.include_router(llm.router)
-app.include_router(attachments_api.router)
-app.include_router(agent_api.router)
+
+# 统一 /api/v1 前缀，旧路径（/chat、/agent/chat、/api/attachments 等）保持完全兼容
+v1_router = APIRouter(prefix="/api/v1", tags=["v1"])
+
+
+def _mount_v1(source: APIRouter, strip_prefix: str = "") -> None:
+    for route in source.routes:
+        if not isinstance(route, APIRoute):
+            continue
+        path = route.path
+        if strip_prefix and path.startswith(strip_prefix):
+            path = path[len(strip_prefix) :]
+        v1_router.add_api_route(
+            path or "/",
+            route.endpoint,
+            methods=sorted(route.methods or {"GET"}),
+            response_model=route.response_model,
+            status_code=route.status_code,
+            tags=list(route.tags or []),
+            include_in_schema=route.include_in_schema,
+            name=f"{route.name}_v1",
+        )
+
+
+for _router, _strip in (
+    (health.router, ""),
+    (ingest.router, ""),
+    (chat.router, ""),
+    (eval_api.router, ""),
+    (ui.router, "/api"),
+    (llm.router, "/api"),
+    (attachments_api.router, "/api"),
+    (agent_api.router, ""),
+):
+    app.include_router(_router)
+    _mount_v1(_router, _strip)
+
+app.include_router(v1_router)
 if (DIST_DIR / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="assets")
 

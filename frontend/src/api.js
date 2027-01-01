@@ -10,8 +10,14 @@ export function extractErrMsg(obj, status) {
   return `请求失败（HTTP ${status}）`
 }
 
+/** 可选归属头：仅当运行环境显式设置 localStorage.rag_owner_id 时附带，默认走服务端 default 归属 */
+function withOwner(extra = {}) {
+  const owner = typeof localStorage !== 'undefined' ? localStorage.getItem('rag_owner_id') : null
+  return owner ? { ...extra, 'X-Owner-Id': owner } : extra
+}
+
 async function requestJson(url, options = {}) {
-  const resp = await fetch(url, options)
+  const resp = await fetch(url, withOwner(options))
   const data = await resp.json().catch(() => null)
   if (!resp.ok) throw new Error(extractErrMsg(data, resp.status))
   return data
@@ -50,7 +56,7 @@ export function uploadKnowledgeFile(formData) {
 }
 
 async function attachmentRequest(url, options = {}) {
-  const resp = await fetch(url, options)
+  const resp = await fetch(url, withOwner(options))
   if (resp.status === 404 && options.method === 'DELETE') return { removed: true }
   const data = await resp.json().catch(() => null)
   if (!resp.ok) {
@@ -89,12 +95,12 @@ export function deleteChatAttachment(attachmentId) {
  * callbacks: onReferences(data), onDelta(text), onError(data), onDone(data)
  */
 export async function streamChat(payload, callbacks, signal, endpoint = '/chat') {
-  const resp = await fetch(endpoint, {
+  const resp = await fetch(endpoint, withOwner({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...payload, mode: 'stream' }),
     signal
-  })
+  }))
   if (!resp.ok) {
     const errObj = await resp.json().catch(() => null)
     throw new Error(extractErrMsg(errObj, resp.status))

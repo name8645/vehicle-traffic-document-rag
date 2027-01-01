@@ -15,6 +15,7 @@ class AgentState(TypedDict, total=False):
     city: str | None
     use_rewrite: bool
     attachment_ids: list[str]
+    owner_id: str
     trace_id: str
 
     # 图内流转
