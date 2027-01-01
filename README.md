@@ -8,6 +8,10 @@
 - **可溯源与拒答控制**：检索重排后经标定阈值 + LLM 无依据判官联合判定拒答，生成带编号引用的回答（含「限制条件」段），支持 JSON 与 SSE 流式输出。
 - **评测与验收闭环**：自建 v2 100 条评测集、A/B/C/D 四配置对照实验、忠实度抽样与 Docker 端到端验收脚本。
 - **可选 Agent 编排（LangGraph）**：在不改动原 `/chat` 主链路的前提下，新增基于 `langgraph` 的「路由 → 工具调用（≤2 轮）→ 拒答判定 → 生成」图与只读工具 `POST /agent/chat`，详见 §8。
+- **显式规划-执行-验证 Agent（PEV）**：`POST /runs` + `POST /runs/{id}/approve` + `GET /runs/{id}/trace`，16 个分级工具（L0/L1/L2）经注册中心校验，L2 导出必须人工审批，断点可恢复、轨迹可回放。
+- **视觉与证据链**：`app/vision/` 提供 VLM 网关（本地/云端）、OCR 版面 bbox、图像质量门禁、YOLO 检测/车牌脱敏/表格结构/视频事件驱动采样/ASR 工具；`app/evidence/` 提供统一证据台账与 `evidence_id` 校验；`ModelManager` 在 8 GB 显存上执行 Mode T/V/C 互斥预检。
+- **会话记忆与多轮指代**：`app/agent/memory.py` + `/sessions`，支持会话内追问与指代消解。
+- **测试与安全平台**：`eval_platform/` 四维评测（检索/视觉/VQA/Agent 轨迹）+ 门禁；`scripts/chaos_drill.py`、`security_eval.py`、`security_scan.py`；`.github/workflows/` 双层 CI；视觉基准与 180 条 Agent 任务集（`data/eval/benchmarks/`）。
 
 ## 1. 当前实测基线
 
@@ -19,7 +23,8 @@
 | 输入框能力 | 随问题附带四类附件（单次 ≤5 个）；知识库入库上传（PDF/HTML/图片 ≤30MB）内置在输入框；输入框宽窄三档 640 / 820 / 980px |
 | 评测集 | v2 共 100 条：冻结 v1 核心 75 条 + 25 条短口语（含 2 条库外拒答），锚点全部命中 |
 | 主表（1396 块 + v2 + 提示词 v1.1 + 判官 + 忠实度判官，local GPU 口径） | Recall@5 A 0.8253 / B 0.8614 / **C 0.9398 / D 0.9398**；拒答准确率四配置均 1.0000；误拒率 A 0.0964 / B 0.0602 / **C/D 0.0120**；忠实度 0.95 / 0.90 / **C/D 1.0000**；C/D 短口语 R@5 0.9783、误拒 0.0000 |
-| 测试与验收 | 后端 `pytest` **92 passed**（11 个测试文件，含 12 个 Agent 用例；未装 LangGraph 时该文件自动 skip）；前端 Node 单测 **5 passed**；Playwright 浏览器端到端验收 **16/16 PASS**；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（历史实测） |
+| 测试与验收 | 后端 `pytest` **155 passed**（21 个测试文件，含 MS0–MS5 新增回归；50s）；前端 Node 单测 **5 passed**、生产构建成功（vendor 分包后主包 58 kB，`vendor-element` 951 kB 仍有体积告警）；Playwright 浏览器端到端验收 **16/16 PASS**；故障注入 **6/6**；安全对抗 **34/34**；三大演示场景连续 **3/3** 轮全 PASS；Docker 验收 `scripts/docker_acceptance.py --cleanup` **18/18 PASS**（历史实测，2027-01-01 本轮 Docker 服务未运行未重跑） |
+| 视觉/Agent 能力 | VLM 网关与显存互斥调度、OCR bbox/质量门禁、视频事件驱动采样、16 工具注册中心与 PEV 规划-执行-验证、L2 审批/断点恢复、会话记忆；VQA/mAP/CER/Agent TCR 真机指标待模型权重与全量评测（见 `docs/测试与消融总报告.md` §8） |
 
 两条主线：
 - **离线入库**：采集 → 解析（文本 / OCR / 跨页表格还原）→ 清洗 → 结构感知切分 → 元数据挂载 → Chroma 向量 + BM25 双索引。
@@ -40,12 +45,15 @@
 │   ├── llm_config.py              本地/API 双档配置读写、掩码与原子切换
 │   ├── logging_utils.py           请求级观测日志（写 logs/requests.jsonl）
 │   ├── evaluator.py               A/B/C/D 对照评测执行器
-│   ├── api/                       health / ingest / chat / attachments / eval / ui / llm / agent 路由
-│   ├── agent/                     可选 LangGraph 编排包（state / llm_adapter / tools / graph，依赖 requirements-agent.txt）
+│   ├── api/                       health / ingest / chat / attachments / eval / ui / llm / agent / sessions / runs 路由（/api/v1 同构别名）
+│   ├── agent/                     编排包：graph（旧 LangGraph 工具路由）、planner / executor / verifier / pev_graph（PEV）、checkpoint、memory、state、llm_adapter、tools/（registry + catalog 16 工具 + 分组实现 + legacy）
+│   ├── vision/                    视觉层：vlm_client、model_manager、ocr_layout、image_quality、detector、plate、table_struct、video_events、asr、multimodal_index
+│   ├── evidence/                  证据台账：models（BoundingBox/EvidenceItem/VideoEvent 等）、store（SQLite evidence_id 校验）
 │   ├── ingest/                    parser / ocr / pdf_table / table_parser / cleaner / chunker / pipeline / base
 │   ├── retrieval/                 vector_store / bm25_index / rrf / reranker / query_rewrite / hybrid
-│   ├── generation/                prompts / citations / refusal / llm（含降级、脱敏、重试与工具调用 chat_message）/ judge
+│   ├── generation/                prompts / citations（matched_quote）/ refusal / llm（含降级、脱敏、重试与工具调用 chat_message）/ judge
 │   └── static/dist/               Vue 3 生产构建产物（已纳入 Git，由后端 / 与 /assets 直接托管）
+├── eval_platform/                 统一评测平台：metrics（CER/mAP/R@5/VQA/TCR）、runner（门禁与坏例）、报告渲染
 ├── frontend/                      Vue 3 + Element Plus + Vite 前端源码
 │   ├── package.json / package-lock.json   依赖声明与 npm 锁文件
 │   ├── vite.config.js             构建输出到 ../app/static/dist，开发代理 5173→8000
@@ -56,16 +64,19 @@
 │   │   ├── composerWidth.js       输入框窄/标准/宽 640/820/980px 映射与 [640, 980] 边界约束
 │   │   └── components/            ChatPanel.vue（输入框与消息流）、AttachmentComposer.vue（框内附件/入库）、KnowledgePanel.vue（库内文档清单）
 │   └── tests/                     Node 内置 test runner 前端边界单测
-├── tests/                         pytest 测试目录（11 个测试文件，92 个用例；含 test_agent.py）
-├── scripts/                       入库、下载权重、造题、评测、压测、统计、GPU 启动、Docker 部署/验收与 eval_agent_vs_rag.py 脚本
+├── tests/                         pytest 测试目录（21 个测试文件，155 个用例，含 MS0–MS5 回归与 test_agent.py）
+├── scripts/                       入库、下载权重（download_models.py / download_models_v2.py）、造题、评测、压测、统计、GPU/视觉启动、Docker 部署/验收、eval_agent_vs_rag.py、benchmarks 生成与校验、chaos_drill、security_eval、security_scan、run_eval_platform、check_regression、run_demo_scenarios、export_platform_input、migrate_keys_to_env 等
+├── examples/demo_assets/          三大演示场景的合成合规素材（50 页 PDF、横幅图、瞬态事件视频，由 run_demo_scenarios.py --generate-assets 生成）
 ├── data/
 │   ├── raw/                       原始文档（text/scan/table/web）+ sources.csv + README.md；uploads/ 有上传时生成
 │   ├── processed/                 chunks.jsonl / ingest_stats.json / parse_samples.json / ocr_cache
 │   ├── index/                     Chroma 向量库 + bm25.pkl（可重建）
-│   ├── eval/                      eval_set.json（v2 100 条）、eval_set_v1.json、阈值标定、预测、抽样与 backups/（历史报告快照）
-│   └── runtime/                   llm_config.json（运行时切换配置）与 attachments/（聊天附件原件/片段/预览，重启保留）
-├── docs/                          方案书、执行方案、设计说明、评测报告、状态与遗留清单、忠实度抽样表
-├── models/                        本地模型权重（bge-small-zh-v1.5、bge-reranker-base、备选 mmarco ONNX int8）
+│   ├── eval/                      eval_set.json（v2 100 条）、阈值标定、预测、评测平台/安全/混沌/演示/基准报告与 backups/（历史报告快照）
+│   ├── eval/benchmarks/           D-TextLayout / D-TrafficDet / D-VQA-Auto / D-Video-Event / agent_task_set.json（固定种子合成）
+│   └── runtime/                   llm_config.json（运行配置）、attachments/、sessions.sqlite3、evidence.sqlite3、multimodal_index.sqlite3
+├── docs/                          方案书、设计说明、架构说明书 v2、Agent 工具与权限规范、数据集卡、运维手册、测试与消融总报告、作品集、面试 20 问等
+├── models/                        本地模型权重（bge-small-zh-v1.5、bge-reranker-base、备选 mmarco ONNX int8；其余可选权重不入 Git）
+├── MODEL_CARD.md                  模型资产卡与已知失败场景
 ├── logs/                          本地运行与验收产物（已 gitignore；仅保留有效日志、被引用基准 JSON 与最新验收结果）
 ├── huggingface_cache/             HuggingFace 缓存目录（供 docker-compose 挂载，默认空）
 ├── Dockerfile / docker-compose.yml / .dockerignore
@@ -86,11 +97,12 @@
 | Python | 3.11+（Docker 镜像为 3.11-slim；本机开发验证于 `D:/Anaconda3/python.exe` 3.14.6，torch 2.11.0+cu128，CUDA 可用） |
 | Python 依赖 | `requirements.txt` 已精确锁版本（fastapi、pydantic、chromadb、sentence-transformers、python-docx 等）；本机 GPU 环境安装后请确认 torch 仍为 CUDA 版，勿被 CPU 版覆盖 |
 | OCR / 视频抽帧 | `requirements-ocr.txt`（RapidOCR ONNX + onnxruntime + opencv + pillow） |
-| 可选 Agent 编排 | `requirements-agent.txt`（`langchain-core>=0.3,<1.0`、`langgraph>=0.2,<1.0`）；不安装时原功能与测试不受影响，`/agent/chat` 返回 503 |
-| 模型权重 | 默认使用 `models/bge-small-zh-v1.5` 与 `models/bge-reranker-base`；缺失时运行 `D:/Anaconda3/python.exe scripts/download_models.py`（ModelScope + 镜像源，直接落 `models/`） |
+| 可选 Agent 编排 | `requirements-agent.txt`（`langchain-core>=0.3,<1.0`、`langgraph>=0.2,<1.0`）；不安装时原功能与测试不受影响，`/agent/chat` 返回 503；Docker 镜像已包含 |
+| 模型权重 | 默认使用 `models/bge-small-zh-v1.5` 与 `models/bge-reranker-base`；缺失时运行 `D:/Anaconda3/python.exe scripts/download_models.py` 或 `scripts/download_models_v2.py --status/--download`（清单与 SHA256 见 `data/models_manifest_v2.json`、`MODEL_CARD.md`） |
+| 可选视觉依赖 | VLM 权重（Qwen2.5-VL GGUF + mmproj）、faster-whisper、YOLO 权重均按需；缺失时工具明确报不可用，不伪造结果 |
 | 前端构建 | Node.js + npm；`package-lock.json` 已锁定前端依赖。生产产物已提交在 `app/static/dist/`，不构建前端也能直接启动后端 |
 | LLM 服务 | 云端 OpenAI 兼容 API（如 DeepSeek）或本地 llama-server / Ollama（默认 `http://127.0.0.1:11434/v1`） |
-| Docker | Docker Engine / Docker Desktop（镜像内置 `torch==2.16.0+cpu` 与 RapidOCR，镜像约 3.5GB；当前 Docker 镜像尚未打入最新附件功能代码，见 §10） |
+| Docker | Docker Engine / Docker Desktop（镜像内置 `torch==2.16.0+cpu` 与 RapidOCR，`Dockerfile` 已复制 `requirements-agent.txt` 并复制 `eval_platform/`；`docker-compose.yml` 提供默认 app(8001)、`gpu` profile(8002) 与 `local-llm` profile） |
 
 ## 4. 配置说明
 
@@ -107,7 +119,7 @@
 | 降级与判官 | `LLM_FALLBACK_ENABLED=true`、`LLM_API_FALLBACK_TO_LOCAL=true`、`LLM_FAITHFULNESS_ENABLED=true` | API 失败先切本地 profile，再失败返回检索片段；429/5xx/传输异常退避重试最多 2 次，401/400 不重试，错误信息经 `sanitize_error` 脱敏 |
 | OCR 与附件 | `OCR_ENABLED=true`、`OCR_LANG=ch`、`OCR_DPI=200`；可选 `ATTACHMENT_WHISPER_MODEL` | 扫描 PDF/图片共用 RapidOCR；附件音频仅在配置 Whisper 模型（需装 `faster-whisper`）时做真实语音转写，否则只传元数据 |
 
-`.env` 由 `.env.example` 复制生成，不入库；密钥不要写入 README 或 Git。运行时切换通过前端「模型服务」面板或 `PUT /api/llm/config`，密钥在 GET 响应中仅掩码回显。注意 `data/runtime/llm_config.json` 明文保存 key（已 gitignore），换机或备份时留意。
+`.env` 由 `.env.example` 复制生成，不入库；密钥不要写入 README 或 Git。运行时切换通过前端「模型服务」面板或 `PUT /api/llm/config`，密钥在 GET 响应中仅掩码回显。密钥优先来自环境变量 / gitignored `.env`（`API_LLM_API_KEY`、`DEEPSEEK_API_KEY`、`LOCAL_LLM_API_KEY`），来自环境变量的密钥不回写 `data/runtime/llm_config.json`；历史明文 key 可用 `scripts/migrate_keys_to_env.py` 迁移。
 
 ## 5. 安装与运行说明
 
@@ -167,10 +179,20 @@ npm --prefix frontend run dev     # 可选：开发模式 127.0.0.1:5173，自�
 
 ```bash
 # 测试与验收
-D:/Anaconda3/python.exe -m pytest tests -q                      # 92 个后端单测（无需外部服务在线；含 12 个 LangGraph Agent 用例）
+D:/Anaconda3/python.exe -m pytest tests -q                      # 155 个后端用例（无需外部服务在线）
 npm --prefix frontend run test:unit                            # 5 个前端宽窄/附件边界单测
 npm --prefix frontend run build                                # 前端生产构建到 app/static/dist
 D:/Anaconda3/python.exe scripts/verify_composer_attachments.py # 16 项真实浏览器端到端验收（需 8000 与本地 LLM 在线）
+D:/Anaconda3/python.exe scripts/run_demo_scenarios.py --run --repeat 3   # 三大业务场景连续 3 轮（PASS 判定）
+D:/Anaconda3/python.exe scripts/chaos_drill.py && D:/Anaconda3/python.exe scripts/security_eval.py && D:/Anaconda3/python.exe scripts/security_scan.py
+D:/Anaconda3/python.exe scripts/run_eval_platform.py --input data/eval/platform_input.json --fail-on-gate
+D:/Anaconda3/python.exe scripts/check_regression.py --baseline data/eval/baseline_metrics.json --current data/eval/platform_report.json
+
+# 视觉/Agent 基础设施
+D:/Anaconda3/python.exe scripts/start_traffic_vision.py --mode T        # 显存预检 + llama-server + 后端统一入口
+D:/Anaconda3/python.exe scripts/build_vision_benchmarks.py              # 重建 4 套视觉基准 + 180 条 Agent 任务集
+D:/Anaconda3/python.exe scripts/validate_datasets.py                    # 数据集 Schema 与防泄漏校验
+D:/Anaconda3/python.exe scripts/download_models_v2.py --status          # 模型资产清单与 SHA256 校验
 
 # 数据、索引与评测
 D:/Anaconda3/python.exe scripts/run_ingest.py --force          # 全量重解析重建双索引（1396 chunks）
@@ -211,13 +233,19 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项 Docker 
 | `GET /api/attachments/{id}/preview` | 获取图片缩略 PNG 或视频首帧 JPEG（无预览 404） |
 | `POST /chat` | `mode=stream`（SSE：`references→delta*→done/error`）或 `mode=json`；可选 `attachment_ids: string[]`（≤5） |
 | `POST /agent/chat` | 可选 LangGraph 问答入口（需 `requirements-agent.txt`）；参数复用 `ChatRequest`，JSON 返回 `ChatResponse` 超集（多 `steps`、`tool_calls`），`mode=stream` 返回同序 SSE 并在 `references/done` 附带 `steps/tool_calls` |
+| `POST /runs` | PEV 规划-执行-验证入口：`mode=json/stream`、`session_id`、`attachment_ids`；JSON 返回 run 摘要（plan/step_results/tool_calls/evidence_ids/metrics/events），`awaiting_approval` 时返回 `approval_token` |
+| `GET /runs`、`GET /runs/{id}` | 列出/查询运行记录（含状态与审批令牌） |
+| `POST /runs/{id}/approve` | 审批 L2 步骤：`decision=approve/reject`、`approval_token`、可选 `edited_args`；批准后恢复执行 |
+| `GET /runs/{id}/trace` | 轨迹回放（事件序列与步骤明细） |
+| `POST /sessions`、`GET/DELETE /sessions[/{id}]` | 会话记忆：创建/列出/查询/删除，支持多轮指代与追问 |
 | `POST /eval` | 按评测集跑 A/B/C/D 对照评测 |
+| `/api/v1/*` | 上述路由（health/ingest/chat/agent/attachments/eval/ui/llm/sessions/runs/overview）均提供 `/api/v1` 同构别名，旧路径保留兼容 |
 
 输入框关键约定：
 - **两种上传模式**（`AttachmentComposer.vue`）：默认「随问题附带」不写全局索引，解析就绪后把 `attachment_ids` 传给 `/chat`；「上传并入库」走 `POST /ingest/upload` 并轮询 `/ingest/{job_id}`。存在上传中/解析中/失败附件时前端拦截发送。
 - **四类限制**：图片 ≤20MB（`.png/.jpg/.jpeg/.webp/.bmp/.tif/.tiff`）、文档 ≤30MB（`.pdf/.docx/.txt/.md/.html/.htm`）、音频 ≤50MB（`.mp3/.wav/.m4a/.ogg/.flac`，≤30 分钟）、视频 ≤100MB（`.mp4/.mov/.webm/.mkv`，≤10 分钟）；单轮最多 5 个、文件名 ≤120 字符。前后端双重校验扩展名与容器头，防改后缀伪装。
-- **附件上下文处理**：后端只信任服务端按 ID 读取的解析片段，单轮附件正文总预算 3600 字符，构造成 `[附件] 文件名` 的 `RetrievedHit` 参与引用编号、判官与生成；SSE `references`/`done` 与 JSON `ChatResponse.attachment_ids` 均回传附件 ID。
-- **视频/音频边界**：视频抽最多 4 个关键帧做 OCR，文本 LLM 不直接接收视频像素；音频未配置 `ATTACHMENT_WHISPER_MODEL` 时仅传明确标注的元数据，不伪造语音转写。
+- **附件上下文处理**：后端只信任服务端按 ID 读取的解析片段；按本轮 query 对 `segments.json` 做 BM25 片段召回（总预算 3600 字符，不再顺序取前 4 段），上下文显式写明「共 N 页 / 命中第 x 页 / 其余未纳入」；构造成 `[附件] 文件名` 的 `RetrievedHit` 参与引用编号、判官与生成；SSE `references`/`done` 与 JSON `ChatResponse.attachment_ids` 均回传附件 ID。附件归属由 `X-Owner-Id` 校验，跨归属 404。
+- **视频/音频边界**：视频经 `app/vision/video_events.py` 场景切分 + 运动能量加密采样 + pHash 去重合并时间轴事件（扫描版附件回退为关键帧 OCR）；音频配置 `ATTACHMENT_WHISPER_MODEL` 且安装 `faster-whisper` 时走 CPU int8 ASR，否则仅传明确标注的元数据，不伪造语音转写。
 - **错误码**：413 `ATTACHMENT_TOO_LARGE`；422 `ATTACHMENT_TYPE_UNSUPPORTED` / `ATTACHMENT_CORRUPT` / `ATTACHMENT_EMPTY` / `ATTACHMENT_FAILED`（或超量）；404 `ATTACHMENT_NOT_FOUND`；409 `ATTACHMENT_NOT_READY`（仍在处理）/ `ATTACHMENT_RETRY_CONFLICT`。所有错误统一为 `{"code","message","detail"}` 信封。
 - **宽窄调节**：窄/标准/宽映射 640/820/980px，限制在 `[640, 980]` 且受外层容器宽度约束（`App.vue` 的 `isNarrow` 是左侧栏 1100px 抽屉断点，与输入框无关，未改动）。
 
@@ -225,7 +253,7 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup  # 18 项 Docker 
 
 ### 8.1 定位与复用关系
 
-Agent 是叠加在自研 RAG 之上的**可选编排层**，不替换任何现有模块：入库、切分、OCR、Chroma、BM25、RRF、reranker 与默认 `/chat` 完全未改，`.env`、`requirements.txt` 与 `Dockerfile` 也未改。`requirements-agent.txt` 按需安装；未安装时后端照常启动，仅 `/agent/chat` 返回 `503 AGENT_DEPENDENCY_MISSING`。
+Agent 是叠加在自研 RAG 之上的**编排层**，不替换任何现有模块：入库、切分、OCR、Chroma、BM25、RRF、reranker 与默认 `/chat` 完全未改。`requirements-agent.txt` 独立声明依赖（MS5 起 Docker 镜像也会安装）；未安装时后端照常启动，仅 `/agent/chat` 返回 `503 AGENT_DEPENDENCY_MISSING`。MS3 起的 PEV 运行入口为 `/runs`（见 §10.8），原 `/agent/chat` 保留兼容。
 
 ```
 POST /agent/chat  (app/api/agent.py)
@@ -265,7 +293,7 @@ curl -N -X POST http://127.0.0.1:8000/agent/chat \
 
 | 说明书条目 | 现状 / 冲突点 | 兼容处理方案 |
 |---|---|---|
-| 基线测试数「63 passed」 | 项目当前主线基线已是 **80 passed**（含附件改造） | 以 80 为真实基线，接入后为 **92 passed**（80 原有用例零改动全过 + 12 个 Agent 用例） |
+| 基线测试数「63 passed」 | 当时主线基线已是 **80 passed**（含附件改造；MS5 收口后为 155 passed） | 历史值：以 80 为真实基线，接入后为 **92 passed**（80 原有用例零改动全过 + 12 个 Agent 用例） |
 | 评测集路径 `data/eval/eval_set_v2.json` | 该文件不存在；v2 100 条实际存于 `data/eval/eval_set.json`（另有旧版 `eval_set_v1.json`） | 评测脚本默认读 `eval_set.json`；若显式传入不存在的 `eval_set_v2.json` 会自动回退并在报告中注明 |
 | §4.2 适配器只调 `chat_messages()` 且不传 `tools` | `chat_messages()` 只返回 `str` 且 payload 不含 `tools`，`bind_tools` 在 langchain-core 0.3 默认抛 `NotImplementedError`，照抄只会得到假 Agent | 保留 `chat_messages()` 原签名与 `str` 返回不变；`LLMClient` 新增 `chat_message()` 返回完整 message dict 并支持 `tools/tool_choice`；`RagChatModel` 覆写 `bind_tools`，完整映射 `assistant.tool_calls` 与 `ToolMessage` |
 | §4.4 路由节点 SystemMessage 含完整答案生成 `SYSTEM_PROMPT` | 真机实测（qwen3.5-9b）：完整 `SYSTEM_PROMPT` 让模型在「闯红灯扣几分」时凭记忆直接答「6分 [1]」而**不调用工具**，编造引用；换用精简路由提示词后 3/3 真实触发 `tool_calls` | 路由节点用专用 `ROUTER_SYSTEM_PROMPT`（职责限定只调工具、不直接作答）；最终 `generate` 节点仍严格复用原 `SYSTEM_PROMPT` 与 `llm.generate(query, context)` |
@@ -308,7 +336,7 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 ## 10. 注意事项、已知限制与待确认项
 
 1. **主表口径**：当前 A/B/C/D 主表为 `local/qwen3.5-9b` GPU 口径；云端 DeepSeek 已实测问答/判官/401 回退链路，但未按云端重跑主表（费用与口径不同）。旧 558 块纯阈值基线见 `docs/eval_report.md` §6，不可与当前主表直接混比。
-2. **Docker 镜像版本滞后**：本次输入框附件、宽窄调节、多模态链路与可选 LangGraph Agent 已在宿主机生效并通过测试，但现有本地 Docker 镜像 `rag-app:latest` 仍是此前构建的代码（且按说明书要求 `Dockerfile` 未加入 Agent 依赖，如需容器内启用 Agent 需自行在容器内安装 `requirements-agent.txt`）；需在正常网络下重新 `docker compose build` 或 `docker_run_nobind.py --recreate --build` 后才会包含新功能。Dockerfile 官方 PyTorch CPU 源此前下载超时，正式冷构建待网络恢复复验。
+2. **Docker 构建状态**：`Dockerfile` 已改为复制 `requirements-agent.txt` 与 `eval_platform/`，`docker-compose.yml` 增加 `gpu` profile 与可选 `.env`（`required: false`），GPU profile 容器映射 8002。**2027-01-01 收口时本机 Docker Desktop 服务未运行且会话内无法启动，本轮未重新构建/跑容器验收**；历史 `docker_acceptance.py --cleanup` 18/18 通过基于旧镜像。需在 Docker 可用后执行 `scripts/docker_run_nobind.py --recreate` 与 `scripts/docker_acceptance.py --cleanup` 复验。
 3. **长尾坏例与人工复核**：C 配置剩余 2 条多跳坏例（`multi_hop_004` 第二跳未进 top20、`multi_hop_008` 判官误拦）；忠实度判官与生成器同用 `qwen3.5-9b`，30 条人工复核列仍留「待人工核对」。
 4. **样本与并发限制**：3 份扫描件为官方文本 PDF 退化生成的模拟件，OCR 97.80% 不代表真实拍照/印章质量；4 并发在重排处串行；音视频理解依赖 OCR/元数据，非原生视频音频大模型。
 5. **密钥与外部文件**：
@@ -324,6 +352,14 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - 引用卡片优先显示 `matched_quote` 命中句窗口（≤300 字），旧 `excerpt`（前 240 字）保留兼容；拒答时 `citations` 为空，检索候选仅存 `nearby_unadopted_hits` 供审计。
 - 配置 D 规则改写相对 C 实测零增益，已关闭默认并标记弃用，仅保留历史对照复现；接口在 `config_note` / `/api/v1/overview.config_notes` 给出结论说明。
 
+### 10.8 阶段 1–5 工程约定（MS1–MS5）
+
+- **视觉与证据（MS1/MS2）**：`app/vision/vlm_client.py` 统一本地/云端 VLM 网关（本地默认 `127.0.0.1:11435/v1`）；`ModelManager` 强制显存预检（Mode T/V/C + 1 GiB 安全水位）；`app/evidence/` 记录 `EvidenceItem` 与 `evidence_id`；OCR 保留行级归一化 bbox；视频附件走事件驱动采样；所有缺失权重返回不可用，不伪造。
+- **PEV Agent（MS3）**：`POST /runs` 触发 `planner → executor → verifier`；16 个工具经 `app/agent/tools/registry.py`（JSON Schema、循环熔断、幂等缓存、L2 审批）；`approve` 恢复执行，`trace` 回放；`/sessions` 与会话记忆提供多轮指代。
+- **评测与安全（MS4）**：`eval_platform/` 四维指标 + 门禁 + 坏例；`scripts/chaos_drill.py`（6 类故障）、`scripts/security_eval.py`（34 条对抗）、`scripts/security_scan.py`；`.github/workflows/pr-gate.yml`（无 GPU 回放基线门禁）与 `nightly-gpu-gate.yml`（夜间真机）；`data/eval/benchmarks/` 四套视觉基准 + 180 条 Agent 任务集，`scripts/validate_datasets.py` 校验。
+- **交付与作品集（MS5）**：`MODEL_CARD.md`、`docs/架构设计说明书_v2.md`、`docs/Agent工具与权限规范.md`、`docs/视觉评测数据集卡.md`、`docs/显存调度与运维手册.md`、`docs/测试与消融总报告.md`、`docs/求职作品集_项目亮点与指标速查.md`、`docs/面试自测20问.md`；演示场景脚本与运维手册见 §6 常用命令。
+- **未实测项**（不得写入简历数字）：VQA 准确率、YOLO mAP、ASR CER、表格 TEDS、Agent 180 条 TCR，以及 Docker 复验；完整清单见 `docs/测试与消融总报告.md` §8。
+
 ## 11. 文档索引
 
 - `docs/RAG项目方案书_车辆交管文档知识库.md`：总体方案书
@@ -337,3 +373,10 @@ D:/Anaconda3/python.exe scripts/docker_acceptance.py --cleanup
 - `docs/eval_agent_vs_rag.md`：原 `/chat` 与 LangGraph `/agent/chat` 实测对照报告（`scripts/eval_agent_vs_rag.py` 生成）
 - `docs/本地大模型功能测试报告.md`：本地 Qwen3.5-9B 真机功能验证、缺陷复现与分级改进项
 - `docs/项目深化计划书_视觉Agent方向.md`：面向视觉优先 Agent 系统的阶段目标、模块、测试方案与里程碑
+- `docs/架构设计说明书_v2.md`：MS1–MS5 后的系统架构与模块职责（文字与表格）
+- `docs/Agent工具与权限规范.md`：16 个工具的分级、参数 Schema、审批与审计约定
+- `docs/视觉评测数据集卡.md`：4 套视觉基准 + Agent 任务集的来源、标注、隔离与限制
+- `docs/显存调度与运维手册.md`：Mode T/V/C 显存档位、启动与故障排查、Docker 部署
+- `docs/测试与消融总报告.md`：MS0–MS5 实测结果、消融、安全/故障演练与未实测清单
+- `docs/求职作品集_项目亮点与指标速查.md`、`docs/面试自测20问.md`：求职封装材料
+- `MODEL_CARD.md`：模型资产卡（用途、显存、SHA256 基线、已知失败场景）

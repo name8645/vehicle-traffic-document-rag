@@ -25,7 +25,10 @@ def check_image_quality(image: Any) -> ImageQualityReport:
                     width=w, height=h, quality_gate="fail",
                     reasons=[f"像素炸弹风险：{w}x{h}（{w * h} 像素）超过上限 {MAX_PIXELS}"],
                 )
-        arr = cv2.imread(str(image), cv2.IMREAD_COLOR)
+        import numpy as np
+        # Windows 中文路径：cv2.imread 可能失败，改用二进制读入 + imdecode
+        buf = np.fromfile(str(image), dtype=np.uint8)
+        arr = cv2.imdecode(buf, cv2.IMREAD_COLOR)
     else:
         pil = image.convert("RGB") if hasattr(image, "convert") else image
         h, w = getattr(pil, "size", (0, 0))[::-1] if hasattr(pil, "size") else getattr(pil, "shape", (0, 0))[:2]

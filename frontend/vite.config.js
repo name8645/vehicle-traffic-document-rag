@@ -17,6 +17,14 @@ export default defineConfig({
   build: {
     outDir: '../app/static/dist',
     emptyOutDir: true,
-    chunkSizeWarningLimit: 1200
+    chunkSizeWarningLimit: 500,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-vue': ['vue'],
+          'vendor-element': ['element-plus', '@element-plus/icons-vue']
+        }
+      }
+    }
   }
 })

@@ -1,0 +1,2210 @@
+{
+  "name": "D-TrafficDet",
+  "version": "1.0",
+  "task": "object_detection",
+  "license": "CC0-1.0（全部为本脚本合成，无外部版权素材）",
+  "class_list": [
+    "机动车",
+    "大型客车",
+    "非机动车",
+    "行人",
+    "交通信号灯",
+    "限速标志",
+    "禁令标志",
+    "指示标志"
+  ],
+  "samples": [
+    {
+      "id": "traffic_det_001",
+      "image": "traffic_det/images/traffic_det_001.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_001.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            362,
+            201,
+            492,
+            281
+          ],
+          "bbox_norm": [
+            0.5656,
+            0.5583,
+            0.7688,
+            0.7806
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            150,
+            181,
+            240,
+            241
+          ],
+          "bbox_norm": [
+            0.2344,
+            0.5028,
+            0.375,
+            0.6694
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_002",
+      "image": "traffic_det/images/traffic_det_002.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_002.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            509,
+            132,
+            543,
+            208
+          ],
+          "bbox_norm": [
+            0.7953,
+            0.3667,
+            0.8484,
+            0.5778
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            538,
+            248,
+            564,
+            326
+          ],
+          "bbox_norm": [
+            0.8406,
+            0.6889,
+            0.8812,
+            0.9056
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_003",
+      "image": "traffic_det/images/traffic_det_003.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_003.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            544,
+            125,
+            590,
+            171
+          ],
+          "bbox_norm": [
+            0.85,
+            0.3472,
+            0.9219,
+            0.475
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            65,
+            184,
+            135,
+            234
+          ],
+          "bbox_norm": [
+            0.1016,
+            0.5111,
+            0.2109,
+            0.65
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            57,
+            248,
+            107,
+            308
+          ],
+          "bbox_norm": [
+            0.0891,
+            0.6889,
+            0.1672,
+            0.8556
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_004",
+      "image": "traffic_det/images/traffic_det_004.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_004.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            107,
+            113,
+            147,
+            153
+          ],
+          "bbox_norm": [
+            0.1672,
+            0.3139,
+            0.2297,
+            0.425
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            203,
+            28,
+            237,
+            104
+          ],
+          "bbox_norm": [
+            0.3172,
+            0.0778,
+            0.3703,
+            0.2889
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            290,
+            124,
+            336,
+            170
+          ],
+          "bbox_norm": [
+            0.4531,
+            0.3444,
+            0.525,
+            0.4722
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_005",
+      "image": "traffic_det/images/traffic_det_005.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_005.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            459,
+            25,
+            499,
+            65
+          ],
+          "bbox_norm": [
+            0.7172,
+            0.0694,
+            0.7797,
+            0.1806
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            297,
+            236,
+            323,
+            314
+          ],
+          "bbox_norm": [
+            0.4641,
+            0.6556,
+            0.5047,
+            0.8722
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_006",
+      "image": "traffic_det/images/traffic_det_006.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_006.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            262,
+            243,
+            392,
+            323
+          ],
+          "bbox_norm": [
+            0.4094,
+            0.675,
+            0.6125,
+            0.8972
+          ]
+        },
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            434,
+            46,
+            468,
+            122
+          ],
+          "bbox_norm": [
+            0.6781,
+            0.1278,
+            0.7312,
+            0.3389
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            253,
+            93,
+            299,
+            139
+          ],
+          "bbox_norm": [
+            0.3953,
+            0.2583,
+            0.4672,
+            0.3861
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            385,
+            188,
+            455,
+            238
+          ],
+          "bbox_norm": [
+            0.6016,
+            0.5222,
+            0.7109,
+            0.6611
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_007",
+      "image": "traffic_det/images/traffic_det_007.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_007.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            292,
+            222,
+            422,
+            302
+          ],
+          "bbox_norm": [
+            0.4562,
+            0.6167,
+            0.6594,
+            0.8389
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            109,
+            220,
+            179,
+            270
+          ],
+          "bbox_norm": [
+            0.1703,
+            0.6111,
+            0.2797,
+            0.75
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            475,
+            145,
+            515,
+            185
+          ],
+          "bbox_norm": [
+            0.7422,
+            0.4028,
+            0.8047,
+            0.5139
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_008",
+      "image": "traffic_det/images/traffic_det_008.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_008.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            454,
+            145,
+            488,
+            221
+          ],
+          "bbox_norm": [
+            0.7094,
+            0.4028,
+            0.7625,
+            0.6139
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            172,
+            266,
+            198,
+            344
+          ],
+          "bbox_norm": [
+            0.2687,
+            0.7389,
+            0.3094,
+            0.9556
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_009",
+      "image": "traffic_det/images/traffic_det_009.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_009.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            473,
+            106,
+            507,
+            182
+          ],
+          "bbox_norm": [
+            0.7391,
+            0.2944,
+            0.7922,
+            0.5056
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            82,
+            244,
+            212,
+            324
+          ],
+          "bbox_norm": [
+            0.1281,
+            0.6778,
+            0.3312,
+            0.9
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            68,
+            68,
+            108,
+            108
+          ],
+          "bbox_norm": [
+            0.1062,
+            0.1889,
+            0.1688,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_010",
+      "image": "traffic_det/images/traffic_det_010.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_010.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            519,
+            214,
+            569,
+            274
+          ],
+          "bbox_norm": [
+            0.8109,
+            0.5944,
+            0.8891,
+            0.7611
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            49,
+            208,
+            75,
+            286
+          ],
+          "bbox_norm": [
+            0.0766,
+            0.5778,
+            0.1172,
+            0.7944
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            442,
+            112,
+            488,
+            158
+          ],
+          "bbox_norm": [
+            0.6906,
+            0.3111,
+            0.7625,
+            0.4389
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_011",
+      "image": "traffic_det/images/traffic_det_011.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_011.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            481,
+            219,
+            507,
+            297
+          ],
+          "bbox_norm": [
+            0.7516,
+            0.6083,
+            0.7922,
+            0.825
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            556,
+            112,
+            590,
+            188
+          ],
+          "bbox_norm": [
+            0.8688,
+            0.3111,
+            0.9219,
+            0.5222
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_012",
+      "image": "traffic_det/images/traffic_det_012.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_012.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            385,
+            256,
+            411,
+            334
+          ],
+          "bbox_norm": [
+            0.6016,
+            0.7111,
+            0.6422,
+            0.9278
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            576,
+            241,
+            626,
+            301
+          ],
+          "bbox_norm": [
+            0.9,
+            0.6694,
+            0.9781,
+            0.8361
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            338,
+            47,
+            378,
+            87
+          ],
+          "bbox_norm": [
+            0.5281,
+            0.1306,
+            0.5906,
+            0.2417
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_013",
+      "image": "traffic_det/images/traffic_det_013.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_013.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            92,
+            47,
+            126,
+            123
+          ],
+          "bbox_norm": [
+            0.1437,
+            0.1306,
+            0.1969,
+            0.3417
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            572,
+            18,
+            606,
+            94
+          ],
+          "bbox_norm": [
+            0.8938,
+            0.05,
+            0.9469,
+            0.2611
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_014",
+      "image": "traffic_det/images/traffic_det_014.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_014.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            179,
+            241,
+            229,
+            301
+          ],
+          "bbox_norm": [
+            0.2797,
+            0.6694,
+            0.3578,
+            0.8361
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            104,
+            10,
+            150,
+            56
+          ],
+          "bbox_norm": [
+            0.1625,
+            0.0278,
+            0.2344,
+            0.1556
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            60,
+            50,
+            94,
+            126
+          ],
+          "bbox_norm": [
+            0.0938,
+            0.1389,
+            0.1469,
+            0.35
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            354,
+            236,
+            444,
+            296
+          ],
+          "bbox_norm": [
+            0.5531,
+            0.6556,
+            0.6937,
+            0.8222
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_015",
+      "image": "traffic_det/images/traffic_det_015.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_015.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            192,
+            72,
+            238,
+            118
+          ],
+          "bbox_norm": [
+            0.3,
+            0.2,
+            0.3719,
+            0.3278
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            256,
+            226,
+            326,
+            276
+          ],
+          "bbox_norm": [
+            0.4,
+            0.6278,
+            0.5094,
+            0.7667
+          ]
+        },
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            350,
+            80,
+            384,
+            156
+          ],
+          "bbox_norm": [
+            0.5469,
+            0.2222,
+            0.6,
+            0.4333
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_016",
+      "image": "traffic_det/images/traffic_det_016.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_016.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            545,
+            115,
+            591,
+            161
+          ],
+          "bbox_norm": [
+            0.8516,
+            0.3194,
+            0.9234,
+            0.4472
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            406,
+            122,
+            440,
+            198
+          ],
+          "bbox_norm": [
+            0.6344,
+            0.3389,
+            0.6875,
+            0.55
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            90,
+            108,
+            136,
+            154
+          ],
+          "bbox_norm": [
+            0.1406,
+            0.3,
+            0.2125,
+            0.4278
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_017",
+      "image": "traffic_det/images/traffic_det_017.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_017.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            443,
+            75,
+            489,
+            121
+          ],
+          "bbox_norm": [
+            0.6922,
+            0.2083,
+            0.7641,
+            0.3361
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            89,
+            54,
+            129,
+            94
+          ],
+          "bbox_norm": [
+            0.1391,
+            0.15,
+            0.2016,
+            0.2611
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_018",
+      "image": "traffic_det/images/traffic_det_018.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_018.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            232,
+            17,
+            278,
+            63
+          ],
+          "bbox_norm": [
+            0.3625,
+            0.0472,
+            0.4344,
+            0.175
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            44,
+            37,
+            90,
+            83
+          ],
+          "bbox_norm": [
+            0.0688,
+            0.1028,
+            0.1406,
+            0.2306
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            503,
+            206,
+            553,
+            266
+          ],
+          "bbox_norm": [
+            0.7859,
+            0.5722,
+            0.8641,
+            0.7389
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_019",
+      "image": "traffic_det/images/traffic_det_019.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_019.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            241,
+            208,
+            267,
+            286
+          ],
+          "bbox_norm": [
+            0.3766,
+            0.5778,
+            0.4172,
+            0.7944
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            239,
+            23,
+            279,
+            63
+          ],
+          "bbox_norm": [
+            0.3734,
+            0.0639,
+            0.4359,
+            0.175
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            366,
+            120,
+            400,
+            196
+          ],
+          "bbox_norm": [
+            0.5719,
+            0.3333,
+            0.625,
+            0.5444
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            556,
+            269,
+            582,
+            347
+          ],
+          "bbox_norm": [
+            0.8688,
+            0.7472,
+            0.9094,
+            0.9639
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_020",
+      "image": "traffic_det/images/traffic_det_020.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_020.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "day",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            297,
+            249,
+            387,
+            309
+          ],
+          "bbox_norm": [
+            0.4641,
+            0.6917,
+            0.6047,
+            0.8583
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            469,
+            240,
+            495,
+            318
+          ],
+          "bbox_norm": [
+            0.7328,
+            0.6667,
+            0.7734,
+            0.8833
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            218,
+            241,
+            244,
+            319
+          ],
+          "bbox_norm": [
+            0.3406,
+            0.6694,
+            0.3812,
+            0.8861
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_021",
+      "image": "traffic_det/images/traffic_det_021.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_021.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            298,
+            185,
+            388,
+            245
+          ],
+          "bbox_norm": [
+            0.4656,
+            0.5139,
+            0.6062,
+            0.6806
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            50,
+            203,
+            100,
+            263
+          ],
+          "bbox_norm": [
+            0.0781,
+            0.5639,
+            0.1562,
+            0.7306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_022",
+      "image": "traffic_det/images/traffic_det_022.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_022.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            354,
+            30,
+            400,
+            76
+          ],
+          "bbox_norm": [
+            0.5531,
+            0.0833,
+            0.625,
+            0.2111
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            209,
+            203,
+            279,
+            253
+          ],
+          "bbox_norm": [
+            0.3266,
+            0.5639,
+            0.4359,
+            0.7028
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_023",
+      "image": "traffic_det/images/traffic_det_023.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_023.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            173,
+            200,
+            303,
+            280
+          ],
+          "bbox_norm": [
+            0.2703,
+            0.5556,
+            0.4734,
+            0.7778
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            510,
+            32,
+            544,
+            108
+          ],
+          "bbox_norm": [
+            0.7969,
+            0.0889,
+            0.85,
+            0.3
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            59,
+            212,
+            109,
+            272
+          ],
+          "bbox_norm": [
+            0.0922,
+            0.5889,
+            0.1703,
+            0.7556
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_024",
+      "image": "traffic_det/images/traffic_det_024.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_024.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            94,
+            258,
+            120,
+            336
+          ],
+          "bbox_norm": [
+            0.1469,
+            0.7167,
+            0.1875,
+            0.9333
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            358,
+            243,
+            408,
+            303
+          ],
+          "bbox_norm": [
+            0.5594,
+            0.675,
+            0.6375,
+            0.8417
+          ]
+        },
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            212,
+            118,
+            246,
+            194
+          ],
+          "bbox_norm": [
+            0.3312,
+            0.3278,
+            0.3844,
+            0.5389
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            229,
+            249,
+            299,
+            299
+          ],
+          "bbox_norm": [
+            0.3578,
+            0.6917,
+            0.4672,
+            0.8306
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_025",
+      "image": "traffic_det/images/traffic_det_025.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_025.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            533,
+            244,
+            559,
+            322
+          ],
+          "bbox_norm": [
+            0.8328,
+            0.6778,
+            0.8734,
+            0.8944
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            146,
+            244,
+            196,
+            304
+          ],
+          "bbox_norm": [
+            0.2281,
+            0.6778,
+            0.3063,
+            0.8444
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            75,
+            83,
+            115,
+            123
+          ],
+          "bbox_norm": [
+            0.1172,
+            0.2306,
+            0.1797,
+            0.3417
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            304,
+            207,
+            330,
+            285
+          ],
+          "bbox_norm": [
+            0.475,
+            0.575,
+            0.5156,
+            0.7917
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_026",
+      "image": "traffic_det/images/traffic_det_026.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_026.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            392,
+            218,
+            442,
+            278
+          ],
+          "bbox_norm": [
+            0.6125,
+            0.6056,
+            0.6906,
+            0.7722
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            132,
+            31,
+            178,
+            77
+          ],
+          "bbox_norm": [
+            0.2062,
+            0.0861,
+            0.2781,
+            0.2139
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_027",
+      "image": "traffic_det/images/traffic_det_027.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_027.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            203,
+            112,
+            249,
+            158
+          ],
+          "bbox_norm": [
+            0.3172,
+            0.3111,
+            0.3891,
+            0.4389
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            92,
+            199,
+            162,
+            249
+          ],
+          "bbox_norm": [
+            0.1437,
+            0.5528,
+            0.2531,
+            0.6917
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_028",
+      "image": "traffic_det/images/traffic_det_028.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_028.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            196,
+            270,
+            222,
+            348
+          ],
+          "bbox_norm": [
+            0.3063,
+            0.75,
+            0.3469,
+            0.9667
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            550,
+            102,
+            596,
+            148
+          ],
+          "bbox_norm": [
+            0.8594,
+            0.2833,
+            0.9313,
+            0.4111
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            355,
+            241,
+            425,
+            291
+          ],
+          "bbox_norm": [
+            0.5547,
+            0.6694,
+            0.6641,
+            0.8083
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_029",
+      "image": "traffic_det/images/traffic_det_029.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_029.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            37,
+            126,
+            71,
+            202
+          ],
+          "bbox_norm": [
+            0.0578,
+            0.35,
+            0.1109,
+            0.5611
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            382,
+            111,
+            416,
+            187
+          ],
+          "bbox_norm": [
+            0.5969,
+            0.3083,
+            0.65,
+            0.5194
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            283,
+            245,
+            309,
+            323
+          ],
+          "bbox_norm": [
+            0.4422,
+            0.6806,
+            0.4828,
+            0.8972
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            120,
+            211,
+            210,
+            271
+          ],
+          "bbox_norm": [
+            0.1875,
+            0.5861,
+            0.3281,
+            0.7528
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_030",
+      "image": "traffic_det/images/traffic_det_030.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_030.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            362,
+            257,
+            412,
+            317
+          ],
+          "bbox_norm": [
+            0.5656,
+            0.7139,
+            0.6438,
+            0.8806
+          ]
+        },
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            423,
+            246,
+            473,
+            306
+          ],
+          "bbox_norm": [
+            0.6609,
+            0.6833,
+            0.7391,
+            0.85
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            318,
+            241,
+            344,
+            319
+          ],
+          "bbox_norm": [
+            0.4969,
+            0.6694,
+            0.5375,
+            0.8861
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_031",
+      "image": "traffic_det/images/traffic_det_031.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_031.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            19,
+            85,
+            65,
+            131
+          ],
+          "bbox_norm": [
+            0.0297,
+            0.2361,
+            0.1016,
+            0.3639
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            366,
+            213,
+            456,
+            273
+          ],
+          "bbox_norm": [
+            0.5719,
+            0.5917,
+            0.7125,
+            0.7583
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_032",
+      "image": "traffic_det/images/traffic_det_032.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_032.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "night",
+      "labels": [
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            274,
+            259,
+            300,
+            337
+          ],
+          "bbox_norm": [
+            0.4281,
+            0.7194,
+            0.4688,
+            0.9361
+          ]
+        },
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            12,
+            143,
+            58,
+            189
+          ],
+          "bbox_norm": [
+            0.0187,
+            0.3972,
+            0.0906,
+            0.525
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_033",
+      "image": "traffic_det/images/traffic_det_033.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_033.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            435,
+            121,
+            481,
+            167
+          ],
+          "bbox_norm": [
+            0.6797,
+            0.3361,
+            0.7516,
+            0.4639
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            134,
+            241,
+            160,
+            319
+          ],
+          "bbox_norm": [
+            0.2094,
+            0.6694,
+            0.25,
+            0.8861
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_034",
+      "image": "traffic_det/images/traffic_det_034.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_034.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            491,
+            243,
+            581,
+            303
+          ],
+          "bbox_norm": [
+            0.7672,
+            0.675,
+            0.9078,
+            0.8417
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            387,
+            190,
+            477,
+            250
+          ],
+          "bbox_norm": [
+            0.6047,
+            0.5278,
+            0.7453,
+            0.6944
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            206,
+            218,
+            276,
+            268
+          ],
+          "bbox_norm": [
+            0.3219,
+            0.6056,
+            0.4313,
+            0.7444
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            169,
+            204,
+            195,
+            282
+          ],
+          "bbox_norm": [
+            0.2641,
+            0.5667,
+            0.3047,
+            0.7833
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_035",
+      "image": "traffic_det/images/traffic_det_035.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_035.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            439,
+            62,
+            473,
+            138
+          ],
+          "bbox_norm": [
+            0.6859,
+            0.1722,
+            0.7391,
+            0.3833
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            532,
+            53,
+            566,
+            129
+          ],
+          "bbox_norm": [
+            0.8313,
+            0.1472,
+            0.8844,
+            0.3583
+          ]
+        },
+        {
+          "class": "大型客车",
+          "class_id": 1,
+          "bbox_xyxy": [
+            11,
+            212,
+            141,
+            292
+          ],
+          "bbox_norm": [
+            0.0172,
+            0.5889,
+            0.2203,
+            0.8111
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_036",
+      "image": "traffic_det/images/traffic_det_036.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_036.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            527,
+            59,
+            567,
+            99
+          ],
+          "bbox_norm": [
+            0.8234,
+            0.1639,
+            0.8859,
+            0.275
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            276,
+            65,
+            310,
+            141
+          ],
+          "bbox_norm": [
+            0.4313,
+            0.1806,
+            0.4844,
+            0.3917
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            230,
+            180,
+            300,
+            230
+          ],
+          "bbox_norm": [
+            0.3594,
+            0.5,
+            0.4688,
+            0.6389
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_037",
+      "image": "traffic_det/images/traffic_det_037.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_037.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            222,
+            116,
+            268,
+            162
+          ],
+          "bbox_norm": [
+            0.3469,
+            0.3222,
+            0.4188,
+            0.45
+          ]
+        },
+        {
+          "class": "禁令标志",
+          "class_id": 6,
+          "bbox_xyxy": [
+            499,
+            90,
+            539,
+            130
+          ],
+          "bbox_norm": [
+            0.7797,
+            0.25,
+            0.8422,
+            0.3611
+          ]
+        },
+        {
+          "class": "指示标志",
+          "class_id": 7,
+          "bbox_xyxy": [
+            368,
+            31,
+            408,
+            71
+          ],
+          "bbox_norm": [
+            0.575,
+            0.0861,
+            0.6375,
+            0.1972
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_038",
+      "image": "traffic_det/images/traffic_det_038.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_038.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            120,
+            219,
+            190,
+            269
+          ],
+          "bbox_norm": [
+            0.1875,
+            0.6083,
+            0.2969,
+            0.7472
+          ]
+        },
+        {
+          "class": "行人",
+          "class_id": 3,
+          "bbox_xyxy": [
+            218,
+            226,
+            244,
+            304
+          ],
+          "bbox_norm": [
+            0.3406,
+            0.6278,
+            0.3812,
+            0.8444
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_039",
+      "image": "traffic_det/images/traffic_det_039.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_039.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "非机动车",
+          "class_id": 2,
+          "bbox_xyxy": [
+            412,
+            209,
+            462,
+            269
+          ],
+          "bbox_norm": [
+            0.6438,
+            0.5806,
+            0.7219,
+            0.7472
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            292,
+            47,
+            326,
+            123
+          ],
+          "bbox_norm": [
+            0.4562,
+            0.1306,
+            0.5094,
+            0.3417
+          ]
+        },
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            253,
+            60,
+            287,
+            136
+          ],
+          "bbox_norm": [
+            0.3953,
+            0.1667,
+            0.4484,
+            0.3778
+          ]
+        },
+        {
+          "class": "交通信号灯",
+          "class_id": 4,
+          "bbox_xyxy": [
+            37,
+            14,
+            83,
+            60
+          ],
+          "bbox_norm": [
+            0.0578,
+            0.0389,
+            0.1297,
+            0.1667
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic_det_040",
+      "image": "traffic_det/images/traffic_det_040.jpg",
+      "label_file": "traffic_det/yolo_labels/traffic_det_040.txt",
+      "width": 640,
+      "height": 360,
+      "subset": "occluded",
+      "labels": [
+        {
+          "class": "限速标志",
+          "class_id": 5,
+          "bbox_xyxy": [
+            236,
+            109,
+            276,
+            149
+          ],
+          "bbox_norm": [
+            0.3688,
+            0.3028,
+            0.4313,
+            0.4139
+          ]
+        },
+        {
+          "class": "机动车",
+          "class_id": 0,
+          "bbox_xyxy": [
+            128,
+            189,
+            258,
+            269
+          ],
+          "bbox_norm": [
+            0.2,
+            0.525,
+            0.4031,
+            0.7472
+          ]
+        }
+      ]
+    }
+  ]
+}

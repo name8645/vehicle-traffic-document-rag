@@ -1,0 +1,968 @@
+{
+  "name": "D-VQA-Auto",
+  "version": "1.0",
+  "task": "visual_question_answering",
+  "license": "CC0-1.0（全部为本脚本合成，无外部版权素材）",
+  "n_objective": 30,
+  "n_counterfactual": 10,
+  "samples": [
+    {
+      "id": "vqa_001",
+      "image": "vqa_auto/images/vqa_001.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "绿色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          32,
+          125,
+          92,
+          205
+        ]
+      ]
+    },
+    {
+      "id": "vqa_002",
+      "image": "vqa_auto/images/vqa_002.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "3个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          39,
+          125,
+          99,
+          205
+        ],
+        [
+          142,
+          126,
+          202,
+          206
+        ],
+        [
+          241,
+          115,
+          301,
+          195
+        ]
+      ]
+    },
+    {
+      "id": "vqa_003",
+      "image": "vqa_auto/images/vqa_003.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          35,
+          115,
+          95,
+          195
+        ],
+        [
+          142,
+          130,
+          202,
+          210
+        ],
+        [
+          230,
+          127,
+          290,
+          207
+        ]
+      ]
+    },
+    {
+      "id": "vqa_004",
+      "image": "vqa_auto/images/vqa_004.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "黄色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          30,
+          120,
+          90,
+          200
+        ],
+        [
+          131,
+          111,
+          191,
+          191
+        ]
+      ]
+    },
+    {
+      "id": "vqa_005",
+      "image": "vqa_auto/images/vqa_005.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "1个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          38,
+          123,
+          98,
+          203
+        ]
+      ]
+    },
+    {
+      "id": "vqa_006",
+      "image": "vqa_auto/images/vqa_006.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          31,
+          116,
+          91,
+          196
+        ],
+        [
+          134,
+          130,
+          194,
+          210
+        ]
+      ]
+    },
+    {
+      "id": "vqa_007",
+      "image": "vqa_auto/images/vqa_007.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "黄色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          40,
+          128,
+          100,
+          208
+        ],
+        [
+          141,
+          125,
+          201,
+          205
+        ]
+      ]
+    },
+    {
+      "id": "vqa_008",
+      "image": "vqa_auto/images/vqa_008.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "4个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          42,
+          116,
+          102,
+          196
+        ],
+        [
+          130,
+          121,
+          190,
+          201
+        ],
+        [
+          232,
+          114,
+          292,
+          194
+        ],
+        [
+          338,
+          129,
+          398,
+          209
+        ]
+      ]
+    },
+    {
+      "id": "vqa_009",
+      "image": "vqa_auto/images/vqa_009.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          39,
+          124,
+          99,
+          204
+        ],
+        [
+          142,
+          111,
+          202,
+          191
+        ],
+        [
+          235,
+          125,
+          295,
+          205
+        ],
+        [
+          336,
+          127,
+          396,
+          207
+        ]
+      ]
+    },
+    {
+      "id": "vqa_010",
+      "image": "vqa_auto/images/vqa_010.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "黄色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          37,
+          124,
+          97,
+          204
+        ]
+      ]
+    },
+    {
+      "id": "vqa_011",
+      "image": "vqa_auto/images/vqa_011.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "2个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          35,
+          130,
+          95,
+          210
+        ],
+        [
+          132,
+          122,
+          192,
+          202
+        ]
+      ]
+    },
+    {
+      "id": "vqa_012",
+      "image": "vqa_auto/images/vqa_012.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          37,
+          127,
+          97,
+          207
+        ],
+        [
+          140,
+          125,
+          200,
+          205
+        ]
+      ]
+    },
+    {
+      "id": "vqa_013",
+      "image": "vqa_auto/images/vqa_013.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "绿色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          33,
+          127,
+          93,
+          207
+        ],
+        [
+          137,
+          121,
+          197,
+          201
+        ],
+        [
+          237,
+          110,
+          297,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "vqa_014",
+      "image": "vqa_auto/images/vqa_014.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "3个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          30,
+          128,
+          90,
+          208
+        ],
+        [
+          139,
+          130,
+          199,
+          210
+        ],
+        [
+          237,
+          123,
+          297,
+          203
+        ]
+      ]
+    },
+    {
+      "id": "vqa_015",
+      "image": "vqa_auto/images/vqa_015.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          35,
+          127,
+          95,
+          207
+        ],
+        [
+          134,
+          121,
+          194,
+          201
+        ]
+      ]
+    },
+    {
+      "id": "vqa_016",
+      "image": "vqa_auto/images/vqa_016.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "蓝色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          42,
+          118,
+          102,
+          198
+        ],
+        [
+          135,
+          118,
+          195,
+          198
+        ]
+      ]
+    },
+    {
+      "id": "vqa_017",
+      "image": "vqa_auto/images/vqa_017.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "1个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          42,
+          111,
+          102,
+          191
+        ]
+      ]
+    },
+    {
+      "id": "vqa_018",
+      "image": "vqa_auto/images/vqa_018.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          30,
+          119,
+          90,
+          199
+        ]
+      ]
+    },
+    {
+      "id": "vqa_019",
+      "image": "vqa_auto/images/vqa_019.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "红色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          32,
+          115,
+          92,
+          195
+        ],
+        [
+          138,
+          117,
+          198,
+          197
+        ],
+        [
+          233,
+          130,
+          293,
+          210
+        ]
+      ]
+    },
+    {
+      "id": "vqa_020",
+      "image": "vqa_auto/images/vqa_020.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "1个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          36,
+          110,
+          96,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "vqa_021",
+      "image": "vqa_auto/images/vqa_021.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          31,
+          126,
+          91,
+          206
+        ],
+        [
+          136,
+          118,
+          196,
+          198
+        ]
+      ]
+    },
+    {
+      "id": "vqa_022",
+      "image": "vqa_auto/images/vqa_022.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "黄色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          41,
+          121,
+          101,
+          201
+        ],
+        [
+          131,
+          128,
+          191,
+          208
+        ]
+      ]
+    },
+    {
+      "id": "vqa_023",
+      "image": "vqa_auto/images/vqa_023.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "3个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          39,
+          125,
+          99,
+          205
+        ],
+        [
+          138,
+          129,
+          198,
+          209
+        ],
+        [
+          240,
+          113,
+          300,
+          193
+        ]
+      ]
+    },
+    {
+      "id": "vqa_024",
+      "image": "vqa_auto/images/vqa_024.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          36,
+          117,
+          96,
+          197
+        ],
+        [
+          139,
+          117,
+          199,
+          197
+        ],
+        [
+          236,
+          112,
+          296,
+          192
+        ],
+        [
+          330,
+          127,
+          390,
+          207
+        ]
+      ]
+    },
+    {
+      "id": "vqa_025",
+      "image": "vqa_auto/images/vqa_025.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "绿色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          30,
+          123,
+          90,
+          203
+        ]
+      ]
+    },
+    {
+      "id": "vqa_026",
+      "image": "vqa_auto/images/vqa_026.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "1个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          32,
+          124,
+          92,
+          204
+        ]
+      ]
+    },
+    {
+      "id": "vqa_027",
+      "image": "vqa_auto/images/vqa_027.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          32,
+          116,
+          92,
+          196
+        ]
+      ]
+    },
+    {
+      "id": "vqa_028",
+      "image": "vqa_auto/images/vqa_028.png",
+      "question": "图中方块是什么颜色？",
+      "gold": "绿色",
+      "task": "color",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          42,
+          113,
+          102,
+          193
+        ],
+        [
+          142,
+          111,
+          202,
+          191
+        ],
+        [
+          233,
+          113,
+          293,
+          193
+        ]
+      ]
+    },
+    {
+      "id": "vqa_029",
+      "image": "vqa_auto/images/vqa_029.png",
+      "question": "图中一共有多少个方块？",
+      "gold": "3个",
+      "task": "count",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          40,
+          130,
+          100,
+          210
+        ],
+        [
+          136,
+          111,
+          196,
+          191
+        ],
+        [
+          233,
+          112,
+          293,
+          192
+        ]
+      ]
+    },
+    {
+      "id": "vqa_030",
+      "image": "vqa_auto/images/vqa_030.png",
+      "question": "图中方块位于画面上半部分还是下半部分？",
+      "gold": "下半部分",
+      "task": "position",
+      "counterfactual": false,
+      "gold_boxes": [
+        [
+          39,
+          118,
+          99,
+          198
+        ],
+        [
+          137,
+          112,
+          197,
+          192
+        ],
+        [
+          232,
+          124,
+          292,
+          204
+        ]
+      ]
+    },
+    {
+      "id": "vqa_031",
+      "image": "vqa_auto/images/vqa_031.png",
+      "question": "图中是否出现行人？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          36,
+          123,
+          96,
+          203
+        ]
+      ]
+    },
+    {
+      "id": "vqa_032",
+      "image": "vqa_auto/images/vqa_032.png",
+      "question": "图中是否出现文字以外的三角形标志？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          35,
+          112,
+          95,
+          192
+        ],
+        [
+          137,
+          122,
+          197,
+          202
+        ]
+      ]
+    },
+    {
+      "id": "vqa_033",
+      "image": "vqa_auto/images/vqa_033.png",
+      "question": "图中是否出现救护车？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          39,
+          110,
+          99,
+          190
+        ],
+        [
+          131,
+          128,
+          191,
+          208
+        ],
+        [
+          233,
+          129,
+          293,
+          209
+        ]
+      ]
+    },
+    {
+      "id": "vqa_034",
+      "image": "vqa_auto/images/vqa_034.png",
+      "question": "图中是否出现文字以外的三角形标志？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          41,
+          114,
+          101,
+          194
+        ],
+        [
+          130,
+          121,
+          190,
+          201
+        ],
+        [
+          231,
+          123,
+          291,
+          203
+        ],
+        [
+          338,
+          113,
+          398,
+          193
+        ]
+      ]
+    },
+    {
+      "id": "vqa_035",
+      "image": "vqa_auto/images/vqa_035.png",
+      "question": "图中是否出现救护车？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          40,
+          129,
+          100,
+          209
+        ],
+        [
+          130,
+          125,
+          190,
+          205
+        ],
+        [
+          241,
+          120,
+          301,
+          200
+        ]
+      ]
+    },
+    {
+      "id": "vqa_036",
+      "image": "vqa_auto/images/vqa_036.png",
+      "question": "图中是否出现文字以外的三角形标志？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          32,
+          127,
+          92,
+          207
+        ],
+        [
+          136,
+          125,
+          196,
+          205
+        ],
+        [
+          242,
+          129,
+          302,
+          209
+        ]
+      ]
+    },
+    {
+      "id": "vqa_037",
+      "image": "vqa_auto/images/vqa_037.png",
+      "question": "图中是否出现文字以外的三角形标志？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          40,
+          121,
+          100,
+          201
+        ],
+        [
+          134,
+          115,
+          194,
+          195
+        ],
+        [
+          235,
+          128,
+          295,
+          208
+        ]
+      ]
+    },
+    {
+      "id": "vqa_038",
+      "image": "vqa_auto/images/vqa_038.png",
+      "question": "图中是否出现救护车？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          34,
+          127,
+          94,
+          207
+        ],
+        [
+          131,
+          130,
+          191,
+          210
+        ],
+        [
+          234,
+          115,
+          294,
+          195
+        ]
+      ]
+    },
+    {
+      "id": "vqa_039",
+      "image": "vqa_auto/images/vqa_039.png",
+      "question": "图中是否出现文字以外的三角形标志？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          38,
+          116,
+          98,
+          196
+        ]
+      ]
+    },
+    {
+      "id": "vqa_040",
+      "image": "vqa_auto/images/vqa_040.png",
+      "question": "图中是否出现行人？",
+      "gold": "否",
+      "task": "counterfactual",
+      "counterfactual": true,
+      "gold_boxes": [
+        [
+          42,
+          118,
+          102,
+          198
+        ],
+        [
+          130,
+          113,
+          190,
+          193
+        ],
+        [
+          240,
+          121,
+          300,
+          201
+        ],
+        [
+          330,
+          123,
+          390,
+          203
+        ]
+      ]
+    }
+  ]
+}

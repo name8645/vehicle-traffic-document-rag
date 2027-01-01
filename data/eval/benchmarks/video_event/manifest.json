@@ -1,0 +1,458 @@
+{
+  "name": "D-Video-Event",
+  "version": "1.0",
+  "task": "video_event_detection",
+  "license": "CC0-1.0（全部为本脚本合成，无外部版权素材）",
+  "samples": [
+    {
+      "id": "video_evt_001",
+      "video": "video_event/videos/video_evt_001.mp4",
+      "duration_s": 6.2,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 2.0,
+          "end_s": 3.9,
+          "text": "告警横幅：鲁A00188 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_002",
+      "video": "video_event/videos/video_evt_002.mp4",
+      "duration_s": 6.0,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 0.9,
+          "end_s": 2.9,
+          "text": "限速提示：鲁A00288 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_003",
+      "video": "video_event/videos/video_evt_003.mp4",
+      "duration_s": 6.8,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 4.3,
+          "end_s": 5.9,
+          "text": "违法抓拍提示：鲁A00388 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_004",
+      "video": "video_event/videos/video_evt_004.mp4",
+      "duration_s": 5.0,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 2.3,
+          "end_s": 4.0,
+          "text": "告警横幅：鲁A00488 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_005",
+      "video": "video_event/videos/video_evt_005.mp4",
+      "duration_s": 5.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 1.0,
+          "end_s": 2.9,
+          "text": "限速提示：鲁A00588 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_006",
+      "video": "video_event/videos/video_evt_006.mp4",
+      "duration_s": 5.2,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 2.1,
+          "end_s": 4.0,
+          "text": "违法抓拍提示：鲁A00688 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_007",
+      "video": "video_event/videos/video_evt_007.mp4",
+      "duration_s": 5.8,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 0.9,
+          "end_s": 2.5,
+          "text": "告警横幅：鲁A00788 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_008",
+      "video": "video_event/videos/video_evt_008.mp4",
+      "duration_s": 5.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 0.8,
+          "end_s": 2.5,
+          "text": "违法抓拍提示：鲁A00888 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_009",
+      "video": "video_event/videos/video_evt_009.mp4",
+      "duration_s": 5.3,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 2.4,
+          "end_s": 4.1,
+          "text": "告警横幅：鲁A00988 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_010",
+      "video": "video_event/videos/video_evt_010.mp4",
+      "duration_s": 6.6,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 1.8,
+          "end_s": 3.4,
+          "text": "限速提示：鲁A01088 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_011",
+      "video": "video_event/videos/video_evt_011.mp4",
+      "duration_s": 6.5,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.9,
+          "end_s": 4.5,
+          "text": "限速提示：鲁A01188 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_012",
+      "video": "video_event/videos/video_evt_012.mp4",
+      "duration_s": 6.0,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 1.4,
+          "end_s": 3.0,
+          "text": "告警横幅：鲁A01288 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_013",
+      "video": "video_event/videos/video_evt_013.mp4",
+      "duration_s": 5.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.5,
+          "end_s": 4.4,
+          "text": "限速提示：鲁A01388 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_014",
+      "video": "video_event/videos/video_evt_014.mp4",
+      "duration_s": 6.7,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.0,
+          "end_s": 3.7,
+          "text": "限速提示：鲁A01488 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_015",
+      "video": "video_event/videos/video_evt_015.mp4",
+      "duration_s": 5.2,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 2.7,
+          "end_s": 4.3,
+          "text": "违法抓拍提示：鲁A01588 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_016",
+      "video": "video_event/videos/video_evt_016.mp4",
+      "duration_s": 6.5,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.4,
+          "end_s": 4.2,
+          "text": "限速提示：鲁A01688 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_017",
+      "video": "video_event/videos/video_evt_017.mp4",
+      "duration_s": 6.1,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 1.8,
+          "end_s": 3.7,
+          "text": "告警横幅：鲁A01788 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_018",
+      "video": "video_event/videos/video_evt_018.mp4",
+      "duration_s": 6.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 3.5,
+          "end_s": 5.0,
+          "text": "告警横幅：鲁A01888 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_019",
+      "video": "video_event/videos/video_evt_019.mp4",
+      "duration_s": 5.7,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 1.0,
+          "end_s": 2.5,
+          "text": "限速提示：鲁A01988 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_020",
+      "video": "video_event/videos/video_evt_020.mp4",
+      "duration_s": 6.9,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.8,
+          "end_s": 4.4,
+          "text": "限速提示：鲁A02088 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_021",
+      "video": "video_event/videos/video_evt_021.mp4",
+      "duration_s": 5.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 2.0,
+          "end_s": 3.8,
+          "text": "违法抓拍提示：鲁A02188 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_022",
+      "video": "video_event/videos/video_evt_022.mp4",
+      "duration_s": 6.1,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 3.4,
+          "end_s": 5.2,
+          "text": "告警横幅：鲁A02288 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_023",
+      "video": "video_event/videos/video_evt_023.mp4",
+      "duration_s": 6.0,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 2.0,
+          "end_s": 3.6,
+          "text": "告警横幅：鲁A02388 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_024",
+      "video": "video_event/videos/video_evt_024.mp4",
+      "duration_s": 6.5,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 3.4,
+          "end_s": 5.0,
+          "text": "告警横幅：鲁A02488 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_025",
+      "video": "video_event/videos/video_evt_025.mp4",
+      "duration_s": 6.5,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 3.2,
+          "end_s": 4.7,
+          "text": "限速提示：鲁A02588 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_026",
+      "video": "video_event/videos/video_evt_026.mp4",
+      "duration_s": 6.2,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 1.8,
+          "end_s": 3.6,
+          "text": "限速提示：鲁A02688 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_027",
+      "video": "video_event/videos/video_evt_027.mp4",
+      "duration_s": 5.8,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 2.5,
+          "end_s": 4.3,
+          "text": "限速提示：鲁A02788 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_028",
+      "video": "video_event/videos/video_evt_028.mp4",
+      "duration_s": 5.4,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "违法抓拍提示",
+          "start_s": 2.4,
+          "end_s": 4.4,
+          "text": "违法抓拍提示：鲁A02888 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_029",
+      "video": "video_event/videos/video_evt_029.mp4",
+      "duration_s": 6.1,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "限速提示",
+          "start_s": 1.6,
+          "end_s": 3.5,
+          "text": "限速提示：鲁A02988 请注意"
+        }
+      ]
+    },
+    {
+      "id": "video_evt_030",
+      "video": "video_event/videos/video_evt_030.mp4",
+      "duration_s": 5.6,
+      "fps": 4.0,
+      "subset": "transient",
+      "events": [
+        {
+          "label": "告警横幅",
+          "start_s": 1.5,
+          "end_s": 3.5,
+          "text": "告警横幅：鲁A03088 请注意"
+        }
+      ]
+    }
+  ]
+}

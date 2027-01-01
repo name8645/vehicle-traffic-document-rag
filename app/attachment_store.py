@@ -885,9 +885,10 @@ def _rank_segments(segments: list[dict[str, Any]], query: str) -> list[int]:
 
         from app.retrieval.bm25_index import BM25Index
 
-        tokens = [BM25Index.tokenize(f"{s.get('label', '')} {s.get('text', '')}") for s in segments]
+        tokenizer = BM25Index()
+        tokens = [tokenizer.tokenize(f"{s.get('label', '')} {s.get('text', '')}") for s in segments]
         bm25 = BM25Okapi(tokens)
-        scores = bm25.get_scores(BM25Index.tokenize(q))
+        scores = bm25.get_scores(tokenizer.tokenize(q))
         return sorted(range(len(segments)), key=lambda i: (-float(scores[i]), i))
     except Exception:
         return list(range(len(segments)))

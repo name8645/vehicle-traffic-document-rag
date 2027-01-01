@@ -92,7 +92,7 @@ class TrafficDetector:
         import cv2
 
         if isinstance(image, (str, Path)):
-            arr = cv2.imread(str(image))
+            arr = cv2.imdecode(np.fromfile(str(image), dtype=np.uint8), cv2.IMREAD_COLOR)
             if arr is None:
                 raise VisionUnavailable("图像无法解码")
             arr = cv2.cvtColor(arr, cv2.COLOR_BGR2RGB)

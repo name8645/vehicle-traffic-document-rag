@@ -90,6 +90,14 @@
                     <el-tag size="small" effect="plain">{{ pageLabel(c) }}</el-tag>
                   </div>
                   <div class="ref-excerpt">{{ c.matched_quote || c.excerpt }}</div>
+                  <div v-if="c.bbox && c.bbox.length === 4" class="ref-bbox" data-testid="ref-bbox">
+                    <span>证据区域：</span>
+                    <span class="bbox-frame">
+                      <span class="bbox-rect" :style="bboxStyle(c.bbox)"></span>
+                    </span>
+                    <span class="bbox-coords">[{{ c.bbox.map(v => Number(v).toFixed(2)).join(', ') }}]</span>
+                  </div>
+                  <div v-if="c.time_span" class="ref-bbox">时间段：{{ c.time_span }}</div>
                   <div class="ref-foot">
                     <span>
                       文档编号 {{ c.doc_id }}<template v-if="c.table_id"> · 表格 {{ c.table_id }}</template>
@@ -199,6 +207,10 @@ const inputRef = ref(null)
 const attachmentRef = ref(null)
 const composerDragOver = ref(false)
 const composerWidthMode = ref('wide')
+function bboxStyle(b) {
+  const [x0, y0, x1, y1] = b.map(v => Math.min(1, Math.max(0, Number(v) || 0)))
+  return { left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${Math.max(1, (x1 - x0) * 100)}%`, height: `${Math.max(1, (y1 - y0) * 100)}%` }
+}
 const agentMode = ref(false)
 const widthOptions = Object.entries(COMPOSER_WIDTH_MODES).map(([mode, v]) => ({ mode, label: v.label }))
 const composerWidth = computed(() => resolveComposerWidth(composerWidthMode.value))
@@ -466,6 +478,10 @@ defineExpose({ clearMessages, setComposerWidth, composerWidth })
 .ai-meta { margin-left: auto; font-size: 11.5px; color: #9ca3af; }
 
 .ai-body { font-size: 14.5px; line-height: 1.85; color: #111827; }
+.ref-bbox { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #111827; margin-top: 4px; }
+.bbox-frame { position: relative; display: inline-block; width: 56px; height: 32px; border: 1px solid #111827; background: #fff; }
+.bbox-rect { position: absolute; border: 2px solid #111827; box-sizing: border-box; }
+.bbox-coords { font-family: monospace; }
 .agent-steps { margin: 0 0 12px; padding: 10px 14px 10px 30px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fcfcfd; font-size: 12.5px; color: #374151; line-height: 1.7; }
 .agent-steps li + li { margin-top: 3px; }
 .agent-mode-btn { border: 1px solid #d1d5db; border-radius: 6px; }

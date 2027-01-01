@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "text_layout": 20,
+    "traffic_det": 40,
+    "traffic_det_subsets": {
+      "day": 20,
+      "night": 12,
+      "occluded": 8
+    },
+    "vqa_auto": 40,
+    "vqa_counterfactual": 10,
+    "video_event": 30,
+    "agent_tasks": 180,
+    "unique_visual_assets": 130
+  },
+  "checked_at": "2027-01-01 13:08:40"
+}

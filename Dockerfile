@@ -16,8 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends build-essential
     && rm -rf /var/lib/apt/lists/*
 COPY requirements-ocr.txt ./
 RUN /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements-ocr.txt
-COPY requirements.txt ./
-RUN /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements.txt
+COPY requirements.txt requirements-agent.txt ./
+RUN /opt/venv/bin/pip install -i "$PIP_INDEX_URL" -r requirements.txt -r requirements-agent.txt
 
 FROM python:3.11-slim AS runtime
 ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
@@ -31,8 +31,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libgl1
     && mkdir -p /app/data/raw /app/data/processed /app/data/index /app/data/eval /app/logs /app/.cache /app/models \
     && chown -R appuser:appuser /app
 COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser eval_platform/ ./eval_platform/
 COPY --chown=appuser:appuser scripts/ ./scripts/
-COPY --chown=appuser:appuser requirements.txt requirements-ocr.txt ./
+COPY --chown=appuser:appuser requirements.txt requirements-ocr.txt requirements-agent.txt ./
 USER appuser
 VOLUME ["/app/data/index", "/app/data/processed", "/app/logs", "/app/models"]
 EXPOSE 8000

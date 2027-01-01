@@ -1,0 +1,150 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "name": "bge-small-zh-v1.5",
+      "role": "文本向量编码（embedding）",
+      "license": "MIT（BAAI/bge-small-zh-v1.5）",
+      "required": true,
+      "local_dir": "models/bge-small-zh-v1.5",
+      "source": {
+        "type": "modelscope",
+        "repo": "BAAI/bge-small-zh-v1.5",
+        "file": "model.safetensors"
+      },
+      "files": [
+        "config.json",
+        "config_sentence_transformers.json",
+        "model.safetensors",
+        "modules.json",
+        "sentence_bert_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ],
+      "sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "config_sentence_transformers.json": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "sentence_bert_config.json": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      }
+    },
+    {
+      "name": "bge-reranker-base",
+      "role": "重排（rerank）",
+      "license": "MIT（BAAI/bge-reranker-base）",
+      "required": true,
+      "local_dir": "models/bge-reranker-base",
+      "source": {
+        "type": "hf-mirror",
+        "repo": "BAAI/bge-reranker-base",
+        "file": "model.safetensors"
+      },
+      "files": [
+        "config.json",
+        "model.safetensors",
+        "sentencepiece.bpe.model",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "sha256": {
+        "config.json": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708",
+        "model.safetensors": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535",
+        "tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      }
+    },
+    {
+      "name": "mmarco-mMiniLMv2-L12-H384-v1",
+      "role": "轻量重排备选（CPU/ONNX）",
+      "license": "Apache-2.0（cross-encoder/mmarco-mMiniLMv2-L12-H384-v1）",
+      "required": false,
+      "local_dir": "models/mmarco-mMiniLMv2-L12-H384-v1",
+      "source": {
+        "type": "hf-mirror",
+        "repo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "file": "onnx/model_quantized.onnx"
+      },
+      "files": [
+        "config.json",
+        "sentencepiece.bpe.model",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "onnx/model_quantized.onnx"
+      ],
+      "sha256": {
+        "config.json": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+        "tokenizer_config.json": "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e"
+      }
+    },
+    {
+      "name": "qwen2.5-vl-3b-gguf",
+      "role": "本地视觉语言模型（Mode V，需 mmproj）",
+      "license": "Apache-2.0（Qwen/Qwen2.5-VL-3B-Instruct）",
+      "required": false,
+      "local_dir": "models/qwen2.5-vl-3b",
+      "source": {
+        "type": "modelscope",
+        "repo": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF",
+        "file": ""
+      },
+      "discover": true,
+      "extensions": [
+        ".gguf"
+      ],
+      "sha256": {},
+      "note": "仓库文件名为候选，下载前先 --status 查看；若仓库无 GGUF 请从官方/可信镜像获取后放入 local_dir 并 --record-sha"
+    },
+    {
+      "name": "faster-whisper-base",
+      "role": "音频转写（CPU int8 ASR）",
+      "license": "MIT（Systran/faster-whisper-base）",
+      "required": false,
+      "local_dir": "models/faster-whisper-base",
+      "source": {
+        "type": "hf-mirror",
+        "repo": "Systran/faster-whisper-base",
+        "file": "model.bin"
+      },
+      "discover": true,
+      "extensions": [
+        ".bin",
+        ".json",
+        ".txt"
+      ],
+      "sha256": {},
+      "note": "下载后设置 ATTACHMENT_WHISPER_MODEL 指向本地目录或模型名"
+    },
+    {
+      "name": "traffic-yolo",
+      "role": "交通目标/标志/车牌检测权重（app/vision/detector.py）",
+      "license": "待补（自训权重，训练数据与超参见 MODEL_CARD.md）",
+      "required": false,
+      "local_dir": "models/traffic_yolo",
+      "source": {
+        "type": "local-trained",
+        "repo": "",
+        "file": "best.pt"
+      },
+      "files": [
+        "best.pt"
+      ],
+      "sha256": {},
+      "note": "当前尚未提供权重；缺失时检测工具明确返回不可用，不伪造检测框"
+    }
+  ],
+  "updated_at": "2027-01-01 13:09:04"
+}

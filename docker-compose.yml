@@ -39,6 +39,24 @@ services:
       start_period: 60s
     restart: unless-stopped
 
+  # GPU profile：docker compose --profile gpu up --build（需 NVIDIA Container Toolkit）
+  app-gpu:
+    extends: app
+    container_name: vehicle-rag-app-gpu
+    profiles: ["gpu"]
+    ports:
+      - "8002:8000"
+    environment:
+      LOCAL_LLM_BASE_URL: http://host.docker.internal:11434/v1
+      CUDA_VISIBLE_DEVICES: "0"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
   # 可选本地 LLM（主链路不依赖）：docker compose --profile local-llm up --build
   # latest 不保证跨时间可复现；正式启用前请改为已验证的固定 tag
   ollama:

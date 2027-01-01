@@ -1,0 +1,101 @@
+{
+  "generated_at": "2027-01-01 13:09:04",
+  "manifest": "data\\models_manifest_v2.json",
+  "assets": [
+    {
+      "name": "bge-small-zh-v1.5",
+      "role": "文本向量编码（embedding）",
+      "license": "MIT（BAAI/bge-small-zh-v1.5）",
+      "required": true,
+      "local_dir": "models/bge-small-zh-v1.5",
+      "status": "ok",
+      "files_present": 9,
+      "files_expected": 9,
+      "missing_files": [],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": []
+    },
+    {
+      "name": "bge-reranker-base",
+      "role": "重排（rerank）",
+      "license": "MIT（BAAI/bge-reranker-base）",
+      "required": true,
+      "local_dir": "models/bge-reranker-base",
+      "status": "ok",
+      "files_present": 6,
+      "files_expected": 6,
+      "missing_files": [],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": []
+    },
+    {
+      "name": "mmarco-mMiniLMv2-L12-H384-v1",
+      "role": "轻量重排备选（CPU/ONNX）",
+      "license": "Apache-2.0（cross-encoder/mmarco-mMiniLMv2-L12-H384-v1）",
+      "required": false,
+      "local_dir": "models/mmarco-mMiniLMv2-L12-H384-v1",
+      "status": "partial",
+      "files_present": 5,
+      "files_expected": 6,
+      "missing_files": [
+        "onnx/model_quantized.onnx"
+      ],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": []
+    },
+    {
+      "name": "qwen2.5-vl-3b-gguf",
+      "role": "本地视觉语言模型（Mode V，需 mmproj）",
+      "license": "Apache-2.0（Qwen/Qwen2.5-VL-3B-Instruct）",
+      "required": false,
+      "local_dir": "models/qwen2.5-vl-3b",
+      "status": "missing",
+      "files_present": 0,
+      "files_expected": 0,
+      "missing_files": [],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": [
+        "可选资产，缺失不影响文本主链路"
+      ]
+    },
+    {
+      "name": "faster-whisper-base",
+      "role": "音频转写（CPU int8 ASR）",
+      "license": "MIT（Systran/faster-whisper-base）",
+      "required": false,
+      "local_dir": "models/faster-whisper-base",
+      "status": "missing",
+      "files_present": 0,
+      "files_expected": 0,
+      "missing_files": [],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": [
+        "可选资产，缺失不影响文本主链路"
+      ]
+    },
+    {
+      "name": "traffic-yolo",
+      "role": "交通目标/标志/车牌检测权重（app/vision/detector.py）",
+      "license": "待补（自训权重，训练数据与超参见 MODEL_CARD.md）",
+      "required": false,
+      "local_dir": "models/traffic_yolo",
+      "status": "missing",
+      "files_present": 0,
+      "files_expected": 1,
+      "missing_files": [
+        "best.pt"
+      ],
+      "mismatched": [],
+      "unhashed_count": 0,
+      "notes": [
+        "可选资产，缺失不影响文本主链路",
+        "自训权重未提供，缺失时相关工具明确不可用"
+      ]
+    }
+  ]
+}

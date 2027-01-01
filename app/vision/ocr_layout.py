@@ -62,11 +62,12 @@ def extract_ocr_layout(image: Any, page: int = 1, min_conf: float = 0.3) -> list
         import cv2
         import numpy as np
 
-        arr = cv2.imread(str(image)) if isinstance(image, (str, Path)) else np.asarray(
-            image.convert("RGB") if hasattr(image, "convert") else image
-        )
+        if isinstance(image, (str, Path)):
+            arr = cv2.imdecode(np.fromfile(str(image), dtype=np.uint8), cv2.IMREAD_COLOR)
+        else:
+            arr = np.asarray(image.convert("RGB") if hasattr(image, "convert") else image)
         if arr is not None:
-            gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY) if arr.ndim == 3 else arr
+            gray = cv2.cvtColor(arr, cv2.COLOR_BGR2GRAY) if arr.ndim == 3 else arr
             edges = cv2.Canny(gray, 50, 150)
             lines_h = cv2.HoughLinesP(edges, 1, 3.14159 / 180, threshold=60, minLineLength=max(30, width // 8), maxLineGap=6)
             has_lines = bool(lines_h is not None and len(lines_h) >= 3)

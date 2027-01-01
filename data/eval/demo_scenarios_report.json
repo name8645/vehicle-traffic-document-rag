@@ -1,0 +1,202 @@
+{
+  "generated_at": "2027-01-01 13:15:56",
+  "repeat": 3,
+  "all_passed": true,
+  "rounds": [
+    {
+      "round": 1,
+      "cases": [
+        {
+          "scenario": "S1_evidence_image_review",
+          "ok": true,
+          "ocr_chars": 15,
+          "bbox_lines": 1,
+          "quality": {
+            "blur_score": 1257.15,
+            "brightness": 119.16,
+            "skew_angle": 0.0,
+            "width": 640,
+            "height": 360,
+            "quality_gate": "pass",
+            "reasons": []
+          },
+          "vlm_degraded": true,
+          "note": "VLM 未配置时如实标记降级，不虚构颜色判断"
+        },
+        {
+          "scenario": "S2_video_timeline_rebuild",
+          "ok": true,
+          "duration_s": 10.0,
+          "sampled_timestamps": [
+            0.0,
+            2.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            5.75,
+            6.0,
+            6.5,
+            7.75,
+            9.75
+          ],
+          "dense_windows": [
+            [
+              3.5,
+              6.5
+            ]
+          ],
+          "events": 2,
+          "note": "固定均匀4帧漏检 4.5-5.4s；事件驱动加密采样应捕获"
+        },
+        {
+          "scenario": "S3_long_handbook_deep_read",
+          "ok": true,
+          "pages": 50,
+          "selected_hits": 6,
+          "matched_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            37
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 5.84
+    },
+    {
+      "round": 2,
+      "cases": [
+        {
+          "scenario": "S1_evidence_image_review",
+          "ok": true,
+          "ocr_chars": 15,
+          "bbox_lines": 1,
+          "quality": {
+            "blur_score": 1257.15,
+            "brightness": 119.16,
+            "skew_angle": 0.0,
+            "width": 640,
+            "height": 360,
+            "quality_gate": "pass",
+            "reasons": []
+          },
+          "vlm_degraded": true,
+          "note": "VLM 未配置时如实标记降级，不虚构颜色判断"
+        },
+        {
+          "scenario": "S2_video_timeline_rebuild",
+          "ok": true,
+          "duration_s": 10.0,
+          "sampled_timestamps": [
+            0.0,
+            2.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            5.75,
+            6.0,
+            6.5,
+            7.75,
+            9.75
+          ],
+          "dense_windows": [
+            [
+              3.5,
+              6.5
+            ]
+          ],
+          "events": 2,
+          "note": "固定均匀4帧漏检 4.5-5.4s；事件驱动加密采样应捕获"
+        },
+        {
+          "scenario": "S3_long_handbook_deep_read",
+          "ok": true,
+          "pages": 50,
+          "selected_hits": 6,
+          "matched_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            37
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 2.26
+    },
+    {
+      "round": 3,
+      "cases": [
+        {
+          "scenario": "S1_evidence_image_review",
+          "ok": true,
+          "ocr_chars": 15,
+          "bbox_lines": 1,
+          "quality": {
+            "blur_score": 1257.15,
+            "brightness": 119.16,
+            "skew_angle": 0.0,
+            "width": 640,
+            "height": 360,
+            "quality_gate": "pass",
+            "reasons": []
+          },
+          "vlm_degraded": true,
+          "note": "VLM 未配置时如实标记降级，不虚构颜色判断"
+        },
+        {
+          "scenario": "S2_video_timeline_rebuild",
+          "ok": true,
+          "duration_s": 10.0,
+          "sampled_timestamps": [
+            0.0,
+            2.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            5.75,
+            6.0,
+            6.5,
+            7.75,
+            9.75
+          ],
+          "dense_windows": [
+            [
+              3.5,
+              6.5
+            ]
+          ],
+          "events": 2,
+          "note": "固定均匀4帧漏检 4.5-5.4s；事件驱动加密采样应捕获"
+        },
+        {
+          "scenario": "S3_long_handbook_deep_read",
+          "ok": true,
+          "pages": 50,
+          "selected_hits": 6,
+          "matched_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            37
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 2.32
+    }
+  ]
+}

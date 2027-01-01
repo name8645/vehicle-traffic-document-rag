@@ -1,0 +1,32 @@
+{
+  "generated_at": "2027-01-01 13:07:46",
+  "seed": 20270101,
+  "datasets": [
+    {
+      "name": "D-TextLayout",
+      "path": "text_layout/manifest.json",
+      "count": 20
+    },
+    {
+      "name": "D-TrafficDet",
+      "path": "traffic_det/manifest.json",
+      "count": 40
+    },
+    {
+      "name": "D-VQA-Auto",
+      "path": "vqa_auto/manifest.json",
+      "count": 40
+    },
+    {
+      "name": "D-Video-Event",
+      "path": "video_event/manifest.json",
+      "count": 30
+    },
+    {
+      "name": "AgentTaskSet",
+      "path": "agent_task_set.json",
+      "count": 180
+    }
+  ],
+  "elapsed_s": 1.47
+}
