@@ -16,7 +16,7 @@
 | 旧基线（558 块纯阈值，2026-12-25） | Recall@5 A 0.8500 / B 0.9000 / C 0.9500 / D 0.9583；拒答准确率 A/B 0.6667、C/D 0.8000；旧证据保留在 `docs/eval_report.md` §6 与 `data/eval/backups/`，不可与当前主表混比 |
 | 模型服务 | `local`（llama-server 11434，qwen3.5-9b）与 `api`（DeepSeek 真实云端 `deepseek-flash`/`deepseek-v4-pro` 端到端实测）运行时切换；配置持久化 `data/runtime/llm_config.json`；`/chat` JSON/SSE 带 provider/model/generation_source/degraded_reason；云端异常含 429/5xx 重试与密钥防回显脱敏 |
 | OCR | 文本/扫描/图片三类链路；退化页抽样平均字符准确率 97.80%（旧口径） |
-| 测试 | `pytest tests -q` **100 passed**（2026-12-30 MS0 阶段 0 步骤 1–3 后：原 92 项 + 本轮 8 项新增回归，含附件按 query 召回/重启孤儿 TTL 保护/中断记录恢复、Agent 编译图单例/无冗余确认轮/真流式多 delta、统一异常信封与密钥防回显；另前端 `test:unit` 5 passed） |
+| 测试 | `pytest tests -q` **125 passed**（2027-01-01 MS0 阶段 0 收口后：原 95 项 + 阶段 0 新增 30 项回归，覆盖附件按 query 召回/重启孤儿 TTL 保护/中断恢复/owner 归属 404/UUID4 标识、`matched_quote` 命中句引用与拒答引用隔离、Agent 编译图单例/无冗余确认轮/真流式多 delta、统一异常信封、配置 D 弃用标注、`/api/v1` 兼容与密钥环境变量优先；前端 `test:unit` 5 passed、生产构建成功、浏览器 E2E 16/16 PASS） |
 | 接口冒烟 | `/health`、`/api/overview`、`/api/llm/config`、`/api/llm/test`、`/chat` json/SSE、`/ingest`、`/eval` 正常；错误统一 `{"code","message","detail"}` |
 
 ## 1. 已解决（早期卡点）
