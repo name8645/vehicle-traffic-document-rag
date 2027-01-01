@@ -12,6 +12,7 @@ from collections.abc import Iterator
 from fastapi import APIRouter, Header
 from fastapi.responses import StreamingResponse
 
+from app.agent.memory import get_session_store, resolve_standalone_query
 from app.attachment_store import build_chat_hits, normalize_owner
 from app.config import get_settings
 from app.errors import IndexNotReadyError, RetrievalError
@@ -52,6 +53,39 @@ def _is_self_refusal(text: str) -> bool:
 
 def _config_note(req: ChatRequest) -> str:
     return CONFIG_D_NOTE if (req.config == "D" or req.use_rewrite) else ""
+
+
+def _session_context(
+    req: ChatRequest, owner_id: str | None
+) -> tuple[str, bool, str, str, ChatRequest]:
+    """会话存在时做指代消解并把历史摘要/近期原文作为上下文前缀；无 session_id 零开销。"""
+    store = get_session_store()
+    if not req.session_id or not store.get_session(req.session_id, owner_id):
+        return req.query, False, "", "", req
+    history = store.get_messages(req.session_id, owner_id)
+    standalone, used, reason = resolve_standalone_query(req.query, history)
+    history_ctx, _ = store.build_context(req.session_id, owner_id)
+    effective = req.model_copy(update={"query": standalone}) if standalone != req.query else req
+    return standalone, used, reason, history_ctx, effective
+
+
+def _persist_turn(
+    req: ChatRequest, owner_id: str | None, original_query: str,
+    answer: str, citations: list[Citation], trace_id: str,
+) -> None:
+    if not req.session_id:
+        return
+    store = get_session_store()
+    if not store.get_session(req.session_id, owner_id):
+        return
+    store.append_message(
+        req.session_id, "user", original_query,
+        attachment_ids=list(req.attachment_ids or []), owner_id=owner_id,
+    )
+    store.append_message(
+        req.session_id, "assistant", answer,
+        citations=[c.model_dump() for c in citations], run_id=trace_id, owner_id=owner_id,
+    )
 
 
 def _prepare(
@@ -151,7 +185,13 @@ def chat(
 ):
     timer = Timer()
     trace_id = uuid.uuid4().hex[:12]
-    trace, hits, citations, context, decision = _prepare(req, owner_id=normalize_owner(x_owner_id))
+    owner = normalize_owner(x_owner_id)
+    original_query = req.query
+    standalone, rewrite_used, rewrite_reason, history_ctx, effective = _session_context(req, owner)
+    trace, hits, citations, context, decision = _prepare(effective, owner_id=owner)
+    if history_ctx:
+        context = history_ctx + "\n\n【本次检索资料】\n" + context
+    req = effective
     settings = get_settings()
     llm = LLMClient()
     provider, model = _llm_identity(llm)
@@ -218,6 +258,7 @@ def chat(
             [] if refused else refine_matched_quotes(citations, hits, req.query, answer)
         )
         nearby_hits = citations if refused else []
+        _persist_turn(req, owner, original_query, answer, visible_citations, trace_id)
         _log(
             req, trace_id, len(visible_citations), refused, degraded, latency,
             decision.judge_verdict, provider, model, generation_source, degraded_reason,
@@ -239,6 +280,9 @@ def chat(
             generation_source=generation_source,
             attachment_ids=list(req.attachment_ids or []),
             config_note=_config_note(req),
+            standalone_query=standalone,
+            rewrite_used=rewrite_used,
+            session_id=req.session_id,
         )
 
     def event_stream() -> Iterator[str]:
@@ -266,6 +310,8 @@ def chat(
                     "llm_model": model_final,
                     "attachment_ids": list(req.attachment_ids or []),
                     "config_note": _config_note(req),
+                    "standalone_query": standalone,
+                    "rewrite_used": rewrite_used,
                 },
             )
 
@@ -381,8 +427,12 @@ def chat(
                 "generation_source": source,
                 "attachment_ids": list(req.attachment_ids or []),
                 "config_note": _config_note(req),
+                "standalone_query": standalone,
+                "rewrite_used": rewrite_used,
+                "session_id": req.session_id,
             },
         )
+        _persist_turn(req, owner, original_query, full_text or answer, visible_final, trace_id)
         _log(
             req, trace_id, len(visible_final), refused_final, degraded_local, latency,
             decision.judge_verdict, provider_final, model_final, source, degraded_reason_local,

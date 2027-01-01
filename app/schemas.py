@@ -55,6 +55,8 @@ class Chunk(BaseModel):
     kind: Literal["text", "table", "ocr"] = "text"
     table_id: str | None = None
     char_count: int = 0
+    bbox: list[float] | None = Field(default=None, description="归一化坐标框 [x0,y0,x1,y1]，来自 OCR/检测框")
+    evidence_id: str = Field(default="", description="证据层唯一 ID，供程序校验引用存在性")
 
     def model_post_init(self, __context: Any) -> None:
         if not self.char_count:
@@ -96,6 +98,9 @@ class Citation(BaseModel):
     matched_quote: str = Field(default="", description="按查询/答案句定位的支撑句窗口（≤300字）")
     kind: Literal["text", "table", "ocr"] = "text"
     table_id: str | None = None
+    bbox: list[float] | None = Field(default=None, description="归一化坐标框 [x0,y0,x1,y1]")
+    evidence_id: str = Field(default="", description="对应 EvidenceItem.evidence_id")
+    time_span: str = Field(default="", description="视频/音频时间段标注，如 [00:04 - 00:06]")
 
 
 class ChatRequest(BaseModel):
@@ -106,6 +111,7 @@ class ChatRequest(BaseModel):
     use_rewrite: bool = False
     city: str | None = Field(default=None, max_length=32, description="地方标准类问题的城市限定")
     attachment_ids: list[str] = Field(default_factory=list, max_length=5, description="本轮随问题提交的已就绪附件 ID")
+    session_id: str | None = Field(default=None, max_length=64, description="可选会话 ID；不传保持原单轮无状态行为")
 
     @field_validator("attachment_ids")
     @classmethod
@@ -163,6 +169,9 @@ class ChatResponse(BaseModel):
         default_factory=list, description="拒答时未采用的检索候选，仅供审计，不作为参考来源展示"
     )
     config_note: str = Field(default="", description="已弃用配置/改写选项的实测说明")
+    standalone_query: str = Field(default="", description="指代消解后的自包含检索查询")
+    rewrite_used: bool = Field(default=False, description="是否发生多轮指代改写")
+    session_id: str | None = Field(default=None)
 
 
 class AttachmentInfo(BaseModel):

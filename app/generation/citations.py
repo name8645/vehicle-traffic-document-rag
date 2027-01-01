@@ -142,6 +142,8 @@ def build_context(hits: list[RetrievedHit], query: str = "") -> tuple[str, list[
                 matched_quote=select_matched_quote(c.content, query=query),
                 kind=c.kind,
                 table_id=c.table_id,
+                bbox=c.bbox,
+                evidence_id=c.evidence_id,
             )
         )
     return "\n\n".join(lines), citations
